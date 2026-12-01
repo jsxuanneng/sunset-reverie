@@ -1,0 +1,69 @@
+.main-navigation {
+	display: block;
+	width: 100%;
+
+	.nav-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+
+		li {
+			position: relative;
+		}
+
+		a {
+			display: block;
+			text-decoration: none;
+		}
+
+		.sub-menu {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			z-index: 99;
+			min-width: 12rem;
+			list-style: none;
+			margin: 0;
+			padding: 0.5rem 0;
+			background: #fff;
+			box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+		}
+
+		li:hover > .sub-menu,
+		li:focus-within > .sub-menu {
+			display: block;
+		}
+	}
+}
+
+.nav-mobile > summary {
+	display: none;
+}
+
+@media screen and (max-width: 47.99em) {
+	.nav-mobile > summary {
+		display: block;
+		cursor: pointer;
+		padding: 0.5rem 0;
+	}
+
+	.main-navigation .nav-list {
+		display: none;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.nav-mobile[open] .nav-list {
+		display: flex;
+	}
+
+	.main-navigation .nav-list .sub-menu {
+		position: static;
+		box-shadow: none;
+		padding-left: 1rem;
+	}
+}

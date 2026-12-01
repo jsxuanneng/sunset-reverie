@@ -1,0 +1,35 @@
+/*!
+Theme Name: SunsetReverie
+Theme URI: http://underscores.me/
+Author: SunsetReverie
+Author URI: https://ximengs.cn
+Description: Custom theme for conveyor belt B2B site.
+Version: 0.1.0
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: jiangsu-xuanneng
+Tags: custom-menu, featured-images, translation-ready
+
+Based on Underscores https://underscores.me/, (C) 2012-2020 Automattic, Inc.
+Underscores is distributed under the terms of the GNU GPL v2 or later.
+Normalize.css by Nicolas Gallagher and Jonathan Neal, MIT license.
+*/
+
+@import "abstracts/abstracts";
+
+/* Generic */
+@import "generic/normalize";
+@import "generic/box-sizing";
+
+/* Base */
+@import "base/base";
+
+/* Components */
+@import "components/components";
+
+/* Utilities */
+@import "utilities/accessibility";
+@import "utilities/alignments";
