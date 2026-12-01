@@ -2,7 +2,7 @@
 /**
  * Theme bootstrap. Only loads feature modules.
  *
- * @package Jiangsu_Xuanneng
+ * @package SunsetReverie
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,6 +16,8 @@ if ( ! defined( 'JSXN_THEME_VERSION' ) ) {
 foreach ( array(
 	'inc/setup.php',
 	'inc/enqueue.php',
+	'inc/cpt.php',
+	'inc/acf.php',
 	'inc/template-tags.php',
 ) as $jsxn_module ) {
 	require_once get_theme_file_path( $jsxn_module );
