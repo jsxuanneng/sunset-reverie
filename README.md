@@ -9,6 +9,7 @@
 - 移除评论、侧边栏、Customizer、Jetpack、WooCommerce、RTL 兼容代码
 - `functions.php` 只做模块加载，功能拆分到 `inc/`
 - 使用系统字体栈，无字体请求
+- SCSS 使用 `@use` 分层：`tokens` / `reset` / `mixins` / `base` / `layout` / `utilities` / `components`
 
 ## 模块
 
@@ -20,11 +21,13 @@
 
 ```bash
 npm install
-npm run dev
-npm run build
+npm run sass:dev
+npm run sass:build
 ```
 
-`dev` 监听 SCSS 变化，`build` 生成压缩后的 `style.css`。
+`sass:dev` 监听 SCSS 变化，`sass:build` 生成压缩且无 source map 的 `style.css`。
+
+> 仓库定位为“拉取即可启用”：`package.json`、`package-lock.json`、`composer.json` 及 lint 配置只在本机保留，不随仓库分发；生产只使用仓库中的运行时文件与编译后的 `style.css`。
 
 ## 后续阶段
 

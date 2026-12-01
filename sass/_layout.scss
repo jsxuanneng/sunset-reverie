@@ -1,0 +1,51 @@
+@use 'mixins' as m;
+
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-header {
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+
+  .site-branding,
+  .main-navigation {
+    @include m.container;
+  }
+}
+
+.site-title {
+  font-size: var(--font-size-xl);
+
+  a {
+    color: var(--color-ink);
+  }
+}
+
+.site-description {
+  color: var(--color-ink-soft);
+  font-size: var(--font-size-sm);
+}
+
+.site-main {
+  @include m.container;
+  flex: 1;
+  padding-block: var(--section-space);
+}
+
+.page-header {
+  margin-bottom: var(--space-8);
+}
+
+.site-footer {
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--color-line);
+
+  .site-info {
+    @include m.container;
+    color: var(--color-ink-soft);
+    font-size: var(--font-size-sm);
+  }
+}

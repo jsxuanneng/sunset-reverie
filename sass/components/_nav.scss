@@ -1,0 +1,77 @@
+@use '../mixins' as m;
+
+.main-navigation {
+  position: relative;
+  width: 100%;
+}
+
+.nav-mobile > summary {
+  display: block;
+  width: fit-content;
+  cursor: pointer;
+  padding: var(--space-2) 0;
+  font-weight: 600;
+
+  @include m.focus-ring;
+}
+
+.nav-list {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+
+.nav-mobile[open] .nav-list {
+  display: flex;
+}
+
+.nav-list li {
+  position: relative;
+}
+
+.nav-list a {
+  display: block;
+  padding: var(--space-2) 0;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.nav-list .sub-menu {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+
+.nav-list li:hover > .sub-menu,
+.nav-list li:focus-within > .sub-menu {
+  display: block;
+}
+
+@include m.respond-to(md) {
+  .nav-mobile > summary {
+    display: none;
+  }
+
+  .nav-list,
+  .nav-mobile[open] .nav-list {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-6);
+    margin-top: 0;
+  }
+
+  .nav-list .sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+    min-width: 12rem;
+  }
+}

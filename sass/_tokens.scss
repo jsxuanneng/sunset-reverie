@@ -1,0 +1,77 @@
+@use 'sass:map';
+
+// 全站唯一色板：主色 + 中性色 + 强调色。
+$colors: (
+  'ink': #17212b,
+  'ink-soft': #5b6773,
+  'paper': #ffffff,
+  'surface': #f4f6f8,
+  'brand': #0b6b5b,
+  'brand-dark': #085043,
+  'line': #dfe4e8,
+  'danger': #b3261e,
+);
+
+// 4px 基准栅格。
+$space: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  6: 1.5rem,
+  8: 2rem,
+  12: 3rem,
+  16: 4rem,
+);
+
+$font-size: (
+  xs: 0.75rem,
+  sm: 0.875rem,
+  base: 1rem,
+  lg: 1.125rem,
+  xl: 1.5rem,
+  '2xl': 2rem,
+  '3xl': 2.75rem,
+);
+
+// 移动优先，只写 min-width。
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+$radius: (
+  sm: 4px,
+  md: 8px,
+  lg: 12px,
+  pill: 999px,
+);
+
+$z-index: (
+  base: 0,
+  dropdown: 100,
+  sticky: 200,
+  modal: 300,
+);
+
+$container: 1200px;
+$font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+@function color($key) {
+  @return map.get($colors, $key);
+}
+
+@function space($key) {
+  @return map.get($space, $key);
+}
+
+@function radius($key) {
+  @return map.get($radius, $key);
+}
+
+@function breakpoint($key) {
+  @return map.get($breakpoints, $key);
+}

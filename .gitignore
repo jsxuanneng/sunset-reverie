@@ -1,5 +1,13 @@
 /node_modules/
 /vendor/
+/.sass-cache/
+/package.json
+/package-lock.json
+/composer.json
+/composer.lock
+/.eslintrc
+/.stylelintrc.json
+/phpcs.xml.dist
 *.log
 *.map
 .DS_Store

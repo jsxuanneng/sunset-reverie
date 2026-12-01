@@ -1,0 +1,97 @@
+@use 'tokens' as t;
+@use 'mixins' as m;
+
+:root {
+  @each $name, $value in t.$colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in t.$space {
+    --space-#{$name}: #{$value};
+  }
+
+  @each $name, $value in t.$radius {
+    --radius-#{$name}: #{$value};
+  }
+
+  @each $name, $value in t.$font-size {
+    --font-size-#{$name}: #{$value};
+  }
+
+  --container: #{t.$container};
+  --section-space: clamp(3rem, 6vw, 6rem);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: #{t.$font-sans};
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw + 0.5rem, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.5vw + 0.5rem, 2.25rem);
+}
+
+h3 {
+  font-size: var(--font-size-xl);
+}
+
+p {
+  margin-bottom: var(--space-4);
+}
+
+a {
+  color: var(--color-brand);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  @include m.focus-ring;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin-block: var(--space-8);
+}
+
+.entry-content,
+.page-content {
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  img {
+    border-radius: var(--radius-md);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--space-4);
+
+    th,
+    td {
+      padding: var(--space-2);
+      border-bottom: 1px solid var(--color-line);
+      text-align: left;
+    }
+  }
+}

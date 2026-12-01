@@ -1,0 +1,43 @@
+@use '../mixins' as m;
+
+label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+input[type='number'],
+input[type='search'],
+input[type='url'],
+select,
+textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-ink);
+
+  &:focus {
+    border-color: var(--color-brand);
+  }
+
+  @include m.focus-ring;
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.form-row {
+  margin-bottom: var(--space-4);
+}
+
+.form-error {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}

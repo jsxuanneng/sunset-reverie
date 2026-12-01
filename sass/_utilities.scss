@@ -1,0 +1,47 @@
+@use 'mixins' as m;
+
+.screen-reader-text {
+  @include m.visually-hidden;
+}
+
+.skip-link {
+  @include m.visually-hidden;
+
+  &:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+.alignleft {
+  float: left;
+  margin: 0 var(--space-4) var(--space-4) 0;
+}
+
+.alignright {
+  float: right;
+  margin: 0 0 var(--space-4) var(--space-4);
+}
+
+.aligncenter {
+  margin-inline: auto;
+}
+
+.alignwide {
+  width: min(100%, 1400px);
+  margin-inline: auto;
+}
+
+.alignfull {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
