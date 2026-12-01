@@ -321,3 +321,77 @@ if ( ! function_exists( 'jsxn_product_breadcrumb' ) ) {
 		echo '</nav>';
 	}
 }
+
+if ( ! function_exists( 'jsxn_get_home_page_id' ) ) {
+	/**
+	 * Resolve the static home page ID.
+	 *
+	 * @return int
+	 */
+	function jsxn_get_home_page_id() {
+		$page_id = (int) get_option( 'page_on_front' );
+
+		if ( $page_id ) {
+			return $page_id;
+		}
+
+		$page = get_page_by_path( 'home' );
+
+		return $page ? (int) $page->ID : 0;
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_home_field' ) ) {
+	/**
+	 * Read a home page field.
+	 *
+	 * @param string $name Field name.
+	 * @return mixed
+	 */
+	function jsxn_get_home_field( $name ) {
+		$page_id = jsxn_get_home_page_id();
+
+		if ( ! $page_id ) {
+			return '';
+		}
+
+		return jsxn_get_product_field( $name, $page_id );
+	}
+}
+
+if ( ! function_exists( 'jsxn_home_image' ) ) {
+	/**
+	 * Print a home page image with LCP or lazy attributes.
+	 *
+	 * @param string $name  Field name.
+	 * @param string $class CSS class.
+	 * @param bool   $hero  Whether this is the LCP image.
+	 */
+	function jsxn_home_image( $name, $class = '', $hero = false ) {
+		$image = jsxn_get_home_field( $name );
+		$id    = 0;
+
+		if ( is_array( $image ) && ! empty( $image['ID'] ) ) {
+			$id = (int) $image['ID'];
+		} elseif ( is_numeric( $image ) ) {
+			$id = (int) $image;
+		}
+
+		if ( ! $id ) {
+			return;
+		}
+
+		$atts = array(
+			'class'    => $class,
+			'decoding' => 'async',
+		);
+
+		if ( $hero ) {
+			$atts['fetchpriority'] = 'high';
+		} else {
+			$atts['loading'] = 'lazy';
+		}
+
+		echo wp_get_attachment_image( $id, $hero ? 'large' : 'medium_large', false, $atts );
+	}
+}

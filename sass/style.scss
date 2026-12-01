@@ -4,7 +4,7 @@ Theme URI: http://underscores.me/
 Author: SunsetReverie
 Author URI: https://ximengs.cn
 Description: Custom theme for conveyor belt B2B site.
-Version: 0.3.0
+Version: 0.4.0
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -25,6 +25,7 @@ Normalize.css by Nicolas Gallagher and Jonathan Neal, MIT license.
 @use 'components/button';
 @use 'components/card';
 @use 'components/product';
+@use 'components/home';
 @use 'components/form';
 @use 'components/nav';
 @use 'components/breadcrumb';
