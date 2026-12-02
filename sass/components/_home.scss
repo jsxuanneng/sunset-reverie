@@ -1,19 +1,20 @@
 @use '../mixins' as m;
 
 .home-main {
-  padding-top: var(--space-8);
+  padding-top: 0;
 }
 
 .home-hero {
   position: relative;
   isolation: isolate;
-  padding: clamp(1.75rem, 4vw, 4rem);
-  border-radius: clamp(18px, 3vw, 28px);
+  width: 100vw;
+  max-width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: 0;
   background:
     radial-gradient(circle at 88% 12%, rgb(208 34 55 / 34%) 0, transparent 34%),
     linear-gradient(135deg, #22262e 0%, #3e3e45 52%, #751923 100%);
   color: var(--color-paper);
-  box-shadow: var(--shadow-lg);
   overflow: hidden;
 
   &::before {
@@ -42,6 +43,9 @@
 }
 
 .home-hero__layout {
+  width: min(calc(100% - 2rem), 1200px);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 4vw, 2.5rem);
   display: flex;
   flex-direction: column;
   gap: clamp(1.5rem, 4vw, 3.5rem);
@@ -49,6 +53,7 @@
   @include m.respond-to(lg) {
     display: block;
     min-height: 600px;
+    padding-block: 0;
   }
 }
 
@@ -143,10 +148,11 @@
 .home-carousel {
   position: relative;
   order: -1;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: clamp(14px, 2vw, 22px);
+  margin-inline: calc(50% - 50vw);
+  border: 0;
+  border-radius: 0;
   background: #191d24;
-  box-shadow: var(--shadow-lg);
+  box-shadow: none;
   overflow: hidden;
   animation: rise-in var(--motion-slow) var(--motion-ease) 0.18s both;
 
@@ -155,6 +161,7 @@
     inset: 0;
     z-index: 0;
     order: 0;
+    margin-inline: 0;
     border: 0;
     border-radius: inherit;
     box-shadow: none;
@@ -191,15 +198,16 @@
 
 .home-carousel__track {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 100%;
-  transition: transform 640ms var(--motion-ease);
+  height: 100%;
 }
 
 .home-carousel__slide {
+  grid-area: 1 / 1;
   aspect-ratio: 16 / 9;
   margin: 0;
+  opacity: 0;
   overflow: hidden;
+  transition: opacity 1100ms var(--motion-ease);
 }
 
 .home-carousel__image {
@@ -242,9 +250,12 @@
   }
 }
 
-#home-carousel-1:checked ~ .home-hero__layout .home-carousel__track { transform: translateX(0); }
-#home-carousel-2:checked ~ .home-hero__layout .home-carousel__track { transform: translateX(-100%); }
-#home-carousel-3:checked ~ .home-hero__layout .home-carousel__track { transform: translateX(-200%); }
+#home-carousel-1:checked ~ .home-hero__layout .home-carousel__slide:nth-child(1),
+#home-carousel-2:checked ~ .home-hero__layout .home-carousel__slide:nth-child(2),
+#home-carousel-3:checked ~ .home-hero__layout .home-carousel__slide:nth-child(3) {
+  z-index: 1;
+  opacity: 1;
+}
 
 #home-carousel-1:checked ~ .home-hero__layout label[for='home-carousel-1'],
 #home-carousel-2:checked ~ .home-hero__layout label[for='home-carousel-2'],

@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'wp_enqueue_scripts', 'jsxn_enqueue_assets' );
 /**
- * Enqueue the single compiled stylesheet. No theme JavaScript.
+ * Enqueue the compiled stylesheet and the front-page carousel script.
  */
 function jsxn_enqueue_assets() {
 	wp_enqueue_style(
@@ -20,6 +20,19 @@ function jsxn_enqueue_assets() {
 		array(),
 		JSXN_THEME_VERSION
 	);
+
+	if ( is_front_page() ) {
+		wp_enqueue_script(
+			'jsxn-hero-carousel',
+			get_template_directory_uri() . '/assets/js/hero-carousel.js',
+			array(),
+			JSXN_THEME_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
 }
 
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );

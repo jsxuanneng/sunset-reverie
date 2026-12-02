@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'JSXN_THEME_VERSION' ) ) {
-	define( 'JSXN_THEME_VERSION', '0.8.4' );
+	define( 'JSXN_THEME_VERSION', '0.9.2' );
 }
 
 foreach ( array(
