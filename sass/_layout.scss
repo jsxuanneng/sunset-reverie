@@ -7,8 +7,13 @@
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
   padding-block: var(--space-4);
+  background: rgb(255 255 255 / 94%);
   border-bottom: 1px solid var(--color-line);
+  backdrop-filter: blur(10px);
 }
 
 .site-header__inner {
@@ -50,6 +55,16 @@
   a {
     color: var(--color-ink);
   }
+}
+
+.custom-logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.custom-logo {
+  width: auto;
+  max-height: 48px;
 }
 
 .site-description {

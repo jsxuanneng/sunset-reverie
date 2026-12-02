@@ -35,8 +35,22 @@ if ( ! $hero_primary_url ) {
 	$hero_primary_url = $products_url;
 }
 
-$hero_image      = jsxn_get_home_field( 'hero_image' );
-$has_hero_image  = ( is_array( $hero_image ) && ! empty( $hero_image['ID'] ) ) || is_numeric( $hero_image );
+$hero_image = jsxn_get_home_field( 'hero_image' );
+$hero_slides = array();
+
+foreach ( range( 1, 3 ) as $slide_number ) {
+	$slide = jsxn_get_home_field( 'hero_slide_' . $slide_number . '_image' );
+
+	if ( ( is_array( $slide ) && ! empty( $slide['ID'] ) ) || is_numeric( $slide ) ) {
+		$hero_slides[] = $slide;
+	}
+}
+
+if ( empty( $hero_slides ) && ( ( is_array( $hero_image ) && ! empty( $hero_image['ID'] ) ) || is_numeric( $hero_image ) ) ) {
+	$hero_slides[] = $hero_image;
+}
+
+$has_hero_image = ! empty( $hero_slides );
 $hero_cta_label  = jsxn_get_home_field( 'hero_primary_label' );
 $hero_cta_label  = $hero_cta_label ? $hero_cta_label : __( 'View Products', 'jiangsu-xuanneng' );
 $inquiry_label   = jsxn_get_home_field( 'hero_secondary_label' );
@@ -49,28 +63,28 @@ $lines_description = $lines_description ? $lines_description : __( 'From single 
 
 $default_lines = array(
 	array(
-		'title' => __( 'Belt Conveyor', 'jiangsu-xuanneng' ),
-		'text'  => __( 'High-capacity systems for mining, ports, quarries and bulk material handling.', 'jiangsu-xuanneng' ),
+		'title' => __( 'Heavy Duty Belt Conveyor', 'jiangsu-xuanneng' ),
+		'text'  => __( 'High-capacity conveying for large bulk materials in mining, ports and heavy industry.', 'jiangsu-xuanneng' ),
 	),
 	array(
-		'title' => __( 'Stacker Conveyor', 'jiangsu-xuanneng' ),
-		'text'  => __( 'Radial, mobile, telescopic and luffing stacking systems for yards and ports.', 'jiangsu-xuanneng' ),
+		'title' => __( 'Troughed Belt Conveyor', 'jiangsu-xuanneng' ),
+		'text'  => __( 'The proven design for continuous bulk conveying with stable belt tracking and reduced spillage.', 'jiangsu-xuanneng' ),
 	),
 	array(
-		'title' => __( 'Ship Loader', 'jiangsu-xuanneng' ),
-		'text'  => __( 'Fixed, mobile, rail-mounted and telescopic solutions for bulk terminals.', 'jiangsu-xuanneng' ),
+		'title' => __( 'Overland Belt Conveyor', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Long-distance conveying across complex terrain, reducing truck haulage and transfer points.', 'jiangsu-xuanneng' ),
 	),
 	array(
-		'title' => __( 'Industrial Silo', 'jiangsu-xuanneng' ),
-		'text'  => __( 'Cement, fly ash and mineral powder storage with conveying interfaces.', 'jiangsu-xuanneng' ),
-	),
-	array(
-		'title' => __( 'Asphalt Mixing Plant', 'jiangsu-xuanneng' ),
-		'text'  => __( 'Complete asphalt batching plants for road, urban and airport projects.', 'jiangsu-xuanneng' ),
+		'title' => __( 'Sidewall & Incline Belt Conveyor', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Space-saving conveying at steep angles with corrugated sidewalls and cross cleats.', 'jiangsu-xuanneng' ),
 	),
 	array(
 		'title' => __( 'Conveyor Components', 'jiangsu-xuanneng' ),
-		'text'  => __( 'Belt, pulleys, idlers and full-range spare parts for conveying systems.', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Idlers, pulleys and wear parts engineered for reliable conveyor operation.', 'jiangsu-xuanneng' ),
+	),
+	array(
+		'title' => __( 'Custom Conveyor Systems', 'jiangsu-xuanneng' ),
+		'text'  => __( 'EPC-ready design, fabrication and project integration for complete belt conveyor systems.', 'jiangsu-xuanneng' ),
 	),
 );
 
@@ -148,22 +162,93 @@ get_header();
 
 	<main id="primary" class="site-main home-main">
 		<section class="home-hero<?php echo $has_hero_image ? '' : ' home-hero--no-image'; ?>">
-			<div class="home-hero__content">
-				<p class="home-hero__eyebrow"><?php echo esc_html( $hero_eyebrow ); ?></p>
-				<h1><?php echo esc_html( $hero_title ); ?></h1>
-				<p class="home-hero__subtitle"><?php echo esc_html( $hero_subtitle ); ?></p>
-				<p class="home-hero__description"><?php echo esc_html( $hero_description ); ?></p>
-				<div class="home-hero__actions">
-					<a class="button" href="<?php echo esc_url( $hero_primary_url ); ?>"><?php echo esc_html( $hero_cta_label ); ?></a>
-					<a class="button button--ghost" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $inquiry_label ); ?></a>
-				</div>
-			</div>
+			<?php foreach ( $hero_slides as $slide_index => $slide ) : ?>
+				<?php
+				$slide_id = 0;
 
-			<?php if ( $has_hero_image ) : ?>
-				<div class="home-hero__media">
-					<?php jsxn_home_image( 'hero_image', 'home-hero__image', true, $hero_title ); ?>
+				if ( is_array( $slide ) && ! empty( $slide['ID'] ) ) {
+					$slide_id = (int) $slide['ID'];
+				} elseif ( is_numeric( $slide ) ) {
+					$slide_id = (int) $slide;
+				}
+				?>
+				<input
+					<?php checked( 1, $slide_index + 1 ); ?>
+					class="home-carousel__state"
+					type="radio"
+					name="home-carousel"
+					id="home-carousel-<?php echo esc_attr( $slide_index + 1 ); ?>"
+				>
+			<?php endforeach; ?>
+
+			<div class="home-hero__layout">
+				<div class="home-hero__content">
+					<p class="home-hero__eyebrow"><?php echo esc_html( $hero_eyebrow ); ?></p>
+					<h1><?php echo esc_html( $hero_title ); ?></h1>
+					<p class="home-hero__subtitle"><?php echo esc_html( $hero_subtitle ); ?></p>
+					<p class="home-hero__description"><?php echo esc_html( $hero_description ); ?></p>
+					<div class="home-hero__actions">
+						<a class="button" href="<?php echo esc_url( $hero_primary_url ); ?>"><?php echo esc_html( $hero_cta_label ); ?></a>
+						<a class="button button--ghost" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $inquiry_label ); ?></a>
+					</div>
 				</div>
-			<?php endif; ?>
+
+				<?php if ( $has_hero_image ) : ?>
+					<div class="home-carousel" role="group" aria-roledescription="carousel" aria-label="<?php echo esc_attr( $hero_title ); ?>">
+						<div class="home-carousel__track">
+							<?php foreach ( $hero_slides as $slide_index => $slide ) : ?>
+								<?php
+								$slide_id = 0;
+
+								if ( is_array( $slide ) && ! empty( $slide['ID'] ) ) {
+									$slide_id = (int) $slide['ID'];
+								} elseif ( is_numeric( $slide ) ) {
+									$slide_id = (int) $slide;
+								}
+
+								if ( ! $slide_id ) {
+									continue;
+								}
+
+								$image_args = array(
+									'class'    => 'home-carousel__image',
+									'alt'      => sprintf( '%s — %02d', $hero_title, $slide_index + 1 ),
+									'decoding' => 'async',
+								);
+
+								if ( 0 === $slide_index ) {
+									$image_args['fetchpriority'] = 'high';
+								} else {
+									$image_args['loading'] = 'lazy';
+								}
+								?>
+								<figure class="home-carousel__slide">
+									<?php echo wp_get_attachment_image( $slide_id, 'large', false, $image_args ); ?>
+								</figure>
+							<?php endforeach; ?>
+						</div>
+
+						<?php if ( count( $hero_slides ) > 1 ) : ?>
+							<div class="home-carousel__pagination">
+								<?php foreach ( $hero_slides as $slide_index => $slide ) : ?>
+									<label class="home-carousel__dot" for="home-carousel-<?php echo esc_attr( $slide_index + 1 ); ?>">
+										<span class="screen-reader-text">
+											<?php
+											printf(
+												/* translators: %d: slide number. */
+												esc_html__( 'Show image %d', 'jiangsu-xuanneng' ),
+												(int) ( $slide_index + 1 )
+											);
+											?>
+										</span>
+										<span aria-hidden="true"><?php echo esc_html( str_pad( (string) ( $slide_index + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
+									</label>
+								<?php endforeach; ?>
+							</div>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
+			</div>
 		</section>
 
 		<section class="home-section home-lines">

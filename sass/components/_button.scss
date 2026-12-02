@@ -16,12 +16,24 @@ input[type='button'] {
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease),
+    background var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
 
   &:hover {
     background: var(--color-brand-dark);
     border-color: var(--color-brand-dark);
     color: var(--color-paper);
     text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
   }
 
   @include m.focus-ring;
@@ -30,9 +42,11 @@ input[type='button'] {
 .button--ghost {
   background: transparent;
   color: var(--color-brand);
+  border-color: currentcolor;
 
   &:hover {
-    background: var(--color-surface);
+    background: var(--color-brand-soft);
     color: var(--color-brand-dark);
+    border-color: var(--color-brand);
   }
 }

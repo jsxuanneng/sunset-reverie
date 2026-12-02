@@ -36,6 +36,8 @@ return array(
 		'Certifications'              => '认证',
 		'Key Features'                => '核心卖点',
 		'Hero Image'                  => '首屏图片',
+		'Hero Slide %d Image'         => '首屏轮播图 %d',
+		'Recommended 16:9, compressed JPEG/WebP. Slide 1 is the LCP image.' => '建议 16:9，压缩 JPEG/WebP。第 1 张为 LCP 图。',
 		'Gallery'                     => '产品图库',
 
 		'Product Technical Specs'     => '产品技术参数',
@@ -98,6 +100,7 @@ return array(
 		'Skip to content'                        => '跳至内容',
 		'Primary Menu'                           => '主菜单',
 		'Language switcher'                      => '语言切换',
+		'Show image %d'                          => '查看第 %d 张图',
 		'Home'                                   => '首页',
 		'View Product'                           => '查看产品',
 		'View Products'                          => '查看产品',

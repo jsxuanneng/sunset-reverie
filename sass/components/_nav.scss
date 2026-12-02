@@ -37,10 +37,32 @@
 }
 
 .nav-list a {
+  position: relative;
   display: block;
   padding: var(--space-2) 0;
   color: var(--color-ink);
   text-decoration: none;
+  transition: color var(--motion-fast) var(--motion-ease);
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-brand);
+    transition: width var(--motion-medium) var(--motion-ease);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-brand);
+
+    &::after {
+      width: 100%;
+    }
+  }
 }
 
 .nav-list .sub-menu {

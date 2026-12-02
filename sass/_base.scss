@@ -20,6 +20,36 @@
 
   --container: #{t.$container};
   --section-space: clamp(3rem, 6vw, 6rem);
+  --motion-fast: 180ms;
+  --motion-medium: 420ms;
+  --motion-slow: 650ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-sm: 0 2px 8px rgb(34 38 46 / 6%);
+  --shadow-md: 0 12px 28px rgb(34 38 46 / 10%);
+  --shadow-lg: 0 24px 52px rgb(34 38 46 / 16%);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {

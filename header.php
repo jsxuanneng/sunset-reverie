@@ -25,9 +25,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<header id="masthead" class="site-header">
 		<div class="site-header__inner">
 			<div class="site-branding">
-				<p class="site-title">
-					<a href="<?php echo esc_url( jsxn_home_url() ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
-				</p>
+				<?php
+				$logo_id = (int) get_theme_mod( 'custom_logo' );
+
+				if ( $logo_id ) {
+					$logo_alt = get_post_meta( $logo_id, '_wp_attachment_image_alt', true );
+					?>
+					<a class="custom-logo-link" href="<?php echo esc_url( jsxn_home_url() ); ?>" rel="home">
+						<?php
+						echo wp_get_attachment_image(
+							$logo_id,
+							'full',
+							false,
+							array(
+								'class'       => 'custom-logo',
+								'alt'         => $logo_alt ? $logo_alt : get_bloginfo( 'name' ),
+								'decoding'    => 'async',
+								'loading'     => 'eager',
+								'fetchpriority' => 'auto',
+							)
+						);
+						?>
+					</a>
+					<?php
+				} else {
+					?>
+					<p class="site-title">
+						<a href="<?php echo esc_url( jsxn_home_url() ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
+					</p>
+					<?php
+				}
+				?>
 				<p class="site-description"><?php echo esc_html( get_bloginfo( 'description', 'display' ) ); ?></p>
 			</div>
 

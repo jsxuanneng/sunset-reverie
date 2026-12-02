@@ -62,6 +62,18 @@ function jsxn_register_home_fields() {
 		'preview_size'  => 'medium',
 	);
 
+	foreach ( range( 1, 3 ) as $slide_number ) {
+		$fields[] = array(
+			'key'           => 'field_jsxn_home_hero_slide_' . $slide_number,
+			'label'         => sprintf( __( 'Hero Slide %d Image', 'jiangsu-xuanneng' ), $slide_number ),
+			'name'          => 'hero_slide_' . $slide_number . '_image',
+			'type'          => 'image',
+			'instructions'  => __( 'Recommended 16:9, compressed JPEG/WebP. Slide 1 is the LCP image.', 'jiangsu-xuanneng' ),
+			'return_format' => 'array',
+			'preview_size'  => 'medium',
+		);
+	}
+
 	$fields[] = array(
 		'key'           => 'field_jsxn_home_hero_primary_label',
 		'label'         => __( 'Primary CTA Label', 'jiangsu-xuanneng' ),
