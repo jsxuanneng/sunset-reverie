@@ -259,14 +259,17 @@ get_header();
 								'decoding' => 'async',
 							);
 
+							$image_size = 'large';
 							if ( 0 === $slide_index ) {
 								$image_args['fetchpriority'] = 'high';
+								$image_size                 = 'full';
 							} else {
-								$image_args['loading'] = 'lazy';
+								$image_args['loading']       = 'lazy';
+								$image_args['fetchpriority'] = 'low';
 							}
 							?>
 							<figure class="home-carousel__slide">
-								<?php echo wp_get_attachment_image( $slide_id, 'full', false, $image_args ); ?>
+								<?php echo wp_get_attachment_image( $slide_id, $image_size, false, $image_args ); ?>
 							</figure>
 						<?php endforeach; ?>
 					</div>

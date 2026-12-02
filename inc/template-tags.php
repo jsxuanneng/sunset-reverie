@@ -412,11 +412,10 @@ if ( ! function_exists( 'jsxn_language_switcher' ) ) {
 
 		$languages = pll_the_languages(
 			array(
-				'raw'              => 1,
-				'hide_if_empty'    => 0,
-				'show_flags'       => 1,
-				'show_names'       => 1,
-				'display_names_as' => 'name',
+				'raw'           => 1,
+				'hide_if_empty' => 0,
+				'show_flags'    => 1,
+				'show_labels'   => 'name',
 			)
 		);
 
