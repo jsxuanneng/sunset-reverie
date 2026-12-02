@@ -403,7 +403,7 @@ if ( ! function_exists( 'jsxn_home_image' ) ) {
 
 if ( ! function_exists( 'jsxn_language_switcher' ) ) {
 	/**
-	 * Print a zero-JS Polylang language switcher.
+	 * Print a details-based Polylang language dropdown with flags.
 	 */
 	function jsxn_language_switcher() {
 		if ( ! function_exists( 'pll_the_languages' ) ) {
@@ -414,7 +414,7 @@ if ( ! function_exists( 'jsxn_language_switcher' ) ) {
 			array(
 				'raw'              => 1,
 				'hide_if_empty'    => 0,
-				'show_flags'       => 0,
+				'show_flags'       => 1,
 				'show_names'       => 1,
 				'display_names_as' => 'name',
 			)
@@ -424,30 +424,71 @@ if ( ! function_exists( 'jsxn_language_switcher' ) ) {
 			return;
 		}
 
-		echo '<ul class="lang-switcher" aria-label="' . esc_attr__( 'Language switcher', 'jiangsu-xuanneng' ) . '">';
+		$flag_image = static function ( $flag_html ) {
+			if ( ! $flag_html || ! preg_match( '/<img[^>]+src="([^"]+)"/i', $flag_html, $matches ) ) {
+				return '';
+			}
+
+			return '<img class="lang-switcher__flag-img" src="' . esc_attr( $matches[1] ) . '" alt="">';
+		};
+
+		$current = null;
+		foreach ( $languages as $language ) {
+			if ( ! empty( $language['current_lang'] ) ) {
+				$current = $language;
+				break;
+			}
+		}
+
+		if ( ! $current ) {
+			$current = reset( $languages );
+		}
+
+		$current_name = ! empty( $current['name'] ) ? $current['name'] : $current['slug'];
+		$current_flag = ! empty( $current['flag'] ) ? $current['flag'] : '';
+
+		echo '<details class="lang-switcher" aria-label="' . esc_attr__( 'Language switcher', 'jiangsu-xuanneng' ) . '">';
+		echo '<summary class="lang-switcher__toggle">';
+		$current_flag_html = $flag_image( $current_flag );
+		if ( $current_flag_html ) {
+			echo '<span class="lang-switcher__flag">' . $current_flag_html . '</span>';
+		}
+		echo '<span class="lang-switcher__name">' . esc_html( $current_name ) . '</span>';
+		echo '<span class="lang-switcher__chevron" aria-hidden="true"></span>';
+		echo '</summary>';
+
+		echo '<ul class="lang-switcher__menu">';
 
 		foreach ( $languages as $language ) {
-			$name     = ! empty( $language['name'] ) ? $language['name'] : $language['slug'];
-			$locale   = ! empty( $language['locale'] ) ? $language['locale'] : $language['slug'];
+			$name       = ! empty( $language['name'] ) ? $language['name'] : $language['slug'];
+			$locale     = ! empty( $language['locale'] ) ? $language['locale'] : $language['slug'];
 			$is_current = ! empty( $language['current_lang'] );
-			$url      = ! empty( $language['url'] ) ? $language['url'] : '';
+			$url        = ! empty( $language['url'] ) ? $language['url'] : '';
+			$flag       = ! empty( $language['flag'] ) ? $language['flag'] : '';
 
 			if ( ! empty( $language['no_translation'] ) && function_exists( 'pll_home_url' ) ) {
 				$url = pll_home_url( $language['slug'] );
 			}
 
-			$classes = 'lang-item' . ( $is_current ? ' is-current' : '' );
-			echo '<li class="' . esc_attr( $classes ) . '">';
+			$option        = '';
+			$flag_html     = $flag_image( $flag );
+			if ( $flag_html ) {
+				$option .= '<span class="lang-switcher__flag">' . $flag_html . '</span>';
+			}
+			$option .= '<span>' . esc_html( $name ) . '</span>';
+
+			echo '<li class="lang-item' . ( $is_current ? ' is-current' : '' ) . '">';
 
 			if ( $is_current ) {
-				echo '<span aria-current="page" lang="' . esc_attr( $locale ) . '">' . esc_html( $name ) . '</span>';
+				echo '<span class="lang-switcher__option is-current" aria-current="page" lang="' . esc_attr( $locale ) . '">' . $option . '</span>';
 			} else {
-				echo '<a href="' . esc_url( $url ) . '" hreflang="' . esc_attr( $locale ) . '" lang="' . esc_attr( $locale ) . '">' . esc_html( $name ) . '</a>';
+				echo '<a class="lang-switcher__option" href="' . esc_url( $url ) . '" hreflang="' . esc_attr( $locale ) . '" lang="' . esc_attr( $locale ) . '">' . $option . '</a>';
 			}
 
 			echo '</li>';
 		}
 
 		echo '</ul>';
+		echo '</details>';
 	}
 }

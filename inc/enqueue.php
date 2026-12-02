@@ -21,6 +21,17 @@ function jsxn_enqueue_assets() {
 		JSXN_THEME_VERSION
 	);
 
+	wp_enqueue_script(
+		'jsxn-header',
+		get_template_directory_uri() . '/assets/js/header.js',
+		array(),
+		JSXN_THEME_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
 	if ( is_front_page() ) {
 		wp_enqueue_script(
 			'jsxn-hero-carousel',

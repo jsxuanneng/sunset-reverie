@@ -38,10 +38,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 							'full',
 							false,
 							array(
-								'class'       => 'custom-logo',
-								'alt'         => $logo_alt ? $logo_alt : get_bloginfo( 'name' ),
-								'decoding'    => 'async',
-								'loading'     => 'eager',
+								'class'         => 'custom-logo',
+								'alt'           => $logo_alt ? $logo_alt : get_bloginfo( 'name' ),
+								'decoding'      => 'async',
+								'loading'       => 'eager',
 								'fetchpriority' => 'auto',
 							)
 						);
@@ -56,7 +56,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php
 				}
 				?>
-				<p class="site-description"><?php echo esc_html( get_bloginfo( 'description', 'display' ) ); ?></p>
+				<span class="site-branding__divider" aria-hidden="true"></span>
+				<div class="site-branding__text">
+					<span class="site-branding__line"><?php esc_html_e( 'Jiangsu Xuanneng', 'jiangsu-xuanneng' ); ?></span>
+					<span class="site-branding__line site-branding__line--muted"><?php esc_html_e( 'Conveyor Belt Co.', 'jiangsu-xuanneng' ); ?></span>
+				</div>
 			</div>
 
 			<div class="site-header__tools">
