@@ -261,7 +261,7 @@
   left: 0;
   width: 260px;
   padding-left: var(--space-4);
-  border-left: 1px solid rgb(255 255 255 / 24%);
+  border-left: 2px solid var(--color-brand);
   opacity: 0;
   transition: opacity 700ms var(--motion-ease);
 }
@@ -275,8 +275,9 @@
 .home-hero__caption-num {
   display: block;
   margin-bottom: var(--space-1);
-  color: rgb(255 255 255 / 40%);
+  color: var(--color-brand);
   font-size: 0.625rem;
+  font-weight: 700;
   letter-spacing: 0.1em;
 }
 
