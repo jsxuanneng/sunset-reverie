@@ -2,7 +2,11 @@
 
 .main-navigation {
   position: relative;
-  width: 100%;
+  width: auto;
+}
+
+.nav-mobile {
+  width: fit-content;
 }
 
 .nav-mobile > summary {

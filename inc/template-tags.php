@@ -395,3 +395,54 @@ if ( ! function_exists( 'jsxn_home_image' ) ) {
 		echo wp_get_attachment_image( $id, $hero ? 'large' : 'medium_large', false, $atts );
 	}
 }
+
+if ( ! function_exists( 'jsxn_language_switcher' ) ) {
+	/**
+	 * Print a zero-JS Polylang language switcher.
+	 */
+	function jsxn_language_switcher() {
+		if ( ! function_exists( 'pll_the_languages' ) ) {
+			return;
+		}
+
+		$languages = pll_the_languages(
+			array(
+				'raw'              => 1,
+				'hide_if_empty'    => 0,
+				'show_flags'       => 0,
+				'show_names'       => 1,
+				'display_names_as' => 'name',
+			)
+		);
+
+		if ( empty( $languages ) || ! is_array( $languages ) ) {
+			return;
+		}
+
+		echo '<ul class="lang-switcher" aria-label="' . esc_attr__( 'Language switcher', 'jiangsu-xuanneng' ) . '">';
+
+		foreach ( $languages as $language ) {
+			$name     = ! empty( $language['name'] ) ? $language['name'] : $language['slug'];
+			$locale   = ! empty( $language['locale'] ) ? $language['locale'] : $language['slug'];
+			$is_current = ! empty( $language['current_lang'] );
+			$url      = ! empty( $language['url'] ) ? $language['url'] : '';
+
+			if ( ! empty( $language['no_translation'] ) && function_exists( 'pll_home_url' ) ) {
+				$url = pll_home_url( $language['slug'] );
+			}
+
+			$classes = 'lang-item' . ( $is_current ? ' is-current' : '' );
+			echo '<li class="' . esc_attr( $classes ) . '">';
+
+			if ( $is_current ) {
+				echo '<span aria-current="page" lang="' . esc_attr( $locale ) . '">' . esc_html( $name ) . '</span>';
+			} else {
+				echo '<a href="' . esc_url( $url ) . '" hreflang="' . esc_attr( $locale ) . '" lang="' . esc_attr( $locale ) . '">' . esc_html( $name ) . '</a>';
+			}
+
+			echo '</li>';
+		}
+
+		echo '</ul>';
+	}
+}

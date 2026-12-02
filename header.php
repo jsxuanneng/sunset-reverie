@@ -2,7 +2,7 @@
 /**
  * Site header.
  *
- * @package Jiangsu_Xuanneng
+ * @package SunsetReverie
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -23,27 +23,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'jiangsu-xuanneng' ); ?></a>
 
 	<header id="masthead" class="site-header">
-		<div class="site-branding">
-			<h1 class="site-title">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
-			</h1>
-			<p class="site-description"><?php echo esc_html( get_bloginfo( 'description', 'display' ) ); ?></p>
-		</div>
+		<div class="site-header__inner">
+			<div class="site-branding">
+				<p class="site-title">
+					<a href="<?php echo esc_url( jsxn_home_url() ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
+				</p>
+				<p class="site-description"><?php echo esc_html( get_bloginfo( 'description', 'display' ) ); ?></p>
+			</div>
 
-		<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'jiangsu-xuanneng' ); ?>">
-			<details class="nav-mobile">
-				<summary><?php esc_html_e( 'Menu', 'jiangsu-xuanneng' ); ?></summary>
-				<?php
-				wp_nav_menu(
-					array(
-						'theme_location' => 'menu-1',
-						'menu_id'        => 'primary-menu',
-						'menu_class'     => 'nav-list',
-						'container'      => false,
-						'depth'          => 2,
-					)
-				);
-				?>
-			</details>
-		</nav>
+			<div class="site-header__tools">
+				<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'jiangsu-xuanneng' ); ?>">
+					<details class="nav-mobile">
+						<summary><?php esc_html_e( 'Menu', 'jiangsu-xuanneng' ); ?></summary>
+						<?php
+						wp_nav_menu(
+							array(
+								'theme_location' => 'menu-1',
+								'menu_id'        => 'primary-menu',
+								'menu_class'     => 'nav-list',
+								'container'      => false,
+								'depth'          => 2,
+							)
+						);
+						?>
+					</details>
+				</nav>
+
+				<?php jsxn_language_switcher(); ?>
+			</div>
+		</div>
 	</header>
