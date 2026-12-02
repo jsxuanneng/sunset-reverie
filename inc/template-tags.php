@@ -366,8 +366,9 @@ if ( ! function_exists( 'jsxn_home_image' ) ) {
 	 * @param string $name  Field name.
 	 * @param string $class CSS class.
 	 * @param bool   $hero  Whether this is the LCP image.
+	 * @param string $alt   Optional localized alt text.
 	 */
-	function jsxn_home_image( $name, $class = '', $hero = false ) {
+	function jsxn_home_image( $name, $class = '', $hero = false, $alt = '' ) {
 		$image = jsxn_get_home_field( $name );
 		$id    = 0;
 
@@ -385,6 +386,10 @@ if ( ! function_exists( 'jsxn_home_image' ) ) {
 			'class'    => $class,
 			'decoding' => 'async',
 		);
+
+		if ( '' !== $alt ) {
+			$atts['alt'] = $alt;
+		}
 
 		if ( $hero ) {
 			$atts['fetchpriority'] = 'high';

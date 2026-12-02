@@ -161,7 +161,7 @@ get_header();
 
 			<?php if ( $has_hero_image ) : ?>
 				<div class="home-hero__media">
-					<?php jsxn_home_image( 'hero_image', 'home-hero__image', true ); ?>
+					<?php jsxn_home_image( 'hero_image', 'home-hero__image', true, $hero_title ); ?>
 				</div>
 			<?php endif; ?>
 		</section>
@@ -176,7 +176,7 @@ get_header();
 				<?php foreach ( $product_lines as $line ) : ?>
 					<a class="home-line" href="<?php echo esc_url( $line['url'] ); ?>">
 						<span class="home-line__media">
-							<?php jsxn_home_image( $line['image'], 'home-line__image' ); ?>
+							<?php jsxn_home_image( $line['image'], 'home-line__image', false, $line['title'] ); ?>
 						</span>
 						<span class="home-line__body">
 							<span class="home-line__title"><?php echo esc_html( $line['title'] ); ?></span>
@@ -200,6 +200,12 @@ get_header();
 					</article>
 				<?php endforeach; ?>
 			</div>
+
+			<?php if ( jsxn_get_home_field( 'why_image' ) ) : ?>
+				<div class="home-why__media">
+					<?php jsxn_home_image( 'why_image', 'home-why__image', false, $why_title ); ?>
+				</div>
+			<?php endif; ?>
 		</section>
 
 		<section class="home-section home-featured">

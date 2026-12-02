@@ -83,6 +83,8 @@ return array(
 		'Product Line %d URL'         => '产品线 %d 链接',
 		'Why JSDC Title'              => '“为什么选择 JSDC”标题',
 		'Why JSDC Description'        => '“为什么选择 JSDC”描述',
+		'Why JSDC Image'              => '“为什么选择 JSDC”图片',
+		'Factory or manufacturing image. Loaded below the fold; compressed WebP/AVIF preferred.' => '工厂或制造场景图片。折叠以下加载，建议压缩为 WebP/AVIF。',
 		'Reason %d Title'             => '优势 %d 标题',
 		'Reason %d Text'              => '优势 %d 内容',
 		'Featured Products Title'     => '精选产品标题',

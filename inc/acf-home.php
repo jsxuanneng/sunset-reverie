@@ -160,6 +160,16 @@ function jsxn_register_home_fields() {
 		'rows'    => 3,
 	);
 
+	$fields[] = array(
+		'key'           => 'field_jsxn_home_why_image',
+		'label'         => __( 'Why JSDC Image', 'jiangsu-xuanneng' ),
+		'name'          => 'why_image',
+		'type'          => 'image',
+		'instructions'  => __( 'Factory or manufacturing image. Loaded below the fold; compressed WebP/AVIF preferred.', 'jiangsu-xuanneng' ),
+		'return_format' => 'array',
+		'preview_size'  => 'medium',
+	);
+
 	for ( $i = 1; $i <= 3; $i++ ) {
 		$fields[] = array(
 			'key'   => 'field_jsxn_home_why_' . $i . '_title',
