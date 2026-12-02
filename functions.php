@@ -19,6 +19,7 @@ foreach ( array(
 	'inc/cpt.php',
 	'inc/acf.php',
 	'inc/acf-home.php',
+	'inc/admin-i18n.php',
 	'inc/template-tags.php',
 ) as $jsxn_module ) {
 	require_once get_theme_file_path( $jsxn_module );
