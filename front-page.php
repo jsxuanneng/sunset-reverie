@@ -178,6 +178,43 @@ $industries = array(
 	__( 'Fertilizer & chemical', 'jiangsu-xuanneng' ),
 );
 
+$industry_scenes = array(
+	array(
+		'title' => __( 'Mining & quarrying', 'jiangsu-xuanneng' ),
+		'text'  => __( 'High-capacity haulage from pit to crusher with fewer trucks and transfer points.', 'jiangsu-xuanneng' ),
+		'image' => 'line_1_image',
+	),
+	array(
+		'title' => __( 'Ports & terminals', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Continuous ship-to-shore and stockyard conveying for bulk terminals.', 'jiangsu-xuanneng' ),
+		'image' => 'line_3_image',
+	),
+	array(
+		'title' => __( 'Aggregate & cement', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Reliable transfer for quarry, crusher, kiln and storage systems.', 'jiangsu-xuanneng' ),
+		'image' => 'line_4_image',
+	),
+);
+
+$process_steps = array(
+	array(
+		'title' => __( 'Consultation', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Share material, capacity, distance and site layout.', 'jiangsu-xuanneng' ),
+	),
+	array(
+		'title' => __( 'Engineering', 'jiangsu-xuanneng' ),
+		'text'  => __( 'We size the belt, drive, supports and discharge points.', 'jiangsu-xuanneng' ),
+	),
+	array(
+		'title' => __( 'Manufacturing', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Fabrication and quality checks in our Wuxi workshop.', 'jiangsu-xuanneng' ),
+	),
+	array(
+		'title' => __( 'Installation & service', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Delivery, commissioning and spare parts support.', 'jiangsu-xuanneng' ),
+	),
+);
+
 $cta_title = jsxn_get_home_field( 'cta_title' );
 $cta_title = $cta_title ? $cta_title : __( 'Need a Belt Conveyor for Your Project?', 'jiangsu-xuanneng' );
 
@@ -316,8 +353,8 @@ get_header();
 				</div>
 
 				<div class="home-product-grid">
-					<?php foreach ( array_slice( $product_lines, 0, 5 ) as $index => $line ) : ?>
-						<a class="home-product-card<?php echo 0 === $index ? ' home-product-card--wide' : ''; ?>" href="<?php echo esc_url( $line['url'] ); ?>">
+					<?php foreach ( array_slice( $product_lines, 0, 4 ) as $index => $line ) : ?>
+						<a class="home-product-card" href="<?php echo esc_url( $line['url'] ); ?>">
 							<span class="home-product-card__media">
 								<span class="home-product-card__index"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
 								<?php jsxn_home_image( $line['image'], 'home-product-card__image', false, $line['title'] ); ?>
@@ -329,6 +366,16 @@ get_header();
 								</span>
 								<span class="home-product-card__arrow" aria-hidden="true">→</span>
 							</span>
+						</a>
+					<?php endforeach; ?>
+				</div>
+
+				<div class="home-product-tags">
+					<?php foreach ( array_slice( $product_lines, 4, 2 ) as $line ) : ?>
+						<a class="home-product-tag" href="<?php echo esc_url( $line['url'] ); ?>">
+							<span class="home-product-tag__label"><?php esc_html_e( 'Also available', 'jiangsu-xuanneng' ); ?></span>
+							<span class="home-product-tag__title"><?php echo esc_html( $line['title'] ); ?></span>
+							<span aria-hidden="true">→</span>
 						</a>
 					<?php endforeach; ?>
 				</div>
@@ -371,21 +418,57 @@ get_header();
 					<p class="home-lead"><?php esc_html_e( 'Cement, aggregate, coal, fertilizer and asphalt each behave differently in a conveyor. We size the belt, drive and discharge around the material, not the catalogue.', 'jiangsu-xuanneng' ); ?></p>
 				</div>
 
-				<div class="home-industry-grid">
-					<?php foreach ( $industries as $index => $industry ) : ?>
-						<div class="home-industry">
-							<span><?php echo esc_html( $industry ); ?></span>
-							<span class="home-industry__num"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
-						</div>
+				<div class="home-industry-scenes">
+					<?php foreach ( $industry_scenes as $scene ) : ?>
+						<article class="home-industry-scene">
+							<span class="home-industry-scene__media">
+								<?php jsxn_home_image( $scene['image'], 'home-industry-scene__image', false, $scene['title'] ); ?>
+							</span>
+							<span class="home-industry-scene__body">
+								<h3><?php echo esc_html( $scene['title'] ); ?></h3>
+								<p><?php echo esc_html( $scene['text'] ); ?></p>
+							</span>
+						</article>
 					<?php endforeach; ?>
 				</div>
+
+				<ul class="home-industry-tags">
+					<?php foreach ( $industries as $index => $industry ) : ?>
+						<li class="home-industry-tag">
+							<span><?php echo esc_html( $industry ); ?></span>
+							<span class="home-industry-tag__num"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</section>
+
+		<section id="process" class="home-section home-process">
+			<div class="home-container">
+				<div class="home-section-head">
+					<div>
+						<p class="home-eyebrow">04 / <?php esc_html_e( 'How we work', 'jiangsu-xuanneng' ); ?></p>
+						<h2><?php esc_html_e( 'From your material to a running conveyor.', 'jiangsu-xuanneng' ); ?></h2>
+					</div>
+					<p class="home-lead"><?php esc_html_e( 'One accountable team from first calculation to commissioning and spare parts.', 'jiangsu-xuanneng' ); ?></p>
+				</div>
+
+				<ol class="home-process-grid">
+					<?php foreach ( $process_steps as $index => $step ) : ?>
+						<li class="home-process-step">
+							<span class="home-process-step__num"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+							<h3><?php echo esc_html( $step['title'] ); ?></h3>
+							<p><?php echo esc_html( $step['text'] ); ?></p>
+						</li>
+					<?php endforeach; ?>
+				</ol>
 			</div>
 		</section>
 
 		<section id="contact" class="home-section home-cta">
 			<div class="home-container home-cta__grid">
 				<div>
-					<p class="home-eyebrow home-eyebrow--light">04 / <?php esc_html_e( 'Request a quote', 'jiangsu-xuanneng' ); ?></p>
+					<p class="home-eyebrow home-eyebrow--light">05 / <?php esc_html_e( 'Request a quote', 'jiangsu-xuanneng' ); ?></p>
 					<h2><?php echo esc_html( $cta_title ); ?></h2>
 					<p class="home-lead home-lead--light"><?php echo esc_html( $cta_description ); ?></p>
 				</div>
