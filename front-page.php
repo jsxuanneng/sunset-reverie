@@ -13,11 +13,15 @@ $products_url = get_post_type_archive_link( 'product' );
 $products_url = $products_url ? $products_url : home_url( '/products/' );
 $contact_url  = jsxn_get_contact_url();
 
+$hero_eyebrow     = jsxn_get_home_field( 'hero_eyebrow' );
 $hero_title       = jsxn_get_home_field( 'hero_title' );
 $hero_subtitle    = jsxn_get_home_field( 'hero_subtitle' );
 $hero_description = jsxn_get_home_field( 'hero_description' );
 $hero_primary_url = jsxn_get_home_field( 'hero_primary_url' );
 
+if ( ! $hero_eyebrow ) {
+	$hero_eyebrow = __( 'JSDC — Bulk Material Handling Systems', 'jiangsu-xuanneng' );
+}
 if ( ! $hero_title ) {
 	$hero_title = __( 'Reliable Conveying Systems for Mining, Ports and Bulk Materials', 'jiangsu-xuanneng' );
 }
@@ -37,6 +41,11 @@ $hero_cta_label  = jsxn_get_home_field( 'hero_primary_label' );
 $hero_cta_label  = $hero_cta_label ? $hero_cta_label : __( 'View Products', 'jiangsu-xuanneng' );
 $inquiry_label   = jsxn_get_home_field( 'hero_secondary_label' );
 $inquiry_label   = $inquiry_label ? $inquiry_label : __( 'Send Inquiry', 'jiangsu-xuanneng' );
+
+$lines_title       = jsxn_get_home_field( 'lines_title' );
+$lines_description = jsxn_get_home_field( 'lines_description' );
+$lines_title       = $lines_title ? $lines_title : __( 'Our Product Lines', 'jiangsu-xuanneng' );
+$lines_description = $lines_description ? $lines_description : __( 'From single conveyors to complete bulk handling systems.', 'jiangsu-xuanneng' );
 
 $default_lines = array(
 	array(
@@ -140,7 +149,7 @@ get_header();
 	<main id="primary" class="site-main home-main">
 		<section class="home-hero<?php echo $has_hero_image ? '' : ' home-hero--no-image'; ?>">
 			<div class="home-hero__content">
-				<p class="home-hero__eyebrow">JSDC — Bulk Material Handling Systems</p>
+				<p class="home-hero__eyebrow"><?php echo esc_html( $hero_eyebrow ); ?></p>
 				<h1><?php echo esc_html( $hero_title ); ?></h1>
 				<p class="home-hero__subtitle"><?php echo esc_html( $hero_subtitle ); ?></p>
 				<p class="home-hero__description"><?php echo esc_html( $hero_description ); ?></p>
@@ -159,8 +168,8 @@ get_header();
 
 		<section class="home-section home-lines">
 			<header class="home-section__header">
-				<h2><?php esc_html_e( 'Our Product Lines', 'jiangsu-xuanneng' ); ?></h2>
-				<p><?php esc_html_e( 'From single conveyors to complete bulk handling systems.', 'jiangsu-xuanneng' ); ?></p>
+				<h2><?php echo esc_html( $lines_title ); ?></h2>
+				<p><?php echo esc_html( $lines_description ); ?></p>
 			</header>
 
 			<div class="home-lines__grid">

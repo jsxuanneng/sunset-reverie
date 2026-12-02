@@ -21,6 +21,14 @@ function jsxn_register_home_fields() {
 	$fields = array();
 
 	$fields[] = array(
+		'key'     => 'field_jsxn_home_hero_eyebrow',
+		'label'   => __( 'Hero Eyebrow', 'jiangsu-xuanneng' ),
+		'name'    => 'hero_eyebrow',
+		'type'    => 'text',
+		'default_value' => __( 'JSDC — Bulk Material Handling Systems', 'jiangsu-xuanneng' ),
+	);
+
+	$fields[] = array(
 		'key'     => 'field_jsxn_home_hero_title',
 		'label'   => __( 'Hero Title', 'jiangsu-xuanneng' ),
 		'name'    => 'hero_title',
@@ -84,6 +92,23 @@ function jsxn_register_home_fields() {
 		'name'          => 'hero_secondary_url',
 		'type'          => 'url',
 		'default_value' => home_url( '/contact/' ),
+	);
+
+	$fields[] = array(
+		'key'     => 'field_jsxn_home_lines_title',
+		'label'   => __( 'Product Lines Title', 'jiangsu-xuanneng' ),
+		'name'    => 'lines_title',
+		'type'    => 'text',
+		'default_value' => __( 'Our Product Lines', 'jiangsu-xuanneng' ),
+	);
+
+	$fields[] = array(
+		'key'     => 'field_jsxn_home_lines_description',
+		'label'   => __( 'Product Lines Description', 'jiangsu-xuanneng' ),
+		'name'    => 'lines_description',
+		'type'    => 'textarea',
+		'rows'    => 3,
+		'default_value' => __( 'From single conveyors to complete bulk handling systems.', 'jiangsu-xuanneng' ),
 	);
 
 	for ( $i = 1; $i <= 6; $i++ ) {

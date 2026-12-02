@@ -67,6 +67,7 @@ return array(
 		'Explain what can be customized and what information the customer needs to provide.' => '说明可定制内容，以及客户需要提供的资料。',
 
 		'Home Page Content'           => '首页内容',
+		'Hero Eyebrow'                => '首屏眉题',
 		'Hero Title'                  => '首屏标题',
 		'Hero Subtitle'               => '首屏副标题',
 		'Hero Description'            => '首屏描述',
@@ -74,6 +75,8 @@ return array(
 		'Primary CTA URL'             => '主按钮链接',
 		'Secondary CTA Label'         => '次按钮文字',
 		'Secondary CTA URL'           => '次按钮链接',
+		'Product Lines Title'         => '产品线区块标题',
+		'Product Lines Description'   => '产品线区块描述',
 		'Product Line %d Title'       => '产品线 %d 标题',
 		'Product Line %d Description' => '产品线 %d 描述',
 		'Product Line %d Image'       => '产品线 %d 图片',
