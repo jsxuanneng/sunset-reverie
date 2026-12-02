@@ -21,6 +21,7 @@ return array(
 		'View Product'                           => 'Смотреть продукт',
 		'View Products'                          => 'Смотреть продукцию',
 		'Request a Quote'                         => 'Запросить предложение',
+		'Get a Quote'                             => 'Запросить предложение',
 		'Send Inquiry'                            => 'Отправить запрос',
 		'Product Overview'                        => 'Обзор продукта',
 		'Key Features'                            => 'Ключевые особенности',

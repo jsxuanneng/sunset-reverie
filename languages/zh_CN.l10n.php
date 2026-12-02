@@ -105,6 +105,7 @@ return array(
 		'View Product'                           => '查看产品',
 		'View Products'                          => '查看产品',
 		'Request a Quote'                         => '请求报价',
+		'Get a Quote'                             => '获取报价',
 		'Send Inquiry'                            => '发送询盘',
 		'Product Overview'                        => '产品概述',
 		'Technical Specifications'                => '技术参数',

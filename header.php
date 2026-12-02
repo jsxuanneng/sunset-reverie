@@ -60,24 +60,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div>
 
 			<div class="site-header__tools">
-				<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'jiangsu-xuanneng' ); ?>">
-					<details class="nav-mobile">
-						<summary><?php esc_html_e( 'Menu', 'jiangsu-xuanneng' ); ?></summary>
-						<?php
-						wp_nav_menu(
-							array(
-								'theme_location' => 'menu-1',
-								'menu_id'        => 'primary-menu',
-								'menu_class'     => 'nav-list',
-								'container'      => false,
-								'depth'          => 2,
-							)
-						);
-						?>
-					</details>
-				</nav>
+				<?php if ( has_nav_menu( 'menu-1' ) ) : ?>
+					<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'jiangsu-xuanneng' ); ?>">
+						<details class="nav-mobile">
+							<summary><?php esc_html_e( 'Menu', 'jiangsu-xuanneng' ); ?></summary>
+							<?php
+							wp_nav_menu(
+								array(
+									'theme_location' => 'menu-1',
+									'menu_id'        => 'primary-menu',
+									'menu_class'     => 'nav-list',
+									'container'      => false,
+									'depth'          => 2,
+								)
+							);
+							?>
+						</details>
+					</nav>
+				<?php endif; ?>
 
 				<?php jsxn_language_switcher(); ?>
+
+				<a class="button site-header__cta" href="<?php echo esc_url( jsxn_home_url() . '#contact' ); ?>">
+					<?php esc_html_e( 'Get a Quote', 'jiangsu-xuanneng' ); ?>
+				</a>
 			</div>
 		</div>
 	</header>

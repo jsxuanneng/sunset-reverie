@@ -1,7 +1,9 @@
+@use '../mixins' as m;
+
 .lang-switcher {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -13,17 +15,21 @@
 
   li + li::before {
     content: '/';
-    margin-inline: var(--space-2);
+    margin-inline: 0.25rem;
     color: var(--color-line);
   }
 
   a,
   span {
     color: var(--color-ink-soft);
-    font-size: var(--font-size-sm);
+    font-size: 0.6875rem;
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
+
+    @include m.respond-to(md) {
+      font-size: var(--font-size-sm);
+    }
   }
 
   a:hover {

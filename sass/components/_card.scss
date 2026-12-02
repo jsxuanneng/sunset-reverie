@@ -33,3 +33,24 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.product-grid--single {
+  grid-template-columns: 1fr;
+
+  @include m.respond-to(md) {
+    .product-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .product-card__media {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    .product-card__body {
+      justify-content: center;
+      padding: var(--space-8);
+    }
+  }
+}

@@ -314,7 +314,7 @@ get_header();
 
 			if ( $featured_query->have_posts() ) :
 				?>
-				<div class="product-grid">
+				<div class="product-grid<?php echo 1 === $featured_query->post_count ? ' product-grid--single' : ''; ?>">
 					<?php
 					while ( $featured_query->have_posts() ) :
 						$featured_query->the_post();
@@ -326,7 +326,7 @@ get_header();
 			<?php endif; ?>
 		</section>
 
-		<section class="home-section home-cta">
+		<section id="contact" class="home-section home-cta">
 			<h2><?php echo esc_html( $cta_title ); ?></h2>
 			<p><?php echo esc_html( $cta_description ); ?></p>
 			<a class="button" href="<?php echo esc_url( $cta_url ); ?>"><?php echo esc_html( $cta_label ); ?></a>

@@ -21,6 +21,7 @@ return array(
 		'View Product'                           => 'Produkt ansehen',
 		'View Products'                          => 'Produkte ansehen',
 		'Request a Quote'                         => 'Angebot anfragen',
+		'Get a Quote'                             => 'Angebot anfragen',
 		'Send Inquiry'                            => 'Anfrage senden',
 		'Product Overview'                        => 'Produktübersicht',
 		'Key Features'                            => 'Hauptmerkmale',
