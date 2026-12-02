@@ -37,6 +37,23 @@ function jsxn_register_home_fields() {
 	);
 
 	$fields[] = array(
+		'key'          => 'field_jsxn_home_hero_accent',
+		'label'        => __( 'Hero Accent Word', 'jiangsu-xuanneng' ),
+		'name'         => 'hero_accent',
+		'type'         => 'text',
+		'instructions' => __( 'A word or phrase already present in the hero title. It is highlighted in red.', 'jiangsu-xuanneng' ),
+	);
+
+	foreach ( range( 1, 3 ) as $caption_number ) {
+		$fields[] = array(
+			'key'   => 'field_jsxn_home_hero_caption_' . $caption_number,
+			'label' => sprintf( __( 'Hero Slide %d Caption', 'jiangsu-xuanneng' ), $caption_number ),
+			'name'  => 'hero_slide_' . $caption_number . '_caption',
+			'type'  => 'text',
+		);
+	}
+
+	$fields[] = array(
 		'key'     => 'field_jsxn_home_hero_subtitle',
 		'label'   => __( 'Hero Subtitle', 'jiangsu-xuanneng' ),
 		'name'    => 'hero_subtitle',

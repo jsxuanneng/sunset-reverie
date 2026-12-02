@@ -19,7 +19,7 @@
   }
 
   --container: #{t.$container};
-  --section-space: clamp(3rem, 6vw, 6rem);
+  --section-space: clamp(4rem, 7vw, 7rem);
   --motion-fast: 180ms;
   --motion-medium: 420ms;
   --motion-slow: 650ms;
@@ -65,8 +65,9 @@ h1,
 h2,
 h3,
 h4 {
-  line-height: 1.2;
-  font-weight: 700;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.028em;
 }
 
 h1 {
