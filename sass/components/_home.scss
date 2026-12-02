@@ -1,4 +1,5 @@
 @use '../mixins' as m;
+@use '../motion' as motion;
 @use '../tokens' as t;
 
 .home-main {
@@ -162,7 +163,7 @@
 
 .home-hero__inner {
   max-width: 920px;
-  animation: rise-in var(--motion-slow) var(--motion-ease) both;
+  animation: motion-rise-in var(--motion-slow) var(--motion-ease) both;
 }
 
 .home-hero__lines {
@@ -362,21 +363,43 @@
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 6px;
+  gap: 0.625rem;
 }
 
 .home-hero__dot {
-  width: 44px;
-  height: 2px;
-  background: rgb(255 255 255 / 24%);
+  position: relative;
+  display: block;
+  width: 1.75rem;
+  height: 1.5rem;
+  margin: 0;
+  background: transparent;
   cursor: pointer;
-  transition: background var(--motion-fast) var(--motion-ease);
+
+  &::after {
+    @include motion.transition((height, background-color));
+
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: rgb(255 255 255 / 28%);
+    transform: translateY(-50%);
+  }
+
+  &:hover::after {
+    background: rgb(255 255 255 / 55%);
+  }
 }
 
 #home-carousel-1:checked ~ .home-hero__layout label[for='home-carousel-1'],
 #home-carousel-2:checked ~ .home-hero__layout label[for='home-carousel-2'],
 #home-carousel-3:checked ~ .home-hero__layout label[for='home-carousel-3'] {
-  background: var(--color-brand);
+  &::after {
+    height: 0.875rem;
+    background: var(--color-brand);
+  }
 }
 
 .home-products {

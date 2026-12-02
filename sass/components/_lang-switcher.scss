@@ -1,4 +1,5 @@
 @use '../mixins' as m;
+@use '../motion' as motion;
 
 .lang-switcher {
   position: relative;
@@ -6,10 +7,13 @@
   color: var(--color-ink-soft);
 
   &__toggle {
+    @include motion.transition((color, border-color));
+
     display: flex;
     align-items: center;
     gap: 0.375rem;
-    padding: 0.375rem 0.5rem;
+    height: var(--header-control-height);
+    padding-inline: 0.5rem;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-sm);
     background: var(--color-paper);
@@ -18,7 +22,6 @@
     font-size: 0.6875rem;
     line-height: 1;
     white-space: nowrap;
-    transition: color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
 
     &::-webkit-details-marker {
       display: none;
@@ -61,11 +64,15 @@
     border-right: 1px solid currentcolor;
     border-bottom: 1px solid currentcolor;
     transform: rotate(45deg) translateY(-1px);
-    transition: transform var(--motion-fast) var(--motion-ease);
+    @include motion.transition(transform);
   }
 
   &[open] &__chevron {
     transform: rotate(225deg) translateY(-1px);
+  }
+
+  &[open] &__menu {
+    animation: motion-drop-in var(--motion-fast) var(--motion-ease) both;
   }
 
   &__menu {
@@ -84,6 +91,8 @@
   }
 
   &__option {
+    @include motion.transition((color, background-color));
+
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -92,7 +101,6 @@
     font-size: 0.75rem;
     text-decoration: none;
     white-space: nowrap;
-    transition: color var(--motion-fast) var(--motion-ease), background var(--motion-fast) var(--motion-ease);
 
     &:hover,
     &.is-current {
@@ -119,7 +127,7 @@
 
 @media (max-width: 767px) {
   .lang-switcher__toggle {
-    padding: 0.375rem;
+    padding-inline: 0.375rem;
   }
 
   .lang-switcher__name {

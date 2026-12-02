@@ -19,6 +19,7 @@
   }
 
   --container: #{t.$container};
+  --header-control-height: #{t.$header-control-height};
   --section-space: clamp(4rem, 7vw, 7rem);
   --motion-fast: 180ms;
   --motion-medium: 420ms;
@@ -27,18 +28,6 @@
   --shadow-sm: 0 2px 8px rgb(34 38 46 / 6%);
   --shadow-md: 0 12px 28px rgb(34 38 46 / 10%);
   --shadow-lg: 0 24px 52px rgb(34 38 46 / 16%);
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.99);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,53 @@
+@use 'sass:list';
+@use 'tokens' as t;
+
+// 全站动效统一入口：时长/缓动来自 _tokens.scss，组件只引用这里。
+@mixin transition($properties, $speed: fast, $ease: var(--motion-ease)) {
+  $declarations: ();
+
+  @each $property in $properties {
+    $declarations: list.append(
+      $declarations,
+      '#{$property} var(--motion-#{$speed}) #{$ease}',
+      comma
+    );
+  }
+
+  transition: $declarations;
+}
+
+@keyframes motion-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes motion-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes motion-bar-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
