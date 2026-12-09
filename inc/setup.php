@@ -19,6 +19,18 @@ function jsxn_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 112,
+			'width'       => 320,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
+
+	// Rank Math must emit BreadcrumbList Schema; templates reuse the same trail.
+	add_theme_support( 'rank-math-breadcrumbs' );
+	add_theme_support(
 		'html5',
 		array(
 			'search-form',

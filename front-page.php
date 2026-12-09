@@ -12,12 +12,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 $products_url = get_post_type_archive_link( 'product' );
 $products_url = $products_url ? $products_url : home_url( '/products/' );
 $contact_url  = jsxn_get_contact_url();
+$about_url    = jsxn_get_about_url();
+$insights_url = jsxn_get_insights_url();
+$about_image_field = jsxn_get_home_field( 'company_image' );
+$about_image  = '';
+
+if ( is_array( $about_image_field ) && ! empty( $about_image_field['url'] ) ) {
+	$about_image = (string) $about_image_field['url'];
+} elseif ( is_numeric( $about_image_field ) ) {
+	$about_image = (string) wp_get_attachment_url( (int) $about_image_field );
+}
+
+$about_image = $about_image ? $about_image : (string) get_option( 'jsxn_about_entrance_banner_image', '' );
+$about_image = $about_image ? $about_image : (string) get_option( 'jsxn_about_entrance_image', '' );
+if ( function_exists( 'jsxn_maybe_webp_url' ) ) {
+	$about_image = jsxn_maybe_webp_url( $about_image );
+}
 
 $hero_title       = jsxn_get_home_field( 'hero_title' );
 $hero_accent      = jsxn_get_home_field( 'hero_accent' );
 $hero_subtitle    = jsxn_get_home_field( 'hero_subtitle' );
 $hero_description = jsxn_get_home_field( 'hero_description' );
-$hero_primary_url = jsxn_get_home_field( 'hero_primary_url' );
+$hero_primary_url   = jsxn_get_home_field( 'hero_primary_url' );
+$hero_secondary_url = jsxn_get_home_field( 'hero_secondary_url' );
 
 if ( ! $hero_title ) {
 	$hero_title = __( 'Belt Conveyor Systems for Mining, Ports and Bulk Materials', 'jiangsu-xuanneng' );
@@ -31,11 +48,14 @@ if ( ! $hero_description ) {
 if ( ! $hero_primary_url ) {
 	$hero_primary_url = $products_url;
 }
+if ( ! $hero_secondary_url ) {
+	$hero_secondary_url = $contact_url;
+}
 
 $hero_image  = jsxn_get_home_field( 'hero_image' );
 $hero_slides = array();
 
-foreach ( range( 1, 3 ) as $slide_number ) {
+foreach ( range( 1, JSXN_HOME_HERO_SLIDES ) as $slide_number ) {
 	$slide   = jsxn_get_home_field( 'hero_slide_' . $slide_number . '_image' );
 	$caption = jsxn_get_home_field( 'hero_slide_' . $slide_number . '_caption' );
 
@@ -55,10 +75,9 @@ if ( empty( $hero_slides ) && ( ( is_array( $hero_image ) && ! empty( $hero_imag
 }
 
 $has_hero_image = ! empty( $hero_slides );
-$hero_cta_label = jsxn_get_home_field( 'hero_primary_label' );
-$hero_cta_label = $hero_cta_label ? $hero_cta_label : __( 'Explore Belt Conveyors', 'jiangsu-xuanneng' );
-$inquiry_label  = jsxn_get_home_field( 'hero_secondary_label' );
-$inquiry_label  = $inquiry_label ? $inquiry_label : __( 'Send Inquiry', 'jiangsu-xuanneng' );
+$quote_label    = jsxn_hero_cta_label( 'hero_secondary_label', __( 'Send Inquiry', 'jiangsu-xuanneng' ), __( 'Get a Quote', 'jiangsu-xuanneng' ) );
+$products_label = jsxn_hero_cta_label( 'hero_primary_label', __( 'Explore Belt Conveyors', 'jiangsu-xuanneng' ), __( 'View Products', 'jiangsu-xuanneng' ) );
+$hero_categories = jsxn_hero_categories();
 
 $hero_title_html = esc_html( $hero_title );
 if ( $hero_accent && false !== strpos( $hero_title, $hero_accent ) ) {
@@ -69,10 +88,65 @@ if ( $hero_accent && false !== strpos( $hero_title, $hero_accent ) ) {
 	);
 }
 
-$hero_facts = array(
+$project_defaults = array(
+	array(
+		'title'    => __( 'Mining belt conveyor system', 'jiangsu-xuanneng' ),
+		'country'  => __( 'Asia', 'jiangsu-xuanneng' ),
+		'material' => __( 'Iron ore', 'jiangsu-xuanneng' ),
+		'capacity' => __( 'Project-specific', 'jiangsu-xuanneng' ),
+		'scope'    => __( 'Design, fabrication and installation', 'jiangsu-xuanneng' ),
+		'link'     => jsxn_get_insights_url(),
+	),
+	array(
+		'title'    => __( 'Port belt conveyor system', 'jiangsu-xuanneng' ),
+		'country'  => __( 'East Asia', 'jiangsu-xuanneng' ),
+		'material' => __( 'Bulk minerals', 'jiangsu-xuanneng' ),
+		'capacity' => __( 'Project-specific', 'jiangsu-xuanneng' ),
+		'scope'    => __( 'Conveyors and transfer points', 'jiangsu-xuanneng' ),
+		'link'     => jsxn_get_insights_url(),
+	),
+	array(
+		'title'    => __( 'Overland conveying system', 'jiangsu-xuanneng' ),
+		'country'  => __( 'Southeast Asia', 'jiangsu-xuanneng' ),
+		'material' => __( 'Aggregates', 'jiangsu-xuanneng' ),
+		'capacity' => __( 'Project-specific', 'jiangsu-xuanneng' ),
+		'scope'    => __( 'Engineering and equipment supply', 'jiangsu-xuanneng' ),
+		'link'     => jsxn_get_insights_url(),
+	),
+);
+
+$projects     = array();
+$projects_title = jsxn_get_home_field( 'projects_title' );
+$projects_title = $projects_title ? $projects_title : __( 'Projects delivered worldwide', 'jiangsu-xuanneng' );
+
+for ( $i = 1; $i <= 3; $i++ ) {
+	$projects[] = array(
+		'title'    => jsxn_get_home_field( 'project_' . $i . '_title' ) ? jsxn_get_home_field( 'project_' . $i . '_title' ) : $project_defaults[ $i - 1 ]['title'],
+		'country'  => jsxn_get_home_field( 'project_' . $i . '_country' ) ? jsxn_get_home_field( 'project_' . $i . '_country' ) : $project_defaults[ $i - 1 ]['country'],
+		'material' => jsxn_get_home_field( 'project_' . $i . '_material' ) ? jsxn_get_home_field( 'project_' . $i . '_material' ) : $project_defaults[ $i - 1 ]['material'],
+		'capacity' => jsxn_get_home_field( 'project_' . $i . '_capacity' ) ? jsxn_get_home_field( 'project_' . $i . '_capacity' ) : $project_defaults[ $i - 1 ]['capacity'],
+		'scope'    => jsxn_get_home_field( 'project_' . $i . '_scope' ) ? jsxn_get_home_field( 'project_' . $i . '_scope' ) : $project_defaults[ $i - 1 ]['scope'],
+		'link'     => jsxn_get_home_field( 'project_' . $i . '_link' ) ? jsxn_get_home_field( 'project_' . $i . '_link' ) : $project_defaults[ $i - 1 ]['link'],
+	);
+}
+
+$trust_title = jsxn_get_home_field( 'trust_title' );
+$trust_title = $trust_title ? $trust_title : __( 'Qualified for demanding projects', 'jiangsu-xuanneng' );
+$export_countries = jsxn_get_home_field( 'export_countries' );
+$export_countries = $export_countries ? $export_countries : __( '12 countries served', 'jiangsu-xuanneng' );
+
+$certifications = array( 'ISO 9001', '26+ patents & awards', __( 'In-house engineering', 'jiangsu-xuanneng' ), __( 'Design to commissioning', 'jiangsu-xuanneng' ) );
+for ( $i = 1; $i <= 4; $i++ ) {
+	$cert = jsxn_get_home_field( 'cert_' . $i );
+	if ( $cert ) {
+		$certifications[ $i - 1 ] = $cert;
+	}
+}
+
+$hero_fact_defaults = array(
 	array(
 		'label' => __( 'Founded', 'jiangsu-xuanneng' ),
-		'value' => __( '2015', 'jiangsu-xuanneng' ),
+		'value' => '2015',
 	),
 	array(
 		'label' => __( 'Quality system', 'jiangsu-xuanneng' ),
@@ -88,53 +162,76 @@ $hero_facts = array(
 	),
 );
 
+$hero_facts = array();
+foreach ( $hero_fact_defaults as $i => $fact ) {
+	$step  = $i + 1;
+	$label = jsxn_get_home_field( 'hero_fact_' . $step . '_label' );
+	$value = jsxn_get_home_field( 'hero_fact_' . $step . '_value' );
+
+	$hero_facts[] = array(
+		'label' => $label ? $label : $fact['label'],
+		'value' => $value ? $value : $fact['value'],
+	);
+}
+
 $lines_title       = jsxn_get_home_field( 'lines_title' );
 $lines_description = jsxn_get_home_field( 'lines_description' );
-$lines_title       = $lines_title ? $lines_title : __( 'Belt Conveyor Solutions', 'jiangsu-xuanneng' );
-$lines_description = $lines_description ? $lines_description : __( 'Heavy-duty, long-distance and custom belt conveyor systems for mining, ports, aggregate and cement plants.', 'jiangsu-xuanneng' );
+$lines_title       = $lines_title ? $lines_title : __( 'Product Categories', 'jiangsu-xuanneng' );
+$lines_description = $lines_description ? $lines_description : __( 'Conveying systems, bulk handling equipment and components for mining, ports and industry.', 'jiangsu-xuanneng' );
 
 $default_lines = array(
 	array(
-		'title' => __( 'Heavy Duty Belt Conveyor', 'jiangsu-xuanneng' ),
-		'text'  => __( 'High-capacity conveying for large bulk materials in mining, ports and heavy industry.', 'jiangsu-xuanneng' ),
+		'title' => __( 'Belt Conveyor', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Heavy-duty, long-distance and custom belt conveying systems for bulk materials.', 'jiangsu-xuanneng' ),
+		'url'   => jsxn_product_category_url( 'belt-conveyor' ),
 	),
 	array(
-		'title' => __( 'Troughed Belt Conveyor', 'jiangsu-xuanneng' ),
-		'text'  => __( 'The proven design for continuous bulk conveying with stable belt tracking and reduced spillage.', 'jiangsu-xuanneng' ),
+		'title' => __( 'Screw Conveyor', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Enclosed screw conveying for powders, granules and industrial bulk materials.', 'jiangsu-xuanneng' ),
+		'url'   => jsxn_product_category_url( 'screw-conveyor' ),
 	),
 	array(
-		'title' => __( 'Overland Belt Conveyor', 'jiangsu-xuanneng' ),
-		'text'  => __( 'Long-distance conveying across complex terrain, reducing truck haulage and transfer points.', 'jiangsu-xuanneng' ),
+		'title' => __( 'Bucket Elevator', 'jiangsu-xuanneng' ),
+		'text'  => __( 'High-lift vertical handling of bulk materials with reliable bucket and belt design.', 'jiangsu-xuanneng' ),
+		'url'   => jsxn_product_category_url( 'bucket-elevator' ),
 	),
 	array(
-		'title' => __( 'Sidewall & Incline Belt Conveyor', 'jiangsu-xuanneng' ),
-		'text'  => __( 'Space-saving conveying at steep angles with corrugated sidewalls and cross cleats.', 'jiangsu-xuanneng' ),
+		'title' => __( 'Stacker Conveyor', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Radial, mobile, telescopic and luffing stacking systems for yards and ports.', 'jiangsu-xuanneng' ),
+		'url'   => jsxn_product_category_url( 'stacker-conveyor' ),
+	),
+	array(
+		'title' => __( 'Ship Loader', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Fixed, mobile, rail-mounted and telescopic loading solutions for bulk terminals.', 'jiangsu-xuanneng' ),
+		'url'   => jsxn_product_category_url( 'ship-loader' ),
+	),
+	array(
+		'title' => __( 'Mining/Terminal Silo', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Bulk storage and conveying interfaces for mining sites and bulk terminals.', 'jiangsu-xuanneng' ),
+		'url'   => jsxn_product_category_url( 'mining-terminal-silo' ),
 	),
 	array(
 		'title' => __( 'Conveyor Components', 'jiangsu-xuanneng' ),
-		'text'  => __( 'Idlers, pulleys and wear parts engineered for reliable conveyor operation.', 'jiangsu-xuanneng' ),
-	),
-	array(
-		'title' => __( 'Custom Conveyor Systems', 'jiangsu-xuanneng' ),
-		'text'  => __( 'EPC-ready design, fabrication and project integration for complete belt conveyor systems.', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Idlers, pulleys, belt cleaners and wear parts for reliable conveyor operation.', 'jiangsu-xuanneng' ),
+		'url'   => jsxn_product_category_url( 'conveyor-components' ),
 	),
 );
 
 $product_lines = array();
-for ( $i = 1; $i <= 6; $i++ ) {
-	$title = jsxn_get_home_field( 'line_' . $i . '_title' );
+for ( $i = 1; $i <= 7; $i++ ) {
+	$default  = $default_lines[ $i - 1 ];
+	$title    = jsxn_get_home_field( 'line_' . $i . '_title' );
+	$text     = jsxn_get_home_field( 'line_' . $i . '_description' );
+	$url      = jsxn_get_home_field( 'line_' . $i . '_url' );
+
 	if ( ! $title ) {
-		$title = $default_lines[ $i - 1 ]['title'];
+		$title = $default['title'];
 	}
-
-	$text = jsxn_get_home_field( 'line_' . $i . '_description' );
 	if ( ! $text ) {
-		$text = $default_lines[ $i - 1 ]['text'];
+		$text = $default['text'];
 	}
-
-	$url = jsxn_get_home_field( 'line_' . $i . '_url' );
 	if ( ! $url ) {
-		$url = $products_url;
+		$url = $default['url'];
 	}
 
 	$product_lines[] = array(
@@ -169,7 +266,7 @@ for ( $i = 1; $i <= 3; $i++ ) {
 	);
 }
 
-$industries = array(
+$industry_defaults = array(
 	__( 'Cement & concrete', 'jiangsu-xuanneng' ),
 	__( 'Mining & quarrying', 'jiangsu-xuanneng' ),
 	__( 'Ports & terminals', 'jiangsu-xuanneng' ),
@@ -178,7 +275,14 @@ $industries = array(
 	__( 'Fertilizer & chemical', 'jiangsu-xuanneng' ),
 );
 
-$industry_scenes = array(
+$industries = array();
+
+foreach ( range( 1, 6 ) as $industry_index ) {
+	$industry_value = jsxn_get_home_field( 'industry_tag_' . $industry_index );
+	$industries[]   = $industry_value ? $industry_value : $industry_defaults[ $industry_index - 1 ];
+}
+
+$industry_scene_defaults = array(
 	array(
 		'title' => __( 'Mining & quarrying', 'jiangsu-xuanneng' ),
 		'text'  => __( 'High-capacity haulage from pit to crusher with fewer trucks and transfer points.', 'jiangsu-xuanneng' ),
@@ -196,7 +300,48 @@ $industry_scenes = array(
 	),
 );
 
-$process_steps = array(
+$industry_scenes = array();
+
+foreach ( range( 1, 3 ) as $scene_index ) {
+	$default        = $industry_scene_defaults[ $scene_index - 1 ];
+	$scene_title    = jsxn_get_home_field( 'industry_scene_' . $scene_index . '_title' );
+	$scene_text     = jsxn_get_home_field( 'industry_scene_' . $scene_index . '_text' );
+	$scene_image    = jsxn_get_home_field( 'industry_scene_' . $scene_index . '_image' );
+
+	$industry_scenes[] = array(
+		'title'      => $scene_title ? $scene_title : $default['title'],
+		'text'       => $scene_text ? $scene_text : $default['text'],
+		'image'      => $scene_image ? 'industry_scene_' . $scene_index . '_image' : $default['image'],
+	);
+}
+
+$company_stat_defaults = array(
+	array( 'value' => '2015', 'label' => __( 'Founded', 'jiangsu-xuanneng' ) ),
+	array( 'value' => '26+', 'label' => __( 'Patents & awards', 'jiangsu-xuanneng' ) ),
+	array( 'value' => '50+', 'label' => __( 'Industries served', 'jiangsu-xuanneng' ) ),
+	array( 'value' => '300+', 'label' => __( 'Cities covered', 'jiangsu-xuanneng' ) ),
+);
+
+$company_stats = array();
+
+foreach ( range( 1, 4 ) as $stat_index ) {
+	$default      = $company_stat_defaults[ $stat_index - 1 ];
+	$stat_value   = jsxn_get_home_field( 'company_stat_' . $stat_index . '_value' );
+	$stat_label   = jsxn_get_home_field( 'company_stat_' . $stat_index . '_label' );
+
+	$company_stats[] = array(
+		'value' => $stat_value ? $stat_value : $default['value'],
+		'label' => $stat_label ? $stat_label : $default['label'],
+	);
+}
+
+$process_title = jsxn_get_home_field( 'process_title' );
+$process_title = $process_title ? $process_title : __( 'From your material to a running conveyor.', 'jiangsu-xuanneng' );
+
+$process_description = jsxn_get_home_field( 'process_description' );
+$process_description = $process_description ? $process_description : __( 'One accountable team from first calculation to commissioning and spare parts.', 'jiangsu-xuanneng' );
+
+$process_defaults = array(
 	array(
 		'title' => __( 'Consultation', 'jiangsu-xuanneng' ),
 		'text'  => __( 'Share material, capacity, distance and site layout.', 'jiangsu-xuanneng' ),
@@ -214,6 +359,23 @@ $process_steps = array(
 		'text'  => __( 'Delivery, commissioning and spare parts support.', 'jiangsu-xuanneng' ),
 	),
 );
+
+$process_steps = array();
+foreach ( $process_defaults as $i => $process ) {
+	$step = $i + 1;
+	$title = jsxn_get_home_field( 'process_' . $step . '_title' );
+	$text  = jsxn_get_home_field( 'process_' . $step . '_text' );
+	$process_steps[] = array(
+		'title' => $title ? $title : $process['title'],
+		'text'  => $text ? $text : $process['text'],
+	);
+}
+
+$projects_description = jsxn_get_home_field( 'projects_description' );
+$projects_description = $projects_description ? $projects_description : __( 'Representative applications across mining, ports and bulk material handling. Project details are confirmed during engineering.', 'jiangsu-xuanneng' );
+
+$insights_title = jsxn_get_home_field( 'insights_title' );
+$insights_title = $insights_title ? $insights_title : __( 'Ideas, cases and engineering notes.', 'jiangsu-xuanneng' );
 
 $cta_title = jsxn_get_home_field( 'cta_title' );
 $cta_title = $cta_title ? $cta_title : __( 'Need a Belt Conveyor for Your Project?', 'jiangsu-xuanneng' );
@@ -288,30 +450,34 @@ get_header();
 			<?php endif; ?>
 
 			<p class="home-hero__rail" aria-hidden="true">
-				<span>Belt conveyor systems</span>
+				<span><?php esc_html_e( 'Belt conveyor systems', 'jiangsu-xuanneng' ); ?></span>
 				<span class="home-hero__rail-line"></span>
-				<span>Wuxi · China</span>
+				<span><?php esc_html_e( 'Wuxi · China', 'jiangsu-xuanneng' ); ?></span>
 			</p>
 
 			<div class="home-hero__layout">
 				<div class="home-hero__inner">
-					<nav class="home-hero__lines" aria-label="<?php esc_attr_e( 'Belt conveyor product lines', 'jiangsu-xuanneng' ); ?>">
-						<?php foreach ( array_slice( $product_lines, 0, 5 ) as $line ) : ?>
-							<a href="<?php echo esc_url( $line['url'] ); ?>"><?php echo esc_html( $line['title'] ); ?></a>
-						<?php endforeach; ?>
-					</nav>
+					<?php if ( $hero_categories ) : ?>
+						<nav class="home-hero__chips" aria-label="<?php esc_attr_e( 'Product categories', 'jiangsu-xuanneng' ); ?>">
+							<?php foreach ( $hero_categories as $category ) : ?>
+								<a class="home-hero__chip" href="<?php echo esc_url( $category['url'] ); ?>"><?php echo esc_html( $category['name'] ); ?></a>
+							<?php endforeach; ?>
+						</nav>
+					<?php endif; ?>
 
 					<h1><?php echo $hero_title_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h1>
 
 					<p class="home-hero__lead"><?php echo esc_html( $hero_subtitle ); ?></p>
 
 					<div class="home-hero__actions">
-						<a class="button" href="<?php echo esc_url( $hero_primary_url ); ?>">
-							<?php echo esc_html( $hero_cta_label ); ?>
+						<a class="button" href="<?php echo esc_url( $hero_secondary_url ); ?>">
+							<?php echo esc_html( $quote_label ); ?>
 							<span aria-hidden="true">→</span>
 						</a>
-						<a class="button button--ghost" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $inquiry_label ); ?></a>
+						<a class="button button--ghost" href="<?php echo esc_url( $hero_primary_url ); ?>"><?php echo esc_html( $products_label ); ?></a>
 					</div>
+
+					<p class="home-hero__response"><?php echo esc_html( jsxn_response_time() ); ?></p>
 				</div>
 
 				<div class="home-hero__plate">
@@ -374,7 +540,7 @@ get_header();
 				</div>
 
 				<div class="home-product-tags">
-					<?php foreach ( array_slice( $product_lines, 4, 2 ) as $line ) : ?>
+					<?php foreach ( array_slice( $product_lines, 4, 3 ) as $line ) : ?>
 						<a class="home-product-tag" href="<?php echo esc_url( $line['url'] ); ?>">
 							<span class="home-product-tag__label"><?php esc_html_e( 'Also available', 'jiangsu-xuanneng' ); ?></span>
 							<span class="home-product-tag__title"><?php echo esc_html( $line['title'] ); ?></span>
@@ -416,9 +582,9 @@ get_header();
 				<div class="home-section-head">
 					<div>
 						<p class="home-eyebrow">03 / <?php esc_html_e( 'Industries', 'jiangsu-xuanneng' ); ?></p>
-						<h2><?php esc_html_e( 'Built for the materials you actually move.', 'jiangsu-xuanneng' ); ?></h2>
+						<h2><?php echo esc_html( jsxn_get_home_field( 'industries_title' ) ? jsxn_get_home_field( 'industries_title' ) : __( 'Built for the materials you actually move.', 'jiangsu-xuanneng' ) ); ?></h2>
 					</div>
-					<p class="home-lead"><?php esc_html_e( 'Cement, aggregate, coal, fertilizer and asphalt each behave differently in a conveyor. We size the belt, drive and discharge around the material, not the catalogue.', 'jiangsu-xuanneng' ); ?></p>
+					<p class="home-lead"><?php echo esc_html( jsxn_get_home_field( 'industries_description' ) ? jsxn_get_home_field( 'industries_description' ) : __( 'Cement, aggregate, coal, fertilizer and asphalt each behave differently in a conveyor. We size the belt, drive and discharge around the material, not the catalogue.', 'jiangsu-xuanneng' ) ); ?></p>
 				</div>
 
 				<div class="home-industry-scenes">
@@ -446,14 +612,56 @@ get_header();
 			</div>
 		</section>
 
+		<section id="projects" class="home-section home-projects">
+			<div class="home-container">
+				<div class="home-section-head">
+					<div>
+						<p class="home-eyebrow">04 / <?php esc_html_e( 'Featured projects', 'jiangsu-xuanneng' ); ?></p>
+						<h2><?php echo esc_html( $projects_title ); ?></h2>
+					</div>
+					<p class="home-lead"><?php echo esc_html( $projects_description ); ?></p>
+				</div>
+
+				<div class="home-project-grid">
+					<?php foreach ( $projects as $project ) : ?>
+						<article class="home-project-card">
+							<p class="home-project-card__country"><?php echo esc_html( $project['country'] ); ?></p>
+							<h3><?php echo esc_html( $project['title'] ); ?></h3>
+							<dl>
+								<div><dt><?php esc_html_e( 'Project material', 'jiangsu-xuanneng' ); ?></dt><dd><?php echo esc_html( $project['material'] ); ?></dd></div>
+								<div><dt><?php esc_html_e( 'Project capacity', 'jiangsu-xuanneng' ); ?></dt><dd><?php echo esc_html( $project['capacity'] ); ?></dd></div>
+								<div><dt><?php esc_html_e( 'Project scope', 'jiangsu-xuanneng' ); ?></dt><dd><?php echo esc_html( $project['scope'] ); ?></dd></div>
+							</dl>
+							<a href="<?php echo esc_url( $project['link'] ); ?>"><?php esc_html_e( 'View similar projects', 'jiangsu-xuanneng' ); ?> <span aria-hidden="true">→</span></a>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		</section>
+
+		<section id="trust" class="home-section home-trust">
+			<div class="home-container home-trust__inner">
+				<div>
+					<p class="home-eyebrow home-eyebrow--light">05 / <?php esc_html_e( 'Qualification', 'jiangsu-xuanneng' ); ?></p>
+					<h2><?php echo esc_html( $trust_title ); ?></h2>
+					<p class="home-lead home-lead--light"><?php echo esc_html( $export_countries ); ?></p>
+				</div>
+				<ul class="home-trust__badges">
+					<?php foreach ( $certifications as $certification ) : ?>
+						<li><?php echo esc_html( $certification ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</section>
+
 		<section id="process" class="home-section home-process">
 			<div class="home-container">
 				<div class="home-section-head">
 					<div>
-						<p class="home-eyebrow">04 / <?php esc_html_e( 'How we work', 'jiangsu-xuanneng' ); ?></p>
-						<h2><?php esc_html_e( 'From your material to a running conveyor.', 'jiangsu-xuanneng' ); ?></h2>
+						<p class="home-eyebrow">06 / <?php esc_html_e( 'How we work', 'jiangsu-xuanneng' ); ?></p>
+						<h2><?php echo esc_html( $process_title ); ?></h2>
 					</div>
-					<p class="home-lead"><?php esc_html_e( 'One accountable team from first calculation to commissioning and spare parts.', 'jiangsu-xuanneng' ); ?></p>
+					<p class="home-lead"><?php echo esc_html( $process_description ); ?></p>
 				</div>
 
 				<ol class="home-process-grid">
@@ -468,10 +676,83 @@ get_header();
 			</div>
 		</section>
 
+		<section id="company" class="home-section home-company">
+			<div class="home-container home-company__grid">
+				<div>
+					<p class="home-eyebrow">07 / <?php esc_html_e( 'About JSDC', 'jiangsu-xuanneng' ); ?></p>
+					<h2><?php echo esc_html( jsxn_get_home_field( 'company_title' ) ? jsxn_get_home_field( 'company_title' ) : __( 'Trusted manufacturer behind every conveyor.', 'jiangsu-xuanneng' ) ); ?></h2>
+					<p class="home-lead">
+						<?php echo esc_html( jsxn_get_home_field( 'company_description' ) ? jsxn_get_home_field( 'company_description' ) : __( 'Founded in 2015 in Wuxi, JSDC combines in-house engineering, standard production and complete testing. 26+ patents and awards support every custom conveying project.', 'jiangsu-xuanneng' ) ); ?>
+					</p>
+					<a class="home-company__link" href="<?php echo esc_url( $about_url ); ?>">
+						<?php echo esc_html( jsxn_get_home_field( 'company_link_label' ) ? jsxn_get_home_field( 'company_link_label' ) : __( 'Learn about JSDC', 'jiangsu-xuanneng' ) ); ?>
+						<span aria-hidden="true">→</span>
+					</a>
+				</div>
+				<div class="home-company__visual">
+					<?php if ( $about_image ) : ?>
+						<img
+							class="home-company__image"
+							src="<?php echo esc_url( $about_image ); ?>"
+							alt="<?php esc_attr_e( 'JSDC factory entrance in Wuxi, Jiangsu, China.', 'jiangsu-xuanneng' ); ?>"
+							loading="lazy"
+							decoding="async"
+						>
+					<?php endif; ?>
+					<div class="home-company__stats">
+						<?php foreach ( $company_stats as $stat ) : ?>
+							<div class="home-company__stat">
+								<strong><?php echo esc_html( $stat['value'] ); ?></strong>
+								<span><?php echo esc_html( $stat['label'] ); ?></span>
+							</div>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<?php
+		$latest_args = array(
+			'post_type'           => 'post',
+			'posts_per_page'      => 3,
+			'ignore_sticky_posts' => true,
+		);
+		if ( function_exists( 'pll_current_language' ) && pll_current_language() ) {
+			$latest_args['lang'] = pll_current_language();
+		}
+		$latest_query = new WP_Query( $latest_args );
+		?>
+
+		<?php if ( $latest_query->have_posts() ) : ?>
+			<section id="insights" class="home-section home-insights">
+				<div class="home-container">
+					<div class="home-section-head">
+						<div>
+							<p class="home-eyebrow">08 / <?php esc_html_e( 'Insights', 'jiangsu-xuanneng' ); ?></p>
+							<h2><?php echo esc_html( $insights_title ); ?></h2>
+						</div>
+						<a class="insight-card__link" href="<?php echo esc_url( $insights_url ); ?>">
+							<?php esc_html_e( 'All articles', 'jiangsu-xuanneng' ); ?>
+							<span aria-hidden="true">→</span>
+						</a>
+					</div>
+					<div class="insights-grid">
+						<?php
+						while ( $latest_query->have_posts() ) :
+							$latest_query->the_post();
+							get_template_part( 'template-parts/content', 'insight-card' );
+						endwhile;
+						?>
+					</div>
+				</div>
+			</section>
+			<?php wp_reset_postdata(); ?>
+		<?php endif; ?>
+
 		<section id="contact" class="home-section home-cta">
 			<div class="home-container home-cta__grid">
 				<div>
-					<p class="home-eyebrow home-eyebrow--light">05 / <?php esc_html_e( 'Request a quote', 'jiangsu-xuanneng' ); ?></p>
+					<p class="home-eyebrow home-eyebrow--light">09 / <?php esc_html_e( 'Request a quote', 'jiangsu-xuanneng' ); ?></p>
 					<h2><?php echo esc_html( $cta_title ); ?></h2>
 					<p class="home-lead home-lead--light"><?php echo esc_html( $cta_description ); ?></p>
 				</div>

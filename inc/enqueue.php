@@ -9,6 +9,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+add_action( 'wp_head', 'jsxn_preload_stylesheet', 1 );
+/**
+ * Start the main stylesheet download before the rest of wp_head.
+ *
+ * The bundle stays render-blocking on purpose: making it asynchronous without
+ * a complete critical-CSS extract causes a flash of unstyled content and can
+ * raise CLS, which costs more than the early-fetch gain.
+ */
+function jsxn_preload_stylesheet() {
+	if ( is_admin() ) {
+		return;
+	}
+
+	$url = add_query_arg( 'ver', JSXN_THEME_VERSION, get_stylesheet_uri() );
+	echo '<link rel="preload" href="' . esc_url( $url ) . '" as="style">' . "\n";
+}
+
 add_action( 'wp_enqueue_scripts', 'jsxn_enqueue_assets' );
 /**
  * Enqueue the compiled stylesheet and the front-page carousel script.
@@ -21,10 +38,69 @@ function jsxn_enqueue_assets() {
 		JSXN_THEME_VERSION
 	);
 
+	wp_enqueue_script(
+		'jsxn-disclosure-dismiss',
+		get_template_directory_uri() . '/assets/js/disclosure-dismiss.js',
+		array(),
+		JSXN_THEME_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
+	wp_enqueue_script(
+		'jsxn-lightbox-nav',
+		get_template_directory_uri() . '/assets/js/lightbox-nav.js',
+		array(),
+		JSXN_THEME_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
+	if ( 'hidden' !== get_option( 'jsxn_floating_contact_position', 'right' ) ) {
+		wp_enqueue_script(
+			'jsxn-whatsapp-chat',
+			get_template_directory_uri() . '/assets/js/whatsapp-chat.js',
+			array(),
+			JSXN_THEME_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
 	if ( is_front_page() ) {
 		wp_enqueue_script(
 			'jsxn-hero-carousel',
 			get_template_directory_uri() . '/assets/js/hero-carousel.js',
+			array(),
+			JSXN_THEME_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+
+		wp_enqueue_script(
+			'jsxn-header-overlay',
+			get_template_directory_uri() . '/assets/js/header-overlay.js',
+			array(),
+			JSXN_THEME_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
+	if ( is_page_template( 'page-about.php' ) ) {
+		wp_enqueue_script(
+			'jsxn-certificates-carousel',
+			get_template_directory_uri() . '/assets/js/certificates-carousel.js',
 			array(),
 			JSXN_THEME_VERSION,
 			array(

@@ -19,8 +19,9 @@
   }
 
   --container: #{t.$container};
+  --header-height: #{t.$header-height};
   --header-control-height: #{t.$header-control-height};
-  --section-space: clamp(4rem, 7vw, 7rem);
+  --section-space: clamp(3rem, 5vw, 4.5rem);
   --motion-fast: 180ms;
   --motion-medium: 420ms;
   --motion-slow: 650ms;
@@ -79,10 +80,6 @@ a {
   color: var(--color-brand);
   text-decoration: none;
 
-  &:hover {
-    text-decoration: underline;
-  }
-
   @include m.focus-ring;
 }
 
@@ -106,6 +103,13 @@ hr {
     width: 100%;
     border-collapse: collapse;
     margin-bottom: var(--space-4);
+  }
+
+  table,
+  .product-specs {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 
     th,
     td {

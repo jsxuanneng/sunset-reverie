@@ -1,4 +1,5 @@
 @use 'sass:list';
+@use 'sass:string';
 @use 'tokens' as t;
 
 // 全站动效统一入口：时长/缓动来自 _tokens.scss，组件只引用这里。
@@ -8,7 +9,7 @@
   @each $property in $properties {
     $declarations: list.append(
       $declarations,
-      '#{$property} var(--motion-#{$speed}) #{$ease}',
+      string.unquote('#{$property} var(--motion-#{$speed}) #{$ease}'),
       comma
     );
   }

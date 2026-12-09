@@ -63,14 +63,6 @@ function jsxn_register_product_fields() {
 					'wrapper'      => array( 'width' => '50' ),
 				),
 				array(
-					'key'          => 'field_jsxn_material',
-					'label'        => __( 'Material', 'jiangsu-xuanneng' ),
-					'name'         => 'material',
-					'type'         => 'text',
-					'instructions' => __( 'Main structure and contact material.', 'jiangsu-xuanneng' ),
-					'wrapper'      => array( 'width' => '50' ),
-				),
-				array(
 					'key'          => 'field_jsxn_moq',
 					'label'        => __( 'MOQ', 'jiangsu-xuanneng' ),
 					'name'         => 'moq',
@@ -139,6 +131,52 @@ function jsxn_register_product_fields() {
 					'return_format' => 'array',
 					'preview_size'  => 'thumbnail',
 					'wrapper'       => array( 'width' => '50' ),
+				),
+				array(
+					'key'           => 'field_jsxn_datasheet',
+					'label'         => __( 'Datasheet', 'jiangsu-xuanneng' ),
+					'name'          => 'datasheet',
+					'type'          => 'file',
+					'instructions'  => __( 'PDF or document. Leave empty to show Request Datasheet.', 'jiangsu-xuanneng' ),
+					'return_format' => 'array',
+				),
+				array(
+					'key'     => 'field_jsxn_datasheet_label',
+					'label'   => __( 'Datasheet Button Label', 'jiangsu-xuanneng' ),
+					'name'    => 'datasheet_label',
+					'type'    => 'text',
+					'instructions' => __( 'Optional override for the product hero button.', 'jiangsu-xuanneng' ),
+				),
+				array(
+					'key'     => 'field_jsxn_buying_info_title',
+					'label'   => __( 'Buying Information Title', 'jiangsu-xuanneng' ),
+					'name'    => 'buying_info_title',
+					'type'    => 'text',
+					'default_value' => 'Buying information',
+				),
+				array(
+					'key'           => 'field_jsxn_buying_info',
+					'label'         => __( 'Buying Information', 'jiangsu-xuanneng' ),
+					'name'          => 'buying_info',
+					'type'          => 'repeater',
+					'instructions'  => __( 'Leave empty to use the default trade and service information.', 'jiangsu-xuanneng' ),
+					'button_label'  => __( 'Add row', 'jiangsu-xuanneng' ),
+					'layout'        => 'table',
+					'fields'        => array(
+						array(
+							'key'   => 'field_jsxn_buying_term',
+							'label' => __( 'Term', 'jiangsu-xuanneng' ),
+							'name'  => 'term',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'field_jsxn_buying_value',
+							'label' => __( 'Value', 'jiangsu-xuanneng' ),
+							'name'  => 'value',
+							'type'  => 'textarea',
+							'rows'  => 2,
+						),
+					),
 				),
 			),
 			'location'              => $location,
@@ -213,14 +251,6 @@ function jsxn_register_product_fields() {
 					'instructions' => __( 'Mining, ports, quarries, cement plants, etc.', 'jiangsu-xuanneng' ),
 					'wrapper'      => array( 'width' => '50' ),
 				),
-				array(
-					'key'          => 'field_jsxn_customization',
-					'label'        => __( 'Customization Notes', 'jiangsu-xuanneng' ),
-					'name'         => 'customization',
-					'type'         => 'textarea',
-					'instructions' => __( 'Explain what can be customized and what information the customer needs to provide.', 'jiangsu-xuanneng' ),
-					'rows'         => 4,
-				),
 			),
 			'location'              => $location,
 			'menu_order'            => 20,
@@ -229,6 +259,127 @@ function jsxn_register_product_fields() {
 			'label_placement'       => 'top',
 			'instruction_placement' => 'label',
 			'hide_on_screen'        => $hidden,
+			'active'                => 1,
+		)
+	);
+}
+
+add_action( 'acf/init', 'jsxn_register_product_category_fields' );
+/**
+ * Register product category SEO and FAQ fields.
+ */
+function jsxn_register_product_category_fields() {
+	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+		return;
+	}
+
+	acf_add_local_field_group(
+		array(
+			'key'      => 'group_jsxn_product_category',
+			'title'    => __( 'Product Category Content', 'jiangsu-xuanneng' ),
+			'fields'   => array(
+				array(
+					'key'           => 'field_jsxn_cat_intro',
+					'label'         => __( 'SEO Intro Text', 'jiangsu-xuanneng' ),
+					'name'          => 'category_intro',
+					'type'          => 'textarea',
+					'rows'          => 3,
+					'instructions'  => __( 'Leave empty to use the translated theme default.', 'jiangsu-xuanneng' ),
+				),
+				array(
+					'key'     => 'field_jsxn_cat_faq_title',
+					'label'   => __( 'FAQ Title', 'jiangsu-xuanneng' ),
+					'name'    => 'category_faq_title',
+					'type'    => 'text',
+					'default_value' => 'Frequently asked questions',
+				),
+				array(
+					'key'           => 'field_jsxn_cat_faqs',
+					'label'         => __( 'Category FAQs', 'jiangsu-xuanneng' ),
+					'name'          => 'category_faqs',
+					'type'          => 'repeater',
+					'button_label'  => __( 'Add FAQ', 'jiangsu-xuanneng' ),
+					'layout'        => 'table',
+					'fields'        => array(
+						array(
+							'key'   => 'field_jsxn_cat_faq_question',
+							'label' => __( 'Question', 'jiangsu-xuanneng' ),
+							'name'  => 'question',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'field_jsxn_cat_faq_answer',
+							'label' => __( 'Answer', 'jiangsu-xuanneng' ),
+							'name'  => 'answer',
+							'type'  => 'textarea',
+							'rows'  => 3,
+						),
+					),
+				),
+			),
+			'location' => array(
+				array(
+					array(
+						'param'    => 'taxonomy',
+						'operator' => '==',
+						'value'    => 'product_cat',
+					),
+				),
+			),
+			'active' => 1,
+		)
+	);
+}
+
+add_action( 'acf/init', 'jsxn_register_post_fields' );
+/**
+ * Register the article cover field group.
+ */
+function jsxn_register_post_fields() {
+	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+		return;
+	}
+
+	acf_add_local_field_group(
+		array(
+			'key'      => 'group_jsxn_post_cover',
+			'title'    => __( 'Article Cover', 'jiangsu-xuanneng' ),
+			'fields'   => array(
+				array(
+					'key'           => 'field_jsxn_cover_image',
+					'label'         => __( 'Cover Image', 'jiangsu-xuanneng' ),
+					'name'          => 'cover_image',
+					'type'          => 'image',
+					'instructions'  => __( 'Used on the article list, related posts and optionally the article detail page. Recommended 1600x900 WebP under 150 KB.', 'jiangsu-xuanneng' ),
+					'return_format' => 'array',
+					'preview_size'  => 'medium',
+				),
+				array(
+					'key'           => 'field_jsxn_show_cover_image',
+					'label'         => __( 'Show cover on article page', 'jiangsu-xuanneng' ),
+					'name'          => 'show_cover_image',
+					'type'          => 'true_false',
+					'instructions'  => __( 'Turn off to hide the cover image at the top of the article detail page. The card image stays unchanged.', 'jiangsu-xuanneng' ),
+					'default_value' => 1,
+					'ui'            => 1,
+					'ui_on_text'    => __( 'Show', 'jiangsu-xuanneng' ),
+					'ui_off_text'   => __( 'Hide', 'jiangsu-xuanneng' ),
+				),
+			),
+			'location' => array(
+				array(
+					array(
+						'param'    => 'post_type',
+						'operator' => '==',
+						'value'    => 'post',
+					),
+				),
+			),
+			'menu_order'            => 5,
+			'position'              => 'acf_after_title',
+			'style'                 => 'seamless',
+			'label_placement'       => 'top',
+			'instruction_placement' => 'label',
 			'active'                => 1,
 		)
 	);

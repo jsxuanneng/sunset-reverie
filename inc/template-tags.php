@@ -110,9 +110,206 @@ if ( ! function_exists( 'jsxn_get_contact_url' ) ) {
 	 * @return string
 	 */
 	function jsxn_get_contact_url() {
-		$page = get_page_by_path( 'contact' );
+		static $url = null;
 
-		return $page ? get_permalink( $page ) : home_url( '/contact/' );
+		if ( null !== $url ) {
+			return $url;
+		}
+
+		$page_id = 0;
+		$query   = new WP_Query(
+			array(
+				'post_type'           => 'page',
+				'pagename'            => 'contact',
+				'posts_per_page'      => 1,
+				'no_found_rows'       => true,
+				'ignore_sticky_posts' => true,
+				'lang'                => 'en',
+			)
+		);
+
+		if ( $query->have_posts() ) {
+			$page_id = (int) $query->posts[0]->ID;
+		}
+		wp_reset_postdata();
+
+		if ( ! $page_id ) {
+			$page    = get_page_by_path( 'contact' );
+			$page_id = $page ? (int) $page->ID : 0;
+		}
+
+		if ( $page_id && function_exists( 'pll_get_post' ) ) {
+			$translated_id = pll_get_post( $page_id );
+			if ( $translated_id ) {
+				$page_id = (int) $translated_id;
+			}
+		}
+
+		$url = $page_id ? get_permalink( $page_id ) : home_url( '/contact/' );
+
+		return $url;
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_about_url' ) ) {
+	/**
+	 * Return the about page URL with a safe fallback.
+	 *
+	 * @return string
+	 */
+	function jsxn_get_about_url() {
+		static $url = null;
+
+		if ( null !== $url ) {
+			return $url;
+		}
+
+		$page_id = (int) get_option( 'jsxn_about_page_id', 0 );
+
+		if ( $page_id && function_exists( 'pll_get_post' ) ) {
+			$translated_id = pll_get_post( $page_id );
+			if ( $translated_id ) {
+				$page_id = (int) $translated_id;
+			}
+		}
+
+		$url = $page_id ? get_permalink( $page_id ) : jsxn_home_url() . 'about/';
+
+		return $url;
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_insights_url' ) ) {
+	/**
+	 * Return the insights page URL with a safe fallback.
+	 *
+	 * @return string
+	 */
+	function jsxn_get_insights_url() {
+		static $url = null;
+
+		if ( null !== $url ) {
+			return $url;
+		}
+
+		$page_id = (int) get_option( 'jsxn_insights_page_id', 0 );
+
+		if ( $page_id && function_exists( 'pll_get_post' ) ) {
+			$translated_id = pll_get_post( $page_id );
+			if ( $translated_id ) {
+				$page_id = (int) $translated_id;
+			}
+		}
+
+		$url = $page_id ? get_permalink( $page_id ) : jsxn_home_url() . 'insights/';
+
+		return $url;
+	}
+}
+
+if ( ! function_exists( 'jsxn_legal_page_url' ) ) {
+	/**
+	 * Return a legal page URL in the current language.
+	 *
+	 * @param string $slug English source page slug.
+	 * @return string
+	 */
+	function jsxn_legal_page_url( $slug ) {
+		static $urls = array();
+
+		$language = function_exists( 'pll_current_language' ) ? (string) pll_current_language() : '';
+		$cache_key = ( $language ? $language : 'default' ) . ':' . $slug;
+
+		if ( isset( $urls[ $cache_key ] ) ) {
+			return $urls[ $cache_key ];
+		}
+
+		$page = get_page_by_path( $slug, OBJECT, 'page' );
+		$page_id = $page ? (int) $page->ID : 0;
+
+		if ( $page_id && function_exists( 'pll_get_post' ) ) {
+			$translated_id = pll_get_post( $page_id );
+			if ( $translated_id ) {
+				$page_id = (int) $translated_id;
+			}
+		}
+
+		$urls[ $cache_key ] = $page_id ? get_permalink( $page_id ) : home_url( '/' . $slug . '/' );
+
+		return $urls[ $cache_key ];
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_support_url' ) ) {
+	/**
+	 * Return the technical support page URL with a safe fallback.
+	 *
+	 * @return string
+	 */
+	function jsxn_get_support_url() {
+		static $url = null;
+
+		if ( null !== $url ) {
+			return $url;
+		}
+
+		$page_id = (int) get_option( 'jsxn_support_page_id', 0 );
+
+		if ( $page_id && function_exists( 'pll_get_post' ) ) {
+			$translated_id = pll_get_post( $page_id );
+			if ( $translated_id ) {
+				$page_id = (int) $translated_id;
+			}
+		}
+
+		$url = $page_id ? get_permalink( $page_id ) : jsxn_home_url() . 'support/';
+
+		return $url;
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_post_cover_id' ) ) {
+	/**
+	 * Resolve the article cover image ID.
+	 *
+	 * @param int|null $post_id Post ID.
+	 * @return int
+	 */
+	function jsxn_get_post_cover_id( $post_id = null ) {
+		$post_id = $post_id ? $post_id : get_the_ID();
+
+		if ( function_exists( 'get_field' ) ) {
+			$cover = get_field( 'cover_image', $post_id );
+
+			if ( is_array( $cover ) && ! empty( $cover['ID'] ) ) {
+				return (int) $cover['ID'];
+			}
+
+			if ( is_numeric( $cover ) ) {
+				return (int) $cover;
+			}
+		}
+
+		return (int) get_post_thumbnail_id( $post_id );
+	}
+}
+
+if ( ! function_exists( 'jsxn_show_post_cover' ) ) {
+	/**
+	 * Whether the article detail page should display its cover image.
+	 *
+	 * @param int|null $post_id Post ID.
+	 * @return bool
+	 */
+	function jsxn_show_post_cover( $post_id = null ) {
+		$post_id = $post_id ? $post_id : get_the_ID();
+		$value   = get_post_meta( $post_id, 'show_cover_image', true );
+
+		if ( '' === $value ) {
+			return true;
+		}
+
+		return '1' === (string) $value;
 	}
 }
 
@@ -139,6 +336,245 @@ if ( ! function_exists( 'jsxn_get_product_hero_id' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jsxn_get_localized_term_id' ) ) {
+	/**
+	 * Resolve the current-language term for a fixed English term ID.
+	 *
+	 * @param int $english_term_id English taxonomy term ID.
+	 * @return int
+	 */
+	function jsxn_get_localized_term_id( $english_term_id ) {
+		$term_id = (int) $english_term_id;
+
+		if ( $term_id && function_exists( 'pll_get_term' ) ) {
+			$translated = pll_get_term( $term_id );
+			if ( $translated ) {
+				return (int) $translated;
+			}
+		}
+
+		return $term_id;
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_project_cases_term_id' ) ) {
+	/**
+	 * Return the English Project Cases term ID from theme options.
+	 *
+	 * @return int
+	 */
+	function jsxn_get_project_cases_term_id() {
+		$term_ids = (array) get_option( 'jsxn_category_term_ids', array() );
+		$term_id  = isset( $term_ids['project-cases'] ) ? (int) $term_ids['project-cases'] : 0;
+
+		return $term_id ? $term_id : 148;
+	}
+}
+
+if ( ! function_exists( 'jsxn_is_project_case' ) ) {
+	/**
+	 * Whether the current post belongs to the localized Project Cases category.
+	 *
+	 * @return bool
+	 */
+	function jsxn_is_project_case() {
+		$term_id = jsxn_get_localized_term_id( jsxn_get_project_cases_term_id() );
+
+		return $term_id && has_term( array( $term_id ), 'category' );
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_related_case_posts' ) ) {
+	/**
+	 * Get project case articles for the current language.
+	 *
+	 * @param int $limit Maximum number of cases.
+	 * @return array
+	 */
+	function jsxn_get_related_case_posts( $limit = 3 ) {
+		$term_id = jsxn_get_localized_term_id( jsxn_get_project_cases_term_id() );
+
+		if ( ! $term_id ) {
+			return array();
+		}
+
+		$args = array(
+			'post_type'           => 'post',
+			'cat'                 => $term_id,
+			'posts_per_page'      => absint( $limit ),
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+		);
+
+		if ( function_exists( 'pll_current_language' ) ) {
+			$args['lang'] = pll_current_language();
+		}
+
+		$query = new WP_Query( $args );
+		$posts = $query->posts;
+		wp_reset_postdata();
+
+		return $posts;
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_related_component_products' ) ) {
+	/**
+	 * Get conveyor component products for the current language.
+	 *
+	 * @param int $limit Maximum number of products.
+	 * @return array
+	 */
+	function jsxn_get_related_component_products( $limit = 3 ) {
+		$source = function_exists( 'jsxn_product_source_term' ) ? jsxn_product_source_term( 'conveyor-components' ) : null;
+
+		if ( ! $source ) {
+			return array();
+		}
+
+		$term_id = jsxn_get_localized_term_id( (int) $source->term_id );
+
+		if ( ! $term_id ) {
+			return array();
+		}
+
+		$args = array(
+			'post_type'           => 'product',
+			'posts_per_page'      => absint( $limit ),
+			'post__not_in'        => array( get_the_ID() ),
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+			'tax_query'           => array(
+				array(
+					'taxonomy' => 'product_cat',
+					'field'    => 'term_id',
+					'terms'    => array( $term_id ),
+				),
+			),
+		);
+
+		if ( function_exists( 'pll_current_language' ) ) {
+			$args['lang'] = pll_current_language();
+		}
+
+		$query = new WP_Query( $args );
+		$posts = $query->posts;
+		wp_reset_postdata();
+
+		return $posts;
+	}
+}
+
+if ( ! function_exists( 'jsxn_image_alt' ) ) {
+	/**
+	 * Resolve a descriptive alt text for an attachment.
+	 *
+	 * The curated media-library alt always wins. When it is empty, fall back to
+	 * the title of the content the image illustrates so no meaningful image is
+	 * rendered with alt="".
+	 *
+	 * @param int    $image_id Attachment ID.
+	 * @param string $fallback Descriptive fallback (usually the content title).
+	 * @return string
+	 */
+	function jsxn_image_alt( $image_id, $fallback = '' ) {
+		$alt = $image_id ? trim( (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) ) : '';
+
+		if ( '' !== $alt ) {
+			return $alt;
+		}
+
+		$fallback = trim( (string) $fallback );
+
+		if ( '' !== $fallback ) {
+			return $fallback;
+		}
+
+		return $image_id ? (string) get_the_title( $image_id ) : '';
+	}
+}
+
+if ( ! function_exists( 'jsxn_lightbox_image' ) ) {
+	/**
+	 * Print an image with a CSS-only zoom overlay.
+	 *
+	 * No JavaScript is required: a visually hidden checkbox drives the overlay,
+	 * and clicking the backdrop or close control unchecks it.
+	 *
+	 * @param int                  $image_id   Attachment ID.
+	 * @param string               $size       Thumbnail size for the visible image.
+	 * @param array<string,string> $image_args Attributes for the visible image.
+	 */
+	function jsxn_lightbox_image( $image_id, $size, $image_args = array() ) {
+		static $instance = 0;
+
+		$image_id = (int) $image_id;
+
+		if ( ! $image_id ) {
+			return;
+		}
+
+		if ( empty( $image_args['alt'] ) ) {
+			$image_args['alt'] = jsxn_image_alt( $image_id, get_the_title() );
+		}
+
+		$zoom_tip = '';
+		if ( ! empty( $image_args['zoom_tip'] ) ) {
+			$zoom_tip = (string) $image_args['zoom_tip'];
+			unset( $image_args['zoom_tip'] );
+		}
+
+		$image = wp_get_attachment_image( $image_id, $size, false, $image_args );
+		if ( ! $image ) {
+			return;
+		}
+
+		$large_url = wp_get_attachment_image_url( $image_id, 'large' );
+
+		if ( ! $large_url ) {
+			echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			return;
+		}
+
+		$instance++;
+		$toggle_id  = 'product-lightbox-' . $instance;
+		$close_text = __( 'Close image', 'jiangsu-xuanneng' );
+
+		echo '<div class="product-lightbox">';
+		echo '<input class="product-lightbox__toggle" type="checkbox" id="' . esc_attr( $toggle_id ) . '">';
+		echo '<label class="product-lightbox__trigger" for="' . esc_attr( $toggle_id ) . '" aria-label="' . esc_attr( $image_args['alt'] ) . '">' . $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $zoom_tip ) {
+			echo '<span class="product-lightbox__tip" aria-hidden="true">' . esc_html( $zoom_tip ) . '</span>';
+		}
+		echo '</label>';
+		echo '<div class="product-lightbox__overlay">';
+		echo '<label class="product-lightbox__backdrop" for="' . esc_attr( $toggle_id ) . '" aria-label="' . esc_attr( $close_text ) . '"></label>';
+		echo '<div class="product-lightbox__dialog">';
+		echo '<img src="' . esc_url( $large_url ) . '" alt="' . esc_attr( $image_args['alt'] ) . '" loading="lazy" decoding="async">';
+		echo '<label class="product-lightbox__close" for="' . esc_attr( $toggle_id ) . '" role="button" aria-label="' . esc_attr( $close_text ) . '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5 19 19M19 5 5 19"/></svg></label>';
+		echo '<div class="product-lightbox__nav">';
+		echo '<button class="product-lightbox__nav-btn product-lightbox__nav-btn--prev" type="button" aria-label="' . esc_attr__( 'Previous image', 'jiangsu-xuanneng' ) . '"></button>';
+		echo '<button class="product-lightbox__nav-btn product-lightbox__nav-btn--next" type="button" aria-label="' . esc_attr__( 'Next image', 'jiangsu-xuanneng' ) . '"></button>';
+		echo '</div>';
+		echo '</div>';
+		echo '</div>';
+		echo '</div>';
+	}
+}
+
+if ( ! function_exists( 'jsxn_product_lightbox_image' ) ) {
+	/**
+	 * Backward-compatible alias for product templates.
+	 *
+	 * @param int                  $image_id   Attachment ID.
+	 * @param string               $size       Thumbnail size.
+	 * @param array<string,string> $image_args Image attributes.
+	 */
+	function jsxn_product_lightbox_image( $image_id, $size, $image_args = array() ) {
+		jsxn_lightbox_image( $image_id, $size, $image_args );
+	}
+}
+
 if ( ! function_exists( 'jsxn_product_hero_image' ) ) {
 	/**
 	 * Print the product hero image with LCP-friendly attributes.
@@ -150,12 +586,12 @@ if ( ! function_exists( 'jsxn_product_hero_image' ) ) {
 			return;
 		}
 
-		echo wp_get_attachment_image(
+		jsxn_product_lightbox_image(
 			$image_id,
 			'large',
-			false,
 			array(
 				'class'         => 'product-hero__image',
+				'alt'           => jsxn_image_alt( $image_id, get_the_title() ),
 				'fetchpriority' => 'high',
 				'decoding'      => 'async',
 			)
@@ -190,12 +626,12 @@ if ( ! function_exists( 'jsxn_product_gallery' ) ) {
 
 		echo '<div class="product-gallery">';
 		foreach ( $image_ids as $image_id ) {
-			echo wp_get_attachment_image(
+			jsxn_product_lightbox_image(
 				$image_id,
 				'medium_large',
-				false,
 				array(
 					'class'    => 'product-gallery__image',
+					'alt'      => jsxn_image_alt( $image_id, get_the_title() ),
 					'loading'  => 'lazy',
 					'decoding' => 'async',
 				)
@@ -295,30 +731,50 @@ if ( ! function_exists( 'jsxn_product_specs_table' ) ) {
 	}
 }
 
-if ( ! function_exists( 'jsxn_product_breadcrumb' ) ) {
+if ( ! function_exists( 'jsxn_breadcrumb' ) ) {
 	/**
-	 * Print a simple HTML breadcrumb. Schema is intentionally left to Rank Math.
+	 * Print a breadcrumb that mirrors Rank Math's BreadcrumbList Schema.
+	 *
+	 * Rank Math builds both the HTML trail and the JSON-LD from the same crumbs,
+	 * so the visible trail and the structured data can never drift apart.
 	 */
-	function jsxn_product_breadcrumb() {
+	function jsxn_breadcrumb() {
+		if ( function_exists( 'rank_math_the_breadcrumbs' ) ) {
+			rank_math_the_breadcrumbs();
+			return;
+		}
+
 		echo '<nav class="breadcrumb" aria-label="' . esc_attr__( 'Breadcrumb', 'jiangsu-xuanneng' ) . '">';
 		echo '<a href="' . esc_url( jsxn_home_url() ) . '">' . esc_html__( 'Home', 'jiangsu-xuanneng' ) . '</a>';
 		echo '<span aria-hidden="true">/</span>';
 
-		$archive_url = get_post_type_archive_link( 'product' );
-		if ( $archive_url ) {
-			echo '<a href="' . esc_url( $archive_url ) . '">' . esc_html__( 'Products', 'jiangsu-xuanneng' ) . '</a>';
-			echo '<span aria-hidden="true">/</span>';
+		if ( is_singular( 'product' ) ) {
+			$archive_url = get_post_type_archive_link( 'product' );
+			if ( $archive_url ) {
+				echo '<a href="' . esc_url( $archive_url ) . '">' . esc_html__( 'Products', 'jiangsu-xuanneng' ) . '</a>';
+				echo '<span aria-hidden="true">/</span>';
+			}
+
+			$terms = get_the_terms( get_the_ID(), 'product_cat' );
+			if ( $terms && ! is_wp_error( $terms ) ) {
+				$term = reset( $terms );
+				echo '<a href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a>';
+				echo '<span aria-hidden="true">/</span>';
+			}
 		}
 
-		$terms = get_the_terms( get_the_ID(), 'product_cat' );
-		if ( $terms && ! is_wp_error( $terms ) ) {
-			$term = reset( $terms );
-			echo '<a href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a>';
-			echo '<span aria-hidden="true">/</span>';
-		}
-
-		echo '<span aria-current="page">' . esc_html( get_the_title() ) . '</span>';
+		$current = is_singular() ? get_the_title() : get_the_archive_title();
+		echo '<span aria-current="page">' . esc_html( $current ) . '</span>';
 		echo '</nav>';
+	}
+}
+
+if ( ! function_exists( 'jsxn_product_breadcrumb' ) ) {
+	/**
+	 * Backward-compatible alias for product templates.
+	 */
+	function jsxn_product_breadcrumb() {
+		jsxn_breadcrumb();
 	}
 }
 
@@ -329,15 +785,39 @@ if ( ! function_exists( 'jsxn_get_home_page_id' ) ) {
 	 * @return int
 	 */
 	function jsxn_get_home_page_id() {
-		$page_id = (int) get_option( 'page_on_front' );
+		static $ids = array();
 
-		if ( $page_id ) {
-			return $page_id;
+		$language = function_exists( 'pll_current_language' ) ? (string) pll_current_language() : '';
+		$cache_key = $language ? $language : 'default';
+
+		if ( isset( $ids[ $cache_key ] ) ) {
+			return $ids[ $cache_key ];
 		}
 
-		$page = get_page_by_path( 'home' );
+		$page_id = (int) get_option( 'page_on_front' );
 
-		return $page ? (int) $page->ID : 0;
+		if ( $page_id && function_exists( 'pll_get_post' ) ) {
+			$translated_id = pll_get_post( $page_id );
+			if ( $translated_id ) {
+				$page_id = (int) $translated_id;
+			}
+		}
+
+		if ( ! $page_id ) {
+			$page = get_page_by_path( 'home' );
+			$page_id = $page ? (int) $page->ID : 0;
+
+			if ( $page_id && function_exists( 'pll_get_post' ) ) {
+				$translated_id = pll_get_post( $page_id );
+				if ( $translated_id ) {
+					$page_id = (int) $translated_id;
+				}
+			}
+		}
+
+		$ids[ $cache_key ] = $page_id;
+
+		return $page_id;
 	}
 }
 
@@ -444,6 +924,7 @@ if ( ! function_exists( 'jsxn_language_switcher' ) ) {
 		}
 
 		$current_name = ! empty( $current['name'] ) ? $current['name'] : $current['slug'];
+		$current_code = strtoupper( sanitize_key( $current['slug'] ) );
 		$current_flag = ! empty( $current['flag'] ) ? $current['flag'] : '';
 
 		echo '<details class="lang-switcher" aria-label="' . esc_attr__( 'Language switcher', 'jiangsu-xuanneng' ) . '">';
@@ -453,6 +934,7 @@ if ( ! function_exists( 'jsxn_language_switcher' ) ) {
 			echo '<span class="lang-switcher__flag">' . $current_flag_html . '</span>';
 		}
 		echo '<span class="lang-switcher__name">' . esc_html( $current_name ) . '</span>';
+		echo '<span class="lang-switcher__code">' . esc_html( $current_code ) . '</span>';
 		echo '<span class="lang-switcher__chevron" aria-hidden="true"></span>';
 		echo '</summary>';
 
@@ -475,6 +957,7 @@ if ( ! function_exists( 'jsxn_language_switcher' ) ) {
 				$option .= '<span class="lang-switcher__flag">' . $flag_html . '</span>';
 			}
 			$option .= '<span>' . esc_html( $name ) . '</span>';
+			$option .= '<span class="lang-switcher__option-code">' . esc_html( strtoupper( sanitize_key( $language['slug'] ) ) ) . '</span>';
 
 			echo '<li class="lang-item' . ( $is_current ? ' is-current' : '' ) . '">';
 
@@ -489,5 +972,339 @@ if ( ! function_exists( 'jsxn_language_switcher' ) ) {
 
 		echo '</ul>';
 		echo '</details>';
+	}
+}
+
+if ( ! function_exists( 'jsxn_support_faq_defaults' ) ) {
+	/**
+	 * Default support FAQ rows. Shared by the template and JSON-LD so the
+	 * visible content and FAQPage schema can never drift apart.
+	 *
+	 * @return array<int,array<string,string>>
+	 */
+	function jsxn_support_faq_defaults() {
+		return array(
+			array( 'question' => __( 'What information should I include in a support request?', 'jiangsu-xuanneng' ), 'answer' => __( 'Your conveyor model or drawing, installation date, material handled, symptoms, photos or video, and site location.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'Do you supply spare parts for older systems?', 'jiangsu-xuanneng' ), 'answer' => __( 'Yes. Keep your original order number or component drawings, and we will match or reproduce the parts.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'Can you support installation overseas?', 'jiangsu-xuanneng' ), 'answer' => __( 'Yes. We provide remote guidance and can dispatch engineers for on-site commissioning and training.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'How quickly will I get a response?', 'jiangsu-xuanneng' ), 'answer' => __( 'Our localized service network targets a 48-hour response. Urgent downtime cases are prioritized.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'Do you offer maintenance contracts?', 'jiangsu-xuanneng' ), 'answer' => __( 'We can define a periodic inspection and spare-parts plan based on your duty cycle and site conditions.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'What is the typical lead time?', 'jiangsu-xuanneng' ), 'answer' => __( 'Lead time is confirmed after engineering review and order confirmation, based on scope and component availability.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'Can the conveyor be customized?', 'jiangsu-xuanneng' ), 'answer' => __( 'Yes. Capacity, route, incline, material and discharge points are engineered per project.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'Do you support overseas installation?', 'jiangsu-xuanneng' ), 'answer' => __( 'We provide remote guidance and can dispatch engineers for on-site commissioning and training.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'Which spare parts are recommended?', 'jiangsu-xuanneng' ), 'answer' => __( 'A recommended spare parts list is included with the quotation and based on duty cycle and site conditions.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'What payment and trade terms do you use?', 'jiangsu-xuanneng' ), 'answer' => __( 'FOB, CIF and CFR are available. Payment is usually T/T and is confirmed per project.', 'jiangsu-xuanneng' ) ),
+		);
+	}
+}
+
+if ( ! function_exists( 'jsxn_filter_faq_rows' ) ) {
+	/**
+	 * Drop FAQ rows that would render as an empty question or answer.
+	 *
+	 * Templates and JSON-LD must consume the same filtered list, otherwise the
+	 * visible FAQ count and the FAQPage entities drift apart.
+	 *
+	 * @param array<int,array<string,string>> $rows FAQ rows.
+	 * @return array<int,array<string,string>>
+	 */
+	function jsxn_filter_faq_rows( $rows ) {
+		$clean = array();
+
+		foreach ( (array) $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+
+			$question = isset( $row['question'] ) ? trim( wp_strip_all_tags( (string) $row['question'] ) ) : '';
+			$answer   = isset( $row['answer'] ) ? trim( wp_strip_all_tags( (string) $row['answer'] ) ) : '';
+
+			if ( '' === $question || '' === $answer ) {
+				continue;
+			}
+
+			$clean[] = $row;
+		}
+
+		return $clean;
+	}
+}
+
+if ( ! function_exists( 'jsxn_support_faqs' ) ) {
+	/**
+	 * Support FAQ rows for the current page.
+	 *
+	 * @return array<int,array<string,string>>
+	 */
+	function jsxn_support_faqs() {
+		return jsxn_filter_faq_rows( jsxn_page_repeater( 'faqs', jsxn_support_faq_defaults() ) );
+	}
+}
+
+if ( ! function_exists( 'jsxn_category_faq_defaults' ) ) {
+	/**
+	 * Default product category FAQ rows.
+	 *
+	 * @return array<int,array<string,string>>
+	 */
+	function jsxn_category_faq_defaults() {
+		return array(
+			array(
+				'question' => __( 'What information do you need for a quote?', 'jiangsu-xuanneng' ),
+				'answer'   => __( 'Material type and bulk density, required capacity, conveying distance and incline, site layout and discharge points.', 'jiangsu-xuanneng' ),
+			),
+			array(
+				'question' => __( 'Can this product be customized?', 'jiangsu-xuanneng' ),
+				'answer'   => __( 'Yes. Capacity, route, incline, material and discharge points are engineered per project.', 'jiangsu-xuanneng' ),
+			),
+			array(
+				'question' => __( 'What trade terms are available?', 'jiangsu-xuanneng' ),
+				'answer'   => __( 'FOB, CIF and CFR are available. Payment is usually T/T and is confirmed per project.', 'jiangsu-xuanneng' ),
+			),
+		);
+	}
+}
+
+if ( ! function_exists( 'jsxn_category_faqs' ) ) {
+	/**
+	 * Product category FAQ rows.
+	 *
+	 * @param WP_Term|null $term Category term.
+	 * @return array<int,array<string,string>>
+	 */
+	function jsxn_category_faqs( $term = null ) {
+		$term = $term ? $term : get_queried_object();
+		$faqs = array();
+
+		if ( $term && function_exists( 'get_field' ) ) {
+			$stored = get_field( 'category_faqs', $term );
+			if ( is_array( $stored ) && ! empty( $stored ) ) {
+				$faqs = $stored;
+			}
+		}
+
+		return jsxn_filter_faq_rows( $faqs ? $faqs : jsxn_category_faq_defaults() );
+	}
+}
+
+if ( ! function_exists( 'jsxn_schema_product_description' ) ) {
+	/**
+	 * Product description for JSON-LD, mirroring visible content.
+	 *
+	 * @param int $product_id Product ID.
+	 * @return string
+	 */
+	function jsxn_schema_product_description( $product_id ) {
+		$description = trim( wp_strip_all_tags( get_the_excerpt( $product_id ) ) );
+
+		if ( '' === $description ) {
+			$description = wp_trim_words( wp_strip_all_tags( get_the_content( null, false, $product_id ) ), 55, '' );
+		}
+
+		return $description;
+	}
+}
+
+if ( ! function_exists( 'jsxn_schema_faq_questions' ) ) {
+	/**
+	 * Build FAQPage question nodes from the same rows the template renders.
+	 *
+	 * @param array<int,array<string,string>> $rows FAQ rows.
+	 * @return array<int,array<string,mixed>>
+	 */
+	function jsxn_schema_faq_questions( $rows ) {
+		$questions = array();
+
+		foreach ( (array) $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+
+			$question = isset( $row['question'] ) ? trim( wp_strip_all_tags( (string) $row['question'] ) ) : '';
+			$answer   = isset( $row['answer'] ) ? trim( wp_strip_all_tags( (string) $row['answer'] ) ) : '';
+
+			if ( '' === $question || '' === $answer ) {
+				continue;
+			}
+
+			$questions[] = array(
+				'@type' => 'Question',
+				'name'  => $question,
+				'acceptedAnswer' => array(
+					'@type' => 'Answer',
+					'text'  => $answer,
+				),
+			);
+		}
+
+		return $questions;
+	}
+}
+
+if ( ! function_exists( 'jsxn_product_category_tree' ) ) {
+	/**
+	 * Hierarchical product categories for the archive sidebar.
+	 *
+	 * Terms are localized through Polylang and ordered to match the site-wide
+	 * product category structure. Empty categories stay visible so the full
+	 * hierarchy is available even before products are added.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	function jsxn_product_category_tree() {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'product_cat',
+				'hide_empty' => false,
+				'orderby'    => 'name',
+				'order'      => 'ASC',
+				'number'     => 200,
+			)
+		);
+
+		if ( is_wp_error( $terms ) || empty( $terms ) ) {
+			return array();
+		}
+
+		$localized = array();
+
+		foreach ( $terms as $term ) {
+			$node = $term;
+
+			if ( function_exists( 'pll_get_term' ) ) {
+				$translated_id = pll_get_term( (int) $term->term_id );
+				if ( $translated_id ) {
+					$translated = get_term( (int) $translated_id, 'product_cat' );
+					if ( $translated && ! is_wp_error( $translated ) ) {
+						$node = $translated;
+					}
+				}
+			}
+
+			$localized[ (int) $term->term_id ] = $node;
+		}
+
+		$nodes     = array();
+		$by_parent = array();
+		$top_order = array( 36, 328, 333, 38, 39, 40, 42 );
+
+		foreach ( $terms as $term ) {
+			$source_id  = (int) $term->term_id;
+			$node       = $localized[ $source_id ];
+			$node_id    = (int) $node->term_id;
+			$parent_id  = 0;
+
+			if ( (int) $term->parent && isset( $localized[ (int) $term->parent ] ) ) {
+				$parent_id = (int) $localized[ (int) $term->parent ]->term_id;
+			}
+
+			$link = get_term_link( $node_id, 'product_cat' );
+			if ( is_wp_error( $link ) ) {
+				continue;
+			}
+
+			$english_id = $source_id;
+			if ( function_exists( 'pll_get_term' ) ) {
+				$english_term = pll_get_term( $source_id, 'en' );
+				if ( $english_term ) {
+					$english_id = (int) $english_term;
+				}
+			}
+
+			if ( 0 === (int) $term->parent ) {
+				$position = array_search( $english_id, $top_order, true );
+				$rank     = false === $position ? 100 : (int) $position;
+			} else {
+				$rank = $english_id;
+			}
+
+			$nodes[ $node_id ] = array(
+				'id'       => $node_id,
+				'name'     => $node->name,
+				'url'      => (string) $link,
+				'parent'   => $parent_id,
+				'count'    => (int) $node->count,
+				'rank'     => $rank,
+				'children' => array(),
+			);
+
+			$by_parent[ $parent_id ][] = $node_id;
+		}
+
+		$current_id = is_tax( 'product_cat' ) ? (int) get_queried_object_id() : 0;
+		$path       = array();
+
+		if ( $current_id && isset( $nodes[ $current_id ] ) ) {
+			$path[]  = $current_id;
+			$cursor  = $nodes[ $current_id ]['parent'];
+
+			while ( $cursor && isset( $nodes[ $cursor ] ) && ! in_array( $cursor, $path, true ) ) {
+				$path[] = $cursor;
+				$cursor = $nodes[ $cursor ]['parent'];
+			}
+		}
+
+		$build_branch = function ( $parent_id ) use ( &$build_branch, &$nodes, &$by_parent, $current_id, $path ) {
+			$branch = array();
+			$ids    = (array) ( $by_parent[ $parent_id ] ?? array() );
+
+			usort(
+				$ids,
+				function ( $a, $b ) use ( $nodes ) {
+					$rank_a = isset( $nodes[ $a ]['rank'] ) ? $nodes[ $a ]['rank'] : 100;
+					$rank_b = isset( $nodes[ $b ]['rank'] ) ? $nodes[ $b ]['rank'] : 100;
+
+					if ( $rank_a === $rank_b ) {
+						return strcasecmp( $nodes[ $a ]['name'], $nodes[ $b ]['name'] );
+					}
+
+					return $rank_a < $rank_b ? -1 : 1;
+				}
+			);
+
+			foreach ( $ids as $id ) {
+				$node                = $nodes[ $id ];
+				$node['current']     = ( $id === $current_id );
+				$node['ancestor']    = ( $id !== $current_id && in_array( $id, $path, true ) );
+				$node['children']    = $build_branch( $id );
+				unset( $node['rank'] );
+				$branch[ $id ]       = $node;
+			}
+
+			return $branch;
+		};
+
+		return $build_branch( 0 );
+	}
+}
+
+if ( ! function_exists( 'jsxn_social_networks' ) ) {
+	/**
+	 * Social networks configured in Theme Settings.
+	 *
+	 * Labels and SVG paths live here so the top bar and the footer always use
+	 * the same list of networks.
+	 *
+	 * @return array<string,array<string,string>>
+	 */
+	function jsxn_social_networks() {
+		return array(
+			'facebook'  => array(
+				'label' => 'Facebook',
+				'path'  => 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z',
+			),
+			'instagram' => array(
+				'label' => 'Instagram',
+				'path'  => 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.2 4.361 2.619 6.782 6.98 6.981 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.073-4.948c-.197-4.35-2.615-6.77-6.977-6.978C15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z',
+			),
+			'tiktok'    => array(
+				'label' => 'TikTok',
+				'path'  => 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.07-12.07z',
+			),
+			'youtube'   => array(
+				'label' => 'YouTube',
+				'path'  => 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+			),
+		);
 	}
 }

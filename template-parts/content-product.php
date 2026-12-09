@@ -13,11 +13,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'product-card' ); ?>>
 	<a class="product-card__media" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 		<?php
-		if ( has_post_thumbnail() ) {
-			the_post_thumbnail(
+		$hero_id = jsxn_get_product_hero_id();
+		if ( $hero_id ) {
+			echo wp_get_attachment_image(
+				$hero_id,
 				'medium_large',
+				false,
 				array(
 					'class'    => 'product-card__image',
+					'alt'      => jsxn_image_alt( $hero_id, get_the_title() ),
 					'loading'  => 'lazy',
 					'decoding' => 'async',
 				)
