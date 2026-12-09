@@ -1,0 +1,14 @@
+{
+  "name": "sunset-reverie",
+  "version": "0.24.44",
+  "description": "High-performance WordPress base theme.",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "sass:dev": "sass --watch --source-map --style expanded sass/style.scss style.css",
+    "sass:build": "sass --no-source-map --style compressed sass/style.scss style.css"
+  },
+  "devDependencies": {
+    "sass": "^1.93.0"
+  }
+}

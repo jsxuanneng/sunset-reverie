@@ -1,0 +1,8 @@
+# 生产发布包排除源码与构建配置
+# 源码仓库保留这些文件；git archive 生成生产包时移除
+
+/sass/ export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore

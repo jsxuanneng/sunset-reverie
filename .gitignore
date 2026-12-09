@@ -1,8 +1,6 @@
 /node_modules/
 /vendor/
 /.sass-cache/
-/package.json
-/package-lock.json
 /composer.json
 /composer.lock
 /.eslintrc
