@@ -193,6 +193,7 @@ $cta_lead  = jsxn_page_field( 'cta_lead', __( 'Share your material, capacity and
 						<img
 							src="<?php echo esc_url( $entrance_image ); ?>"
 							alt="<?php echo esc_attr__( 'JSDC factory entrance in Wuxi, Jiangsu, China.', 'jiangsu-xuanneng' ); ?>"
+							<?php echo jsxn_image_url_attributes( $entrance_image ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							loading="lazy"
 							decoding="async"
 						>
@@ -420,16 +421,18 @@ $cta_lead  = jsxn_page_field( 'cta_lead', __( 'Share your material, capacity and
 												'zoom_tip'  => __( 'Click to enlarge', 'jiangsu-xuanneng' ),
 											)
 										);
-									else :
-										?>
-										<img
-											src="<?php echo esc_url( function_exists( 'jsxn_maybe_webp_url' ) ? jsxn_maybe_webp_url( $certificate['url'] ) : $certificate['url'] ); ?>"
-											alt="<?php echo esc_attr( $certificate_alt ); ?>"
-											loading="lazy"
-											decoding="async"
-											draggable="false"
-										>
-									<?php endif; ?>
+								else :
+									$certificate_url = function_exists( 'jsxn_maybe_webp_url' ) ? jsxn_maybe_webp_url( $certificate['url'] ) : $certificate['url'];
+									?>
+									<img
+										src="<?php echo esc_url( $certificate_url ); ?>"
+										alt="<?php echo esc_attr( $certificate_alt ); ?>"
+										<?php echo jsxn_image_url_attributes( $certificate_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+										loading="lazy"
+										decoding="async"
+										draggable="false"
+									>
+								<?php endif; ?>
 									<figcaption><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></figcaption>
 								</figure>
 							<?php endforeach; ?>

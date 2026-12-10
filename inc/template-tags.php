@@ -494,6 +494,67 @@ if ( ! function_exists( 'jsxn_image_alt' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jsxn_image_url_attributes' ) ) {
+	/**
+	 * Build dimensions, srcset and sizes for a manually printed image URL.
+	 *
+	 * @param string $url Image URL, optionally a theme-generated WebP URL.
+	 * @return string Escaped attribute string.
+	 */
+	function jsxn_image_url_attributes( $url ) {
+		$url = trim( (string) $url );
+
+		if ( '' === $url ) {
+			return '';
+		}
+
+		$attachment_id = 0;
+		$candidates    = array( $url );
+
+		if ( preg_match( '/\.webp(?=[?#]|$)/i', $url ) ) {
+			foreach ( array( '.jpg', '.jpeg', '.png' ) as $extension ) {
+				$candidates[] = preg_replace( '/\.webp(?=[?#]|$)/i', $extension, $url );
+			}
+		}
+
+		foreach ( $candidates as $candidate ) {
+			$attachment_id = attachment_url_to_postid( $candidate );
+			if ( $attachment_id ) {
+				break;
+			}
+		}
+
+		if ( ! $attachment_id ) {
+			return '';
+		}
+
+		$attributes = array();
+
+		$full = wp_get_attachment_image_src( $attachment_id, 'full' );
+		if ( $full && ! empty( $full[1] ) && ! empty( $full[2] ) ) {
+			$attributes['width']  = (int) $full[1];
+			$attributes['height'] = (int) $full[2];
+		}
+
+		$srcset = wp_get_attachment_image_srcset( $attachment_id, 'full' );
+		if ( $srcset ) {
+			$attributes['srcset'] = $srcset;
+		}
+
+		$sizes = wp_get_attachment_image_sizes( $attachment_id, 'full' );
+		if ( $sizes ) {
+			$attributes['sizes'] = $sizes;
+		}
+
+		$html = '';
+		foreach ( $attributes as $name => $value ) {
+			$html .= ' ' . $name . '="' . esc_attr( (string) $value ) . '"';
+		}
+
+		return $html;
+	}
+}
+
 if ( ! function_exists( 'jsxn_lightbox_image' ) ) {
 	/**
 	 * Print an image with a CSS-only zoom overlay.
@@ -550,7 +611,7 @@ if ( ! function_exists( 'jsxn_lightbox_image' ) ) {
 		echo '<div class="product-lightbox__overlay">';
 		echo '<label class="product-lightbox__backdrop" for="' . esc_attr( $toggle_id ) . '" aria-label="' . esc_attr( $close_text ) . '"></label>';
 		echo '<div class="product-lightbox__dialog">';
-		echo '<img src="' . esc_url( $large_url ) . '" alt="' . esc_attr( $image_args['alt'] ) . '" loading="lazy" decoding="async">';
+		echo '<img src="' . esc_url( $large_url ) . '" alt="' . esc_attr( $image_args['alt'] ) . '"' . jsxn_image_url_attributes( $large_url ) . ' loading="lazy" decoding="async">';
 		echo '<label class="product-lightbox__close" for="' . esc_attr( $toggle_id ) . '" role="button" aria-label="' . esc_attr( $close_text ) . '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5 19 19M19 5 5 19"/></svg></label>';
 		echo '<div class="product-lightbox__nav">';
 		echo '<button class="product-lightbox__nav-btn product-lightbox__nav-btn--prev" type="button" aria-label="' . esc_attr__( 'Previous image', 'jiangsu-xuanneng' ) . '"></button>';

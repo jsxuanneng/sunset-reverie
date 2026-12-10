@@ -695,6 +695,7 @@ get_header();
 							class="home-company__image"
 							src="<?php echo esc_url( $about_image ); ?>"
 							alt="<?php esc_attr_e( 'JSDC factory entrance in Wuxi, Jiangsu, China.', 'jiangsu-xuanneng' ); ?>"
+							<?php echo jsxn_image_url_attributes( $about_image ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							loading="lazy"
 							decoding="async"
 						>
