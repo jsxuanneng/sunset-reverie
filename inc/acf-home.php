@@ -383,6 +383,15 @@ function jsxn_register_home_fields() {
 		);
 
 		$fields[] = array(
+			'key'           => 'field_jsxn_home_project_' . $i . '_image',
+			'label'         => sprintf( __( 'Project %d Image', 'jiangsu-xuanneng' ), $i ),
+			'name'          => 'project_' . $i . '_image',
+			'type'          => 'image',
+			'return_format' => 'array',
+			'preview_size'  => 'medium',
+		);
+
+		$fields[] = array(
 			'key'           => 'field_jsxn_home_project_' . $i . '_country',
 			'label'         => sprintf( __( 'Project %d Country', 'jiangsu-xuanneng' ), $i ),
 			'name'          => 'project_' . $i . '_country',

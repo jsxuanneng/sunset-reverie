@@ -88,47 +88,37 @@ if ( $hero_accent && false !== strpos( $hero_title, $hero_accent ) ) {
 	);
 }
 
-$project_defaults = array(
-	array(
-		'title'    => __( 'Mining belt conveyor system', 'jiangsu-xuanneng' ),
-		'country'  => __( 'Asia', 'jiangsu-xuanneng' ),
-		'material' => __( 'Iron ore', 'jiangsu-xuanneng' ),
-		'capacity' => __( 'Project-specific', 'jiangsu-xuanneng' ),
-		'scope'    => __( 'Design, fabrication and installation', 'jiangsu-xuanneng' ),
-		'link'     => jsxn_get_insights_url(),
-	),
-	array(
-		'title'    => __( 'Port belt conveyor system', 'jiangsu-xuanneng' ),
-		'country'  => __( 'East Asia', 'jiangsu-xuanneng' ),
-		'material' => __( 'Bulk minerals', 'jiangsu-xuanneng' ),
-		'capacity' => __( 'Project-specific', 'jiangsu-xuanneng' ),
-		'scope'    => __( 'Conveyors and transfer points', 'jiangsu-xuanneng' ),
-		'link'     => jsxn_get_insights_url(),
-	),
-	array(
-		'title'    => __( 'Overland conveying system', 'jiangsu-xuanneng' ),
-		'country'  => __( 'Southeast Asia', 'jiangsu-xuanneng' ),
-		'material' => __( 'Aggregates', 'jiangsu-xuanneng' ),
-		'capacity' => __( 'Project-specific', 'jiangsu-xuanneng' ),
-		'scope'    => __( 'Engineering and equipment supply', 'jiangsu-xuanneng' ),
-		'link'     => jsxn_get_insights_url(),
-	),
-);
-
-$projects     = array();
 $projects_title = jsxn_get_home_field( 'projects_title' );
 $projects_title = $projects_title ? $projects_title : __( 'Projects delivered worldwide', 'jiangsu-xuanneng' );
 
+$projects = array();
+
 for ( $i = 1; $i <= 3; $i++ ) {
+	$title    = jsxn_get_home_field( 'project_' . $i . '_title' );
+	$image    = jsxn_get_home_field( 'project_' . $i . '_image' );
+	$country  = jsxn_get_home_field( 'project_' . $i . '_country' );
+	$material = jsxn_get_home_field( 'project_' . $i . '_material' );
+	$capacity = jsxn_get_home_field( 'project_' . $i . '_capacity' );
+	$scope    = jsxn_get_home_field( 'project_' . $i . '_scope' );
+	$link     = jsxn_get_home_field( 'project_' . $i . '_link' );
+
+	if ( ! $country || ! $material ) {
+		continue;
+	}
+
 	$projects[] = array(
-		'title'    => jsxn_get_home_field( 'project_' . $i . '_title' ) ? jsxn_get_home_field( 'project_' . $i . '_title' ) : $project_defaults[ $i - 1 ]['title'],
-		'country'  => jsxn_get_home_field( 'project_' . $i . '_country' ) ? jsxn_get_home_field( 'project_' . $i . '_country' ) : $project_defaults[ $i - 1 ]['country'],
-		'material' => jsxn_get_home_field( 'project_' . $i . '_material' ) ? jsxn_get_home_field( 'project_' . $i . '_material' ) : $project_defaults[ $i - 1 ]['material'],
-		'capacity' => jsxn_get_home_field( 'project_' . $i . '_capacity' ) ? jsxn_get_home_field( 'project_' . $i . '_capacity' ) : $project_defaults[ $i - 1 ]['capacity'],
-		'scope'    => jsxn_get_home_field( 'project_' . $i . '_scope' ) ? jsxn_get_home_field( 'project_' . $i . '_scope' ) : $project_defaults[ $i - 1 ]['scope'],
-		'link'     => jsxn_get_home_field( 'project_' . $i . '_link' ) ? jsxn_get_home_field( 'project_' . $i . '_link' ) : $project_defaults[ $i - 1 ]['link'],
+		'title'    => $title ? $title : __( 'Bulk handling conveyor project', 'jiangsu-xuanneng' ),
+		'image'    => $image ? 'project_' . $i . '_image' : '',
+		'country'  => $country,
+		'material' => $material,
+		'capacity' => $capacity ? $capacity : __( 'Project-specific', 'jiangsu-xuanneng' ),
+		'scope'    => $scope ? $scope : __( 'Confirmed during engineering', 'jiangsu-xuanneng' ),
+		'link'     => $link ? $link : $insights_url,
 	);
 }
+
+$has_projects  = ! empty( $projects );
+$section_offset = $has_projects ? 0 : -1;
 
 $trust_title = jsxn_get_home_field( 'trust_title' );
 $trust_title = $trust_title ? $trust_title : __( 'Qualified for demanding projects', 'jiangsu-xuanneng' );
@@ -612,6 +602,7 @@ get_header();
 			</div>
 		</section>
 
+		<?php if ( $has_projects ) : ?>
 		<section id="projects" class="home-section home-projects">
 			<div class="home-container">
 				<div class="home-section-head">
@@ -625,6 +616,11 @@ get_header();
 				<div class="home-project-grid">
 					<?php foreach ( $projects as $project ) : ?>
 						<article class="home-project-card">
+							<?php if ( $project['image'] ) : ?>
+								<span class="home-project-card__media">
+									<?php jsxn_home_image( $project['image'], 'home-project-card__image', false, $project['title'] ); ?>
+								</span>
+							<?php endif; ?>
 							<p class="home-project-card__country"><?php echo esc_html( $project['country'] ); ?></p>
 							<h3><?php echo esc_html( $project['title'] ); ?></h3>
 							<dl>
@@ -638,11 +634,12 @@ get_header();
 				</div>
 			</div>
 		</section>
+		<?php endif; ?>
 
 		<section id="trust" class="home-section home-trust">
 			<div class="home-container home-trust__inner">
 				<div>
-					<p class="home-eyebrow home-eyebrow--light">05 / <?php esc_html_e( 'Qualification', 'jiangsu-xuanneng' ); ?></p>
+					<p class="home-eyebrow home-eyebrow--light"><?php echo esc_html( sprintf( '%02d', 5 + $section_offset ) ); ?> / <?php esc_html_e( 'Qualification', 'jiangsu-xuanneng' ); ?></p>
 					<h2><?php echo esc_html( $trust_title ); ?></h2>
 					<p class="home-lead home-lead--light"><?php echo esc_html( $export_countries ); ?></p>
 				</div>
@@ -658,7 +655,7 @@ get_header();
 			<div class="home-container">
 				<div class="home-section-head">
 					<div>
-						<p class="home-eyebrow">06 / <?php esc_html_e( 'How we work', 'jiangsu-xuanneng' ); ?></p>
+						<p class="home-eyebrow"><?php echo esc_html( sprintf( '%02d', 6 + $section_offset ) ); ?> / <?php esc_html_e( 'How we work', 'jiangsu-xuanneng' ); ?></p>
 						<h2><?php echo esc_html( $process_title ); ?></h2>
 					</div>
 					<p class="home-lead"><?php echo esc_html( $process_description ); ?></p>
@@ -679,7 +676,7 @@ get_header();
 		<section id="company" class="home-section home-company">
 			<div class="home-container home-company__grid">
 				<div>
-					<p class="home-eyebrow">07 / <?php esc_html_e( 'About JSDC', 'jiangsu-xuanneng' ); ?></p>
+					<p class="home-eyebrow"><?php echo esc_html( sprintf( '%02d', 7 + $section_offset ) ); ?> / <?php esc_html_e( 'About JSDC', 'jiangsu-xuanneng' ); ?></p>
 					<h2><?php echo esc_html( jsxn_get_home_field( 'company_title' ) ? jsxn_get_home_field( 'company_title' ) : __( 'Trusted manufacturer behind every conveyor.', 'jiangsu-xuanneng' ) ); ?></h2>
 					<p class="home-lead">
 						<?php echo esc_html( jsxn_get_home_field( 'company_description' ) ? jsxn_get_home_field( 'company_description' ) : __( 'Founded in 2015 in Wuxi, JSDC combines in-house engineering, standard production and complete testing. 26+ patents and awards support every custom conveying project.', 'jiangsu-xuanneng' ) ); ?>
@@ -729,7 +726,7 @@ get_header();
 				<div class="home-container">
 					<div class="home-section-head">
 						<div>
-							<p class="home-eyebrow">08 / <?php esc_html_e( 'Insights', 'jiangsu-xuanneng' ); ?></p>
+							<p class="home-eyebrow"><?php echo esc_html( sprintf( '%02d', 8 + $section_offset ) ); ?> / <?php esc_html_e( 'Insights', 'jiangsu-xuanneng' ); ?></p>
 							<h2><?php echo esc_html( $insights_title ); ?></h2>
 						</div>
 						<a class="insight-card__link" href="<?php echo esc_url( $insights_url ); ?>">
@@ -753,7 +750,7 @@ get_header();
 		<section id="contact" class="home-section home-cta">
 			<div class="home-container home-cta__grid">
 				<div>
-					<p class="home-eyebrow home-eyebrow--light">09 / <?php esc_html_e( 'Request a quote', 'jiangsu-xuanneng' ); ?></p>
+					<p class="home-eyebrow home-eyebrow--light"><?php echo esc_html( sprintf( '%02d', 9 + $section_offset ) ); ?> / <?php esc_html_e( 'Request a quote', 'jiangsu-xuanneng' ); ?></p>
 					<h2><?php echo esc_html( $cta_title ); ?></h2>
 					<p class="home-lead home-lead--light"><?php echo esc_html( $cta_description ); ?></p>
 				</div>
