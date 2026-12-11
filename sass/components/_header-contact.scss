@@ -12,8 +12,18 @@
   gap: var(--space-4);
 }
 
+.site-topbar__start {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
 .site-topbar__tagline {
   flex: 0 0 auto;
+  white-space: nowrap;
   color: rgb(255 255 255 / 54%);
   font-size: 0.625rem;
   font-weight: 700;
@@ -23,10 +33,10 @@
 
 .site-topbar__links {
   display: flex;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: var(--space-4);
 }
 
@@ -59,6 +69,11 @@
   color: var(--color-paper);
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+.site-topbar__link--phone .site-topbar__value,
+.site-topbar__link--email .site-topbar__value {
+  white-space: nowrap;
 }
 
 .site-topbar__link--whatsapp .site-topbar__value {
@@ -109,14 +124,22 @@
 }
 
 @media (max-width: 767px) {
-  .site-topbar__tagline,
-  .site-topbar__link--email {
+  .site-topbar__tagline {
     display: none;
   }
 
   .site-topbar__inner {
+    flex-wrap: wrap;
     justify-content: center;
-    min-height: 2rem;
+    min-height: 0;
+    gap: 4px var(--space-3);
+    padding-block: 5px;
+  }
+
+  .site-topbar__start,
+  .site-topbar__socials {
+    flex: 1 1 100%;
+    justify-content: center;
   }
 
   .site-topbar__links {

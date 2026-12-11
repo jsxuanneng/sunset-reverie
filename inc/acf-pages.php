@@ -353,7 +353,12 @@ function jsxn_acf_about_fields() {
  */
 function jsxn_acf_support_fields() {
 	return array(
-		jsxn_acf_image( 'support_hero_image', 'Hero Image', 'hero_image' ),
+		jsxn_acf_image(
+			'support_hero_image',
+			'Hero Background Image',
+			'hero_image',
+			'Shown behind the support page hero title. Leave empty for a plain dark hero.'
+		),
 		jsxn_acf_field( 'support_hero_title', 'Hero Title', 'hero_title' ),
 		jsxn_acf_field( 'support_hero_lead', 'Hero Lead', 'hero_lead', 'textarea', array( 'rows' => 3 ) ),
 

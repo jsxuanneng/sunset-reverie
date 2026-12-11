@@ -35,6 +35,18 @@ function jsxn_home_seo_copy() {
 			'title'       => 'JSDC 江苏炫能 | 矿山、港口与皮带输送系统',
 			'description' => '江苏炫能 JSDC 专业设计制造重型皮带输送系统、托辊、滚筒及输送设备，服务矿山、港口与砂石骨料项目。',
 		),
+		'fr' => array(
+			'title'       => 'JSDC | Convoyeurs à bande pour mines, ports et vrac',
+			'description' => 'JSDC conçoit et fabrique des convoyeurs à bande robustes, des rouleaux, des tambours et des équipements de manutention pour les mines, les ports et les carrières.',
+		),
+		'es' => array(
+			'title'       => 'JSDC | Transportadores de banda para minería, puertos y graneles',
+			'description' => 'JSDC diseña y fabrica transportadores de banda, rodillos, poleas y equipos de manejo de materiales a granel para minería, puertos y canteras en todo el mundo.',
+		),
+		'ar' => array(
+			'title'       => 'JSDC | أنظمة السيور الناقلة للتعدين والموانئ والمواد السائبة',
+			'description' => 'تصمم JSDC وتصنع أنظمة سيور ناقلة ثقيلة وبكرات وطنابير ومعدات مناولة المواد السائبة لمشروعات التعدين والموانئ والمحاجر حول العالم.',
+		),
 	);
 }
 

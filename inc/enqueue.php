@@ -109,6 +109,19 @@ function jsxn_enqueue_assets() {
 			)
 		);
 	}
+
+	if ( is_page_template( 'page-contact.php' ) ) {
+		wp_enqueue_script(
+			'jsxn-drawings-upload',
+			get_template_directory_uri() . '/assets/js/drawings-upload.js',
+			array(),
+			JSXN_THEME_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
 }
 
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );

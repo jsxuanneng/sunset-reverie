@@ -123,15 +123,22 @@ $section_offset = $has_projects ? 0 : -1;
 $trust_title = jsxn_get_home_field( 'trust_title' );
 $trust_title = $trust_title ? $trust_title : __( 'Qualified for demanding projects', 'jiangsu-xuanneng' );
 $export_countries = jsxn_get_home_field( 'export_countries' );
-$export_countries = $export_countries ? $export_countries : __( '12 countries served', 'jiangsu-xuanneng' );
+$export_countries = $export_countries ? $export_countries : __( '200+ customers served', 'jiangsu-xuanneng' );
 
-$certifications = array( 'ISO 9001', '26+ patents & awards', __( 'In-house engineering', 'jiangsu-xuanneng' ), __( 'Design to commissioning', 'jiangsu-xuanneng' ) );
+$certifications = array(
+	'ISO 9001',
+	__( '26+ patents & awards', 'jiangsu-xuanneng' ),
+	__( 'In-house engineering', 'jiangsu-xuanneng' ),
+	__( 'Design to commissioning', 'jiangsu-xuanneng' ),
+);
 for ( $i = 1; $i <= 4; $i++ ) {
 	$cert = jsxn_get_home_field( 'cert_' . $i );
 	if ( $cert ) {
 		$certifications[ $i - 1 ] = $cert;
 	}
 }
+
+$home_certificates = jsxn_about_certificates();
 
 $hero_fact_defaults = array(
 	array(
@@ -238,6 +245,25 @@ $why_title = $why_title ? $why_title : __( 'Built for Continuous Bulk Handling',
 $why_description = jsxn_get_home_field( 'why_description' );
 $why_description = $why_description ? $why_description : __( 'JSDC combines conveyor engineering, heavy-duty fabrication and project delivery for reliable long-term operation.', 'jiangsu-xuanneng' );
 
+$why_background_url = '';
+foreach ( array( 'why_background_image', 'why_image' ) as $why_field_name ) {
+	$why_field = jsxn_get_home_field( $why_field_name );
+	if ( is_array( $why_field ) && ! empty( $why_field['url'] ) ) {
+		$why_background_url = (string) $why_field['url'];
+	} elseif ( is_numeric( $why_field ) ) {
+		$why_background_url = (string) wp_get_attachment_url( (int) $why_field );
+	} elseif ( is_string( $why_field ) ) {
+		$why_background_url = $why_field;
+	}
+	if ( $why_background_url ) {
+		break;
+	}
+}
+if ( $why_background_url && 0 === strpos( $why_background_url, home_url( '/' ) ) ) {
+	$why_background_url = wp_make_link_relative( $why_background_url );
+}
+$why_style = $why_background_url ? sprintf( ' style="%s"', esc_attr( sprintf( '--why-image: url(%s);', $why_background_url ) ) ) : '';
+
 $reasons = array();
 for ( $i = 1; $i <= 3; $i++ ) {
 	$reason_title = jsxn_get_home_field( 'why_' . $i . '_title' );
@@ -308,8 +334,8 @@ foreach ( range( 1, 3 ) as $scene_index ) {
 $company_stat_defaults = array(
 	array( 'value' => '2015', 'label' => __( 'Founded', 'jiangsu-xuanneng' ) ),
 	array( 'value' => '26+', 'label' => __( 'Patents & awards', 'jiangsu-xuanneng' ) ),
-	array( 'value' => '50+', 'label' => __( 'Industries served', 'jiangsu-xuanneng' ) ),
-	array( 'value' => '300+', 'label' => __( 'Cities covered', 'jiangsu-xuanneng' ) ),
+	array( 'value' => '200+', 'label' => __( 'Customers served', 'jiangsu-xuanneng' ) ),
+	array( 'value' => '3,000 t/h', 'label' => __( 'System capacity delivered', 'jiangsu-xuanneng' ) ),
 );
 
 $company_stats = array();
@@ -378,6 +404,8 @@ $cta_label = $cta_label ? $cta_label : __( 'Request a Quote', 'jiangsu-xuanneng'
 
 $cta_url = jsxn_get_home_field( 'cta_url' );
 $cta_url = $cta_url ? $cta_url : $contact_url;
+
+$quick_form_id = function_exists( 'jsxn_quick_inquiry_form_id' ) ? jsxn_quick_inquiry_form_id() : 0;
 
 get_header();
 ?>
@@ -462,7 +490,7 @@ get_header();
 					<div class="home-hero__actions">
 						<a class="button" href="<?php echo esc_url( $hero_secondary_url ); ?>">
 							<?php echo esc_html( $quote_label ); ?>
-							<span aria-hidden="true">→</span>
+							<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 						</a>
 						<a class="button button--ghost" href="<?php echo esc_url( $hero_primary_url ); ?>"><?php echo esc_html( $products_label ); ?></a>
 					</div>
@@ -512,10 +540,9 @@ get_header();
 				</div>
 
 				<div class="home-product-grid">
-					<?php foreach ( array_slice( $product_lines, 0, 4 ) as $index => $line ) : ?>
+					<?php foreach ( array_slice( $product_lines, 0, 4 ) as $line ) : ?>
 						<a class="home-product-card" href="<?php echo esc_url( $line['url'] ); ?>">
 							<span class="home-product-card__media">
-								<span class="home-product-card__index"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
 								<?php jsxn_home_image( $line['image'], 'home-product-card__image', false, $line['title'] ); ?>
 							</span>
 							<span class="home-product-card__body">
@@ -523,7 +550,7 @@ get_header();
 									<span class="home-product-card__title"><?php echo esc_html( $line['title'] ); ?></span>
 									<span class="home-product-card__desc"><?php echo esc_html( $line['text'] ); ?></span>
 								</span>
-								<span class="home-product-card__arrow" aria-hidden="true">→</span>
+								<span class="home-product-card__arrow" aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 							</span>
 						</a>
 					<?php endforeach; ?>
@@ -534,14 +561,14 @@ get_header();
 						<a class="home-product-tag" href="<?php echo esc_url( $line['url'] ); ?>">
 							<span class="home-product-tag__label"><?php esc_html_e( 'Also available', 'jiangsu-xuanneng' ); ?></span>
 							<span class="home-product-tag__title"><?php echo esc_html( $line['title'] ); ?></span>
-							<span aria-hidden="true">→</span>
+							<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 						</a>
 					<?php endforeach; ?>
 				</div>
 			</div>
 		</section>
 
-		<section id="why" class="home-section home-factory">
+		<section id="why" class="home-section home-factory"<?php echo $why_style; ?>>
 			<div class="home-container home-factory__grid">
 				<div class="home-factory__media">
 					<?php jsxn_home_image( 'why_image', 'home-factory__image', false, $why_title ); ?>
@@ -628,7 +655,7 @@ get_header();
 								<div><dt><?php esc_html_e( 'Project capacity', 'jiangsu-xuanneng' ); ?></dt><dd><?php echo esc_html( $project['capacity'] ); ?></dd></div>
 								<div><dt><?php esc_html_e( 'Project scope', 'jiangsu-xuanneng' ); ?></dt><dd><?php echo esc_html( $project['scope'] ); ?></dd></div>
 							</dl>
-							<a href="<?php echo esc_url( $project['link'] ); ?>"><?php esc_html_e( 'View similar projects', 'jiangsu-xuanneng' ); ?> <span aria-hidden="true">→</span></a>
+							<a href="<?php echo esc_url( $project['link'] ); ?>"><?php esc_html_e( 'View similar projects', 'jiangsu-xuanneng' ); ?> <span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span></a>
 						</article>
 					<?php endforeach; ?>
 				</div>
@@ -643,11 +670,49 @@ get_header();
 					<h2><?php echo esc_html( $trust_title ); ?></h2>
 					<p class="home-lead home-lead--light"><?php echo esc_html( $export_countries ); ?></p>
 				</div>
-				<ul class="home-trust__badges">
-					<?php foreach ( $certifications as $certification ) : ?>
-						<li><?php echo esc_html( $certification ); ?></li>
-					<?php endforeach; ?>
-				</ul>
+				<div class="home-trust__aside">
+					<ul class="home-trust__badges">
+						<?php foreach ( $certifications as $certification ) : ?>
+							<li><?php echo esc_html( $certification ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+					<?php if ( $home_certificates ) : ?>
+						<ul class="home-certificates">
+							<?php foreach ( $home_certificates as $certificate ) : ?>
+								<li class="home-certificate">
+									<?php
+									$certificate_alt = ! empty( $certificate['alt'] ) ? $certificate['alt'] : __( 'JSDC certificate and patent document', 'jiangsu-xuanneng' );
+
+									if ( ! empty( $certificate['id'] ) && function_exists( 'jsxn_lightbox_image' ) ) :
+										jsxn_lightbox_image(
+											(int) $certificate['id'],
+											'medium',
+											array(
+												'class'     => 'home-certificate__image',
+												'alt'       => $certificate_alt,
+												'loading'   => 'lazy',
+												'decoding'  => 'async',
+												'draggable' => 'false',
+											)
+										);
+									else :
+										$certificate_url = function_exists( 'jsxn_maybe_webp_url' ) ? jsxn_maybe_webp_url( $certificate['url'] ) : $certificate['url'];
+										?>
+										<img
+											class="home-certificate__image"
+											src="<?php echo esc_url( $certificate_url ); ?>"
+											alt="<?php echo esc_attr( $certificate_alt ); ?>"
+											<?php echo jsxn_image_url_attributes( $certificate_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											loading="lazy"
+											decoding="async"
+											draggable="false"
+										>
+									<?php endif; ?>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</div>
 			</div>
 		</section>
 
@@ -683,7 +748,7 @@ get_header();
 					</p>
 					<a class="home-company__link" href="<?php echo esc_url( $about_url ); ?>">
 						<?php echo esc_html( jsxn_get_home_field( 'company_link_label' ) ? jsxn_get_home_field( 'company_link_label' ) : __( 'Learn about JSDC', 'jiangsu-xuanneng' ) ); ?>
-						<span aria-hidden="true">→</span>
+						<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 					</a>
 				</div>
 				<div class="home-company__visual">
@@ -731,7 +796,7 @@ get_header();
 						</div>
 						<a class="insight-card__link" href="<?php echo esc_url( $insights_url ); ?>">
 							<?php esc_html_e( 'All articles', 'jiangsu-xuanneng' ); ?>
-							<span aria-hidden="true">→</span>
+							<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 						</a>
 					</div>
 					<div class="insights-grid">
@@ -748,18 +813,30 @@ get_header();
 		<?php endif; ?>
 
 		<section id="contact" class="home-section home-cta">
-			<div class="home-container home-cta__grid">
-				<div>
+			<div class="home-container home-cta__grid home-cta__grid--form">
+				<div class="home-cta__copy">
 					<p class="home-eyebrow home-eyebrow--light"><?php echo esc_html( sprintf( '%02d', 9 + $section_offset ) ); ?> / <?php esc_html_e( 'Request a quote', 'jiangsu-xuanneng' ); ?></p>
 					<h2><?php echo esc_html( $cta_title ); ?></h2>
 					<p class="home-lead home-lead--light"><?php echo esc_html( $cta_description ); ?></p>
-				</div>
-				<div class="home-cta__actions">
-					<a class="button" href="<?php echo esc_url( $cta_url ); ?>">
-						<?php echo esc_html( $cta_label ); ?>
-						<span aria-hidden="true">→</span>
+					<a class="home-cta__link" href="<?php echo esc_url( $cta_url ); ?>">
+						<?php esc_html_e( 'Full inquiry form', 'jiangsu-xuanneng' ); ?>
+						<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 					</a>
 				</div>
+				<?php if ( $quick_form_id ) : ?>
+					<div class="home-cta__form contact-form-card">
+						<p class="home-cta__form-title"><?php esc_html_e( 'Quick inquiry', 'jiangsu-xuanneng' ); ?></p>
+						<p class="home-cta__form-note"><?php esc_html_e( 'Four fields is enough to start. We will ask for the rest by e-mail.', 'jiangsu-xuanneng' ); ?></p>
+						<?php echo do_shortcode( '[fluentform id="' . (int) $quick_form_id . '"]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</div>
+				<?php else : ?>
+					<div class="home-cta__actions">
+						<a class="button" href="<?php echo esc_url( $cta_url ); ?>">
+							<?php echo esc_html( $cta_label ); ?>
+							<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
+						</a>
+					</div>
+				<?php endif; ?>
 			</div>
 		</section>
 	</main>

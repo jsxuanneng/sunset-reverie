@@ -103,9 +103,15 @@
 }
 
 .product-hero__media {
+  height: clamp(240px, 26vw, 340px);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   overflow: hidden;
+
+  .product-lightbox,
+  .product-lightbox__trigger {
+    height: 100%;
+  }
 }
 
 .product-hero__content:only-child {
@@ -113,8 +119,10 @@
 }
 
 .product-hero__image {
+  display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 .product-category {

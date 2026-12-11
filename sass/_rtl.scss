@@ -1,0 +1,324 @@
+@use 'tokens' as t;
+
+/**
+ * Right-to-left overrides (Arabic).
+ *
+ * WordPress prints dir="rtl" on <html> for right-to-left locales, so every
+ * rule below is scoped to that attribute and the LTR layouts stay untouched.
+ * The physical properties used by the components are mirrored here.
+ */
+
+[dir='rtl'] {
+  // Arabic joins its letters; any positive tracking breaks the strokes.
+  * {
+    letter-spacing: normal;
+  }
+
+  // Phone numbers keep their international format in an RTL paragraph.
+  a[href^='tel:'] {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  // Lists ------------------------------------------------------------------
+  ul,
+  ol {
+    padding-left: 0;
+    padding-right: 1.25rem;
+  }
+
+  .article-content ul,
+  .article-content ol {
+    padding-left: 0;
+    padding-right: 1.4rem;
+  }
+
+  .article-toc ol {
+    padding-left: 0;
+    padding-right: 1.25rem;
+  }
+
+  // Tables keep their numeric columns aligned to the start edge.
+  table th,
+  table td,
+  .product-specs th,
+  .product-specs td {
+    text-align: right;
+  }
+
+  // Header and navigation ---------------------------------------------------
+  .main-navigation--desktop {
+    margin-right: 0;
+    margin-left: var(--space-8);
+  }
+
+  .nav-list a::after {
+    right: auto;
+    left: 0;
+  }
+
+  .nav-list .sub-menu {
+    left: auto;
+    right: 0;
+  }
+
+  .nav-list .sub-menu a {
+    padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
+
+    &::before {
+      left: auto;
+      right: var(--space-3);
+    }
+  }
+
+  .nav-mobile[open] .sub-menu {
+    padding: 0 var(--space-4) var(--space-2) 0;
+    border-left: 0;
+    border-right: 2px solid var(--color-brand);
+
+    a {
+      padding-left: 0;
+      padding-right: var(--space-3);
+    }
+  }
+
+  // Language switcher -------------------------------------------------------
+  .lang-switcher__menu {
+    right: auto;
+    left: 0;
+  }
+
+  .lang-switcher__chevron {
+    margin-left: 0;
+    margin-right: 0.125rem;
+  }
+
+  .lang-switcher__option-code {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  // Home --------------------------------------------------------------------
+  .home-hero__captions {
+    left: auto;
+    right: max(1rem, calc((100vw - #{t.$container}) / 2));
+  }
+
+  .home-hero__rail {
+    right: auto;
+    left: max(1rem, calc((100vw - #{t.$container}) / 2));
+  }
+
+  .home-hero__caption {
+    left: auto;
+    right: 0;
+    padding-left: 0;
+    padding-right: var(--space-4);
+    border-left: 0;
+    border-right: 2px solid var(--color-brand);
+  }
+
+  .home-product-card:hover .home-product-card__arrow {
+    transform: translateX(-3px);
+  }
+
+  // About -------------------------------------------------------------------
+  .about-timeline__list {
+    padding: 0 var(--space-5) 0 0;
+    border-left: 0;
+    border-right: 1px solid var(--color-line);
+  }
+
+  .about-timeline__item::before {
+    left: auto;
+    right: calc(var(--space-5) * -1 - 5px);
+  }
+
+  .about-certificates__nav--prev {
+    left: auto;
+    right: var(--space-2);
+
+    &::before {
+      transform: rotate(225deg);
+    }
+  }
+
+  .about-certificates__nav--next {
+    right: auto;
+    left: var(--space-2);
+
+    &::before {
+      transform: rotate(45deg);
+    }
+  }
+
+  // Contact -----------------------------------------------------------------
+  .contact-aside__block--direct {
+    border-left: 1px solid rgba(200, 32, 43, 0.24);
+    border-right: 3px solid var(--color-brand);
+  }
+
+  .contact-aside__note {
+    border-left: 0;
+    border-right: 2px solid var(--color-brand);
+  }
+
+  .ff-message-success,
+  .ff_message_success,
+  .contact-form-card .fluentform .ff-message-success,
+  .contact-form-card .fluentform .ff_message_success {
+    border-left: 0;
+    border-right: 2px solid var(--color-brand);
+  }
+
+  .contact-form-card .fluentform select {
+    padding-right: 1rem;
+    padding-left: 2.75rem;
+    background-position: left 1rem center;
+  }
+
+  // Product -----------------------------------------------------------------
+  .product-features {
+    padding-left: 0;
+    padding-right: 1.25rem;
+  }
+
+  .product-lightbox__close {
+    right: auto;
+    left: 0;
+  }
+
+  .product-lightbox__nav-btn--prev::before {
+    border-right: 0;
+    border-left: 0.5rem solid currentColor;
+    transform: translateX(-1px);
+  }
+
+  .product-lightbox__nav-btn--next::before {
+    border-left: 0;
+    border-right: 0.5rem solid currentColor;
+    transform: translateX(1px);
+  }
+
+  .product-tree__children {
+    margin-left: 0;
+    margin-right: 0.75rem;
+    padding-left: 0;
+    padding-right: 0.75rem;
+    border-left: 0;
+    border-right: 1px solid var(--color-line);
+  }
+
+  .product-tree__link {
+    border-left: 0;
+    border-right: 2px solid transparent;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+
+    &:hover,
+    &.is-current {
+      border-right-color: var(--color-brand);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .product-sticky-cta {
+      right: auto;
+      left: var(--space-6);
+    }
+  }
+
+  // Insights ----------------------------------------------------------------
+  .post-navigation .nav-next {
+    text-align: left;
+  }
+
+  // Support -----------------------------------------------------------------
+  .support-faq__item summary::after {
+    right: auto;
+    left: var(--space-2);
+  }
+
+  // Search ------------------------------------------------------------------
+  .site-search__panel {
+    right: auto;
+    left: 0;
+  }
+
+  // Floating contact --------------------------------------------------------
+  // The widget sits on the opposite edge so it does not cover the start of
+  // the text, and its tooltips open towards the page.
+  .floating-contact {
+    right: auto;
+    left: 1rem;
+  }
+
+  .floating-contact--left {
+    left: auto;
+    right: 1rem;
+  }
+
+  .floating-contact__label {
+    right: auto;
+    left: calc(100% + 0.625rem);
+    transform: translate(-4px, -50%);
+
+    &::after {
+      left: auto;
+      right: 100%;
+      border-left-color: transparent;
+      border-right: 9px solid var(--label-bg);
+    }
+  }
+
+  .floating-contact--left .floating-contact__label {
+    left: auto;
+    right: calc(100% + 0.625rem);
+    transform: translate(4px, -50%);
+
+    &::after {
+      right: auto;
+      left: 100%;
+      border-right-color: transparent;
+      border-left: 9px solid var(--label-bg);
+    }
+  }
+
+  .floating-contact__chat {
+    right: auto;
+    left: calc(100% + 0.75rem);
+    transform: translate(-8px, -50%) scale(0.98);
+    transform-origin: center left;
+
+    &::after {
+      right: auto;
+      left: -6px;
+    }
+  }
+
+  .floating-contact--left .floating-contact__chat {
+    left: auto;
+    right: calc(100% + 0.75rem);
+    transform: translate(8px, -50%) scale(0.98);
+    transform-origin: center right;
+
+    &::after {
+      left: auto;
+      right: -6px;
+    }
+  }
+
+  .floating-contact__chat__close {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .floating-contact__chat__message {
+    border-radius: 10px 10px 2px 10px;
+  }
+
+  .floating-contact__chat__message--sent {
+    margin-left: 0;
+    margin-right: auto;
+    border-radius: 10px 10px 10px 2px;
+  }
+}

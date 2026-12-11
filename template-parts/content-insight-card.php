@@ -46,7 +46,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="insight-card__actions">
 			<a class="insight-card__link" href="<?php the_permalink(); ?>">
 				<?php esc_html_e( 'Read article', 'jiangsu-xuanneng' ); ?>
-				<span aria-hidden="true">→</span>
+				<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 			</a>
 			<a class="insight-card__inquiry" href="<?php echo esc_url( jsxn_get_contact_url() ); ?>">
 				<?php esc_html_e( 'Get a Quote', 'jiangsu-xuanneng' ); ?>

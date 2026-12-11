@@ -31,15 +31,17 @@ function jsxn_fluentform_strings() {
 				'label'       => 'Product of Interest',
 				'placeholder' => 'Select a product line',
 				'options'     => array(
-					'Heavy Duty Belt Conveyor',
-					'Troughed Belt Conveyor',
-					'Overland Belt Conveyor',
-					'Conveyor Idlers',
-					'Conveyor Pulleys',
+					'Belt Conveyor',
+					'Screw Conveyor',
+					'Bucket Elevator',
+					'Stacker Conveyor',
+					'Ship Loader',
+					'Mining/Terminal Silo',
+					'Conveyor Components',
 					'Other / Not sure yet',
 				),
 			),
-			'project_details'    => array( 'label' => 'Project Details', 'placeholder' => 'Material, distance, incline, site conditions and any drawings' ),
+			'project_details'    => array( 'label' => 'Project Details', 'placeholder' => 'Material, distance, incline and site conditions' ),
 			'_submit'            => array( 'label' => 'Send Inquiry' ),
 			'_required'          => array( 'message' => 'This field is required' ),
 			'_email'             => array( 'message' => 'Please enter a valid email address' ),
@@ -56,15 +58,17 @@ function jsxn_fluentform_strings() {
 				'label'       => 'Interessiertes Produkt',
 				'placeholder' => 'Produktlinie auswählen',
 				'options'     => array(
-					'Schwerlast-Gurtförderer',
-					'Muldenförderer',
-					'Fernförderer',
-					'Förderrollen',
-					'Fördertrommeln',
+					'Gurtförderer',
+					'Schneckenförderer',
+					'Becherwerk',
+					'Stapelförderer',
+					'Schiffbelader',
+					'Silo (Bergbau/Terminal)',
+					'Förderkomponenten',
 					'Sonstiges / noch unklar',
 				),
 			),
-			'project_details'    => array( 'label' => 'Projektdetails', 'placeholder' => 'Material, Entfernung, Steigung, Standortbedingungen und Zeichnungen' ),
+			'project_details'    => array( 'label' => 'Projektdetails', 'placeholder' => 'Material, Entfernung, Steigung und Standortbedingungen' ),
 			'_submit'            => array( 'label' => 'Anfrage senden' ),
 			'_required'          => array( 'message' => 'Dieses Feld ist erforderlich' ),
 			'_email'             => array( 'message' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein' ),
@@ -81,15 +85,17 @@ function jsxn_fluentform_strings() {
 				'label'       => 'Интересующий продукт',
 				'placeholder' => 'Выберите линейку продуктов',
 				'options'     => array(
-					'Тяжёлый ленточный конвейер',
-					'Лотковый конвейер',
-					'Магистральный конвейер',
-					'Конвейерные ролики',
-					'Конвейерные барабаны',
+					'Ленточный конвейер',
+					'Винтовой конвейер',
+					'Ковшовый элеватор',
+					'Стакер-конвейер',
+					'Судопогрузчик',
+					'Силос (карьер/терминал)',
+					'Компоненты конвейера',
 					'Другое / пока не знаю',
 				),
 			),
-			'project_details'    => array( 'label' => 'Детали проекта', 'placeholder' => 'Материал, расстояние, уклон, условия площадки и чертежи' ),
+			'project_details'    => array( 'label' => 'Детали проекта', 'placeholder' => 'Материал, расстояние, уклон и условия площадки' ),
 			'_submit'            => array( 'label' => 'Отправить запрос' ),
 			'_required'          => array( 'message' => 'Это поле обязательно для заполнения' ),
 			'_email'             => array( 'message' => 'Пожалуйста, введите корректный адрес электронной почты' ),
@@ -106,19 +112,102 @@ function jsxn_fluentform_strings() {
 				'label'       => '感兴趣的产品',
 				'placeholder' => '请选择产品类型',
 				'options'     => array(
-					'重型皮带输送机',
-					'槽型皮带输送机',
-					'长距离皮带输送机',
-					'输送机托辊',
-					'输送机滚筒',
+					'皮带输送机',
+					'螺旋输送机',
+					'斗式提升机',
+					'堆垛输送机',
+					'装船机',
+					'矿山/码头筒仓',
+					'输送机部件',
 					'其他 / 暂不确定',
 				),
 			),
-			'project_details'    => array( 'label' => '项目详情', 'placeholder' => '物料、距离、倾角、现场条件及相关图纸' ),
+			'project_details'    => array( 'label' => '项目详情', 'placeholder' => '物料、距离、倾角与现场条件' ),
 			'_submit'            => array( 'label' => '提交询盘' ),
 			'_required'          => array( 'message' => '此项为必填项' ),
 			'_email'             => array( 'message' => '请输入有效的邮箱地址' ),
 			'_success'           => array( 'message' => '感谢您的询盘，我们已收到您的信息，团队将尽快与您联系。' ),
+		),
+		'fr' => array(
+			'full_name'          => array( 'label' => 'Nom complet', 'placeholder' => 'Votre nom' ),
+			'work_email'         => array( 'label' => 'E-mail professionnel', 'placeholder' => 'nom@entreprise.com' ),
+			'company'            => array( 'label' => 'Société', 'placeholder' => 'Nom de l’entreprise' ),
+			'phone_whatsapp'     => array( 'label' => 'Téléphone / WhatsApp', 'placeholder' => '+00 000 000 0000' ),
+			'country'            => array( 'label' => 'Pays', 'placeholder' => 'Pays / région' ),
+			'required_capacity'  => array( 'label' => 'Capacité requise', 'placeholder' => 'p. ex. 300 t/h' ),
+			'product_of_interest' => array(
+				'label'       => 'Produit concerné',
+				'placeholder' => 'Sélectionnez une gamme',
+				'options'     => array(
+					'Convoyeur à bande',
+					'Convoyeur à vis',
+					'Élévateur à godets',
+					'Convoyeur-empileur',
+					'Chargeur de navire',
+					'Silo (mine / terminal)',
+					'Composants de convoyeur',
+					'Autre / À définir',
+				),
+			),
+			'project_details'    => array( 'label' => 'Détails du projet', 'placeholder' => 'Matériau, distance, inclinaison et conditions du site' ),
+			'_submit'            => array( 'label' => 'Envoyer la demande' ),
+			'_required'          => array( 'message' => 'Ce champ est obligatoire' ),
+			'_email'             => array( 'message' => 'Veuillez saisir une adresse e-mail valide' ),
+			'_success'           => array( 'message' => 'Merci. Votre demande a bien été reçue. Notre équipe vous contactera prochainement.' ),
+		),
+		'es' => array(
+			'full_name'          => array( 'label' => 'Nombre completo', 'placeholder' => 'Su nombre' ),
+			'work_email'         => array( 'label' => 'Correo profesional', 'placeholder' => 'nombre@empresa.com' ),
+			'company'            => array( 'label' => 'Empresa', 'placeholder' => 'Nombre de la empresa' ),
+			'phone_whatsapp'     => array( 'label' => 'Teléfono / WhatsApp', 'placeholder' => '+00 000 000 0000' ),
+			'country'            => array( 'label' => 'País', 'placeholder' => 'País / región' ),
+			'required_capacity'  => array( 'label' => 'Capacidad requerida', 'placeholder' => 'p. ej. 300 t/h' ),
+			'product_of_interest' => array(
+				'label'       => 'Producto de interés',
+				'placeholder' => 'Seleccione una línea',
+				'options'     => array(
+					'Transportador de banda',
+					'Transportador de tornillo',
+					'Elevador de cangilones',
+					'Transportador apilador',
+					'Cargador de barcos',
+					'Silo (minería / terminal)',
+					'Componentes de transportador',
+					'Otro / Por definir',
+				),
+			),
+			'project_details'    => array( 'label' => 'Detalles del proyecto', 'placeholder' => 'Material, distancia, inclinación y condiciones del sitio' ),
+			'_submit'            => array( 'label' => 'Enviar consulta' ),
+			'_required'          => array( 'message' => 'Este campo es obligatorio' ),
+			'_email'             => array( 'message' => 'Introduzca una dirección de correo válida' ),
+			'_success'           => array( 'message' => 'Gracias. Hemos recibido su consulta. Nuestro equipo se pondrá en contacto con usted en breve.' ),
+		),
+		'ar' => array(
+			'full_name'          => array( 'label' => 'الاسم الكامل', 'placeholder' => 'اسمك' ),
+			'work_email'         => array( 'label' => 'البريد الإلكتروني المهني', 'placeholder' => 'name@company.com' ),
+			'company'            => array( 'label' => 'الشركة', 'placeholder' => 'اسم الشركة' ),
+			'phone_whatsapp'     => array( 'label' => 'الهاتف / واتساب', 'placeholder' => '+00 000 000 0000' ),
+			'country'            => array( 'label' => 'البلد', 'placeholder' => 'البلد / المنطقة' ),
+			'required_capacity'  => array( 'label' => 'السعة المطلوبة', 'placeholder' => 'مثال: 300 طن/ساعة' ),
+			'product_of_interest' => array(
+				'label'       => 'المنتج المطلوب',
+				'placeholder' => 'اختر خط الإنتاج',
+				'options'     => array(
+					'سير ناقل',
+					'ناقل لولبي',
+					'مصعد بالدلاء',
+					'ناقل تكديس',
+					'محمل سفن',
+					'صومعة (تعدين / محطة)',
+					'مكونات الناقل',
+					'أخرى / غير محدد',
+				),
+			),
+			'project_details'    => array( 'label' => 'تفاصيل المشروع', 'placeholder' => 'المادة والمسافة والميل وظروف الموقع' ),
+			'_submit'            => array( 'label' => 'إرسال الاستفسار' ),
+			'_required'          => array( 'message' => 'هذا الحقل مطلوب' ),
+			'_email'             => array( 'message' => 'يرجى إدخال بريد إلكتروني صحيح' ),
+			'_success'           => array( 'message' => 'شكرًا لك. تم استلام استفسارك وسيتواصل فريقنا معك قريبًا.' ),
 		),
 	);
 }
@@ -140,6 +229,35 @@ function jsxn_fluentform_current_strings() {
 }
 
 /**
+ * English source strings, used to detect untouched form fields.
+ *
+ * @return array<string, array<string, string|array<int, string>>>
+ */
+function jsxn_fluentform_source_strings() {
+	$strings = jsxn_fluentform_strings();
+
+	return isset( $strings['en'] ) ? $strings['en'] : array();
+}
+
+/**
+ * Whether a rendered value may be replaced by the localized one.
+ *
+ * The form is shared by all languages, so the only reliable signal that an
+ * editor did not customize a field is that it still holds the English
+ * source copy (or nothing at all). Anything else is treated as deliberate
+ * and left untouched.
+ *
+ * @param string $current Value currently stored on the field.
+ * @param string $source  English source value.
+ * @return bool
+ */
+function jsxn_fluentform_should_translate( $current, $source ) {
+	$current = trim( (string) $current );
+
+	return '' === $current || $current === (string) $source;
+}
+
+/**
  * Rewrite field label, placeholder, help text, validation messages and options.
  *
  * @param array $field Fluent Forms field data.
@@ -151,6 +269,7 @@ function jsxn_fluentform_translate_field( $field ) {
 	}
 
 	$strings = jsxn_fluentform_current_strings();
+	$source  = jsxn_fluentform_source_strings();
 	$name    = isset( $field['settings']['name'] ) ? $field['settings']['name'] : '';
 
 	if ( ! $name && isset( $field['attributes']['name'] ) ) {
@@ -162,20 +281,40 @@ function jsxn_fluentform_translate_field( $field ) {
 	}
 
 	$translation = $strings[ $name ];
+	$english     = isset( $source[ $name ] ) ? $source[ $name ] : array();
 
 	if ( isset( $translation['label'] ) ) {
-		$field['settings']['label']             = $translation['label'];
-		$field['settings']['admin_field_label'] = $translation['label'];
+		$current_label = isset( $field['settings']['label'] ) ? $field['settings']['label'] : '';
+		$english_label = isset( $english['label'] ) ? $english['label'] : '';
+
+		if ( jsxn_fluentform_should_translate( $current_label, $english_label ) ) {
+			$field['settings']['label']             = $translation['label'];
+			$field['settings']['admin_field_label'] = $translation['label'];
+		}
 	}
 
 	if ( isset( $translation['placeholder'] ) ) {
-		$field['attributes']['placeholder'] = $translation['placeholder'];
-		$field['settings']['placeholder']   = $translation['placeholder'];
+		$current_placeholder = isset( $field['attributes']['placeholder'] )
+			? $field['attributes']['placeholder']
+			: ( isset( $field['settings']['placeholder'] ) ? $field['settings']['placeholder'] : '' );
+		$english_placeholder = isset( $english['placeholder'] ) ? $english['placeholder'] : '';
+
+		if ( jsxn_fluentform_should_translate( $current_placeholder, $english_placeholder ) ) {
+			$field['attributes']['placeholder'] = $translation['placeholder'];
+			$field['settings']['placeholder']   = $translation['placeholder'];
+		}
 	}
 
 	if ( isset( $translation['options'] ) && isset( $field['settings']['advanced_options'] ) ) {
 		foreach ( $field['settings']['advanced_options'] as $index => $option ) {
-			if ( isset( $translation['options'][ $index ] ) ) {
+			if ( ! isset( $translation['options'][ $index ] ) ) {
+				continue;
+			}
+
+			$current_option = isset( $option['label'] ) ? $option['label'] : '';
+			$english_option = isset( $english['options'][ $index ] ) ? $english['options'][ $index ] : '';
+
+			if ( jsxn_fluentform_should_translate( $current_option, $english_option ) ) {
 				$field['settings']['advanced_options'][ $index ]['label'] = $translation['options'][ $index ];
 			}
 		}
@@ -183,10 +322,21 @@ function jsxn_fluentform_translate_field( $field ) {
 
 	if ( isset( $field['settings']['validation_rules'] ) && is_array( $field['settings']['validation_rules'] ) ) {
 		foreach ( $field['settings']['validation_rules'] as $rule => $config ) {
-			if ( 'required' === $rule && isset( $strings['_required']['message'] ) ) {
-				$field['settings']['validation_rules'][ $rule ]['message'] = $strings['_required']['message'];
-			} elseif ( 'email' === $rule && isset( $strings['_email']['message'] ) ) {
-				$field['settings']['validation_rules'][ $rule ]['message'] = $strings['_email']['message'];
+			if ( ! in_array( $rule, array( 'required', 'email' ), true ) ) {
+				continue;
+			}
+
+			$key = '_' . $rule;
+
+			if ( ! isset( $strings[ $key ]['message'] ) ) {
+				continue;
+			}
+
+			$current_message = isset( $config['message'] ) ? $config['message'] : '';
+			$english_message = isset( $source[ $key ]['message'] ) ? $source[ $key ]['message'] : '';
+
+			if ( jsxn_fluentform_should_translate( $current_message, $english_message ) ) {
+				$field['settings']['validation_rules'][ $rule ]['message'] = $strings[ $key ]['message'];
 			}
 		}
 	}
@@ -215,8 +365,16 @@ function jsxn_fluentform_translate_button( $field ) {
 	}
 
 	$strings = jsxn_fluentform_current_strings();
+	$source  = jsxn_fluentform_source_strings();
 
-	if ( isset( $strings['_submit']['label'] ) && isset( $field['settings']['button_ui']['text'] ) ) {
+	if ( ! isset( $strings['_submit']['label'] ) ) {
+		return $field;
+	}
+
+	$current = isset( $field['settings']['button_ui']['text'] ) ? $field['settings']['button_ui']['text'] : '';
+	$english = isset( $source['_submit']['label'] ) ? $source['_submit']['label'] : '';
+
+	if ( jsxn_fluentform_should_translate( $current, $english ) ) {
 		$field['settings']['button_ui']['text'] = $strings['_submit']['label'];
 	}
 
@@ -267,12 +425,17 @@ function jsxn_fluentform_translate_confirmation( $confirmation, $form_data, $for
 	}
 
 	$strings = jsxn_fluentform_current_strings();
+	$source  = jsxn_fluentform_source_strings();
 
 	if ( empty( $strings['_success']['message'] ) ) {
 		return $confirmation;
 	}
 
-	$confirmation['messageToShow'] = $strings['_success']['message'];
+	$english = isset( $source['_success']['message'] ) ? $source['_success']['message'] : '';
+
+	if ( jsxn_fluentform_should_translate( $confirmation['messageToShow'], $english ) ) {
+		$confirmation['messageToShow'] = $strings['_success']['message'];
+	}
 
 	return $confirmation;
 }

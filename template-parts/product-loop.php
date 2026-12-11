@@ -22,5 +22,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<?php the_posts_navigation(); ?>
 <?php else : ?>
-	<?php get_template_part( 'template-parts/content', 'none' ); ?>
+	<?php get_template_part( 'template-parts/content', 'none', array( 'heading_tag' => 'h2' ) ); ?>
 <?php endif; ?>

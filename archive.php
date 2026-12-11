@@ -21,7 +21,7 @@ get_header();
 				<?php the_archive_description( '<div class="home-lead">', '</div>' ); ?>
 				<a class="insight-card__link" href="<?php echo esc_url( jsxn_get_insights_url() ); ?>">
 					<?php esc_html_e( 'All articles', 'jiangsu-xuanneng' ); ?>
-					<span aria-hidden="true">→</span>
+					<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 				</a>
 			</div>
 		</section>

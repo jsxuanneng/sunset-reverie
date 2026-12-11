@@ -9,6 +9,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( ! function_exists( 'jsxn_arrow' ) ) {
+	/**
+	 * Return the "carry on" arrow glyph for the current text direction.
+	 *
+	 * Neutral glyphs are not mirrored by the browser, so right-to-left locales
+	 * need the left arrow printed explicitly.
+	 *
+	 * @return string
+	 */
+	function jsxn_arrow() {
+		return ( function_exists( 'is_rtl' ) && is_rtl() ) ? '←' : '→';
+	}
+}
+
 if ( ! function_exists( 'jsxn_posted_on' ) ) {
 	/**
 	 * Print the post date.
@@ -148,6 +162,128 @@ if ( ! function_exists( 'jsxn_get_contact_url' ) ) {
 		$url = $page_id ? get_permalink( $page_id ) : home_url( '/contact/' );
 
 		return $url;
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_inquiry_url' ) ) {
+	/**
+	 * Return the contact page URL, optionally carrying a product line and
+	 * pointing at the inquiry form block.
+	 *
+	 * @param string $product Product line label pre-selected on the form.
+	 * @return string
+	 */
+	function jsxn_get_inquiry_url( $product = '' ) {
+		$url     = jsxn_get_contact_url();
+		$product = is_string( $product ) ? trim( wp_strip_all_tags( $product ) ) : '';
+
+		if ( '' !== $product ) {
+			$url = add_query_arg( 'jsxn_product', $product, $url );
+		}
+
+		return $url . '#inquiry-form';
+	}
+}
+
+if ( ! function_exists( 'jsxn_product_inquiry_line' ) ) {
+	/**
+	 * Map a product to the inquiry form's product line option.
+	 *
+	 * Values must match the "Product of Interest" option values in the
+	 * Fluent Forms inquiry form and its translations.
+	 *
+	 * @param int $post_id Product ID. Defaults to the current post.
+	 * @return string Product line label, or an empty string.
+	 */
+	function jsxn_product_inquiry_line( $post_id = 0 ) {
+		$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+
+		if ( ! $post_id ) {
+			return '';
+		}
+
+		$lines = array(
+			'belt-conveyor'           => 'Belt Conveyor',
+			'overland-belt-conveyor'  => 'Belt Conveyor',
+			'screw-conveyor'          => 'Screw Conveyor',
+			'bucket-elevator'         => 'Bucket Elevator',
+			'stacker-conveyor'        => 'Stacker Conveyor',
+			'ship-loader'             => 'Ship Loader',
+			'mining-terminal-silo'    => 'Mining/Terminal Silo',
+			'conveyor-components'     => 'Conveyor Components',
+			'idlers'                  => 'Conveyor Components',
+			'pulleys'                 => 'Conveyor Components',
+		);
+
+		$terms = get_the_terms( $post_id, 'product_cat' );
+
+		if ( ! $terms || is_wp_error( $terms ) ) {
+			return '';
+		}
+
+		foreach ( $terms as $term ) {
+			if ( isset( $lines[ $term->slug ] ) ) {
+				return $lines[ $term->slug ];
+			}
+		}
+
+		return '';
+	}
+}
+
+if ( ! function_exists( 'jsxn_about_certificates' ) ) {
+	/**
+	 * Collect certificate and patent images from the About page.
+	 *
+	 * Used by the About page slider and the homepage trust strip so both
+	 * read the same source.
+	 *
+	 * @return array<int, array{id:int,url:string,alt:string}>
+	 */
+	function jsxn_about_certificates() {
+		$source = function_exists( 'jsxn_page_repeater' ) ? jsxn_page_repeater( 'certificates', array() ) : array();
+
+		if ( empty( $source ) ) {
+			$source = (array) get_option( 'jsxn_about_certificates', array() );
+		}
+
+		$certificates = array();
+
+		foreach ( $source as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+
+			$image_id = 0;
+
+			if ( ! empty( $row['image'] ) ) {
+				if ( is_array( $row['image'] ) ) {
+					$image_id = isset( $row['image']['ID'] ) ? (int) $row['image']['ID'] : 0;
+				} else {
+					$image_id = (int) $row['image'];
+				}
+			} elseif ( ! empty( $row['id'] ) ) {
+				$image_id = (int) $row['id'];
+			}
+
+			$url = $image_id ? (string) wp_get_attachment_url( $image_id ) : '';
+
+			if ( ! $url && ! empty( $row['url'] ) ) {
+				$url = (string) $row['url'];
+			}
+
+			if ( ! $url ) {
+				continue;
+			}
+
+			$certificates[] = array(
+				'id'  => $image_id,
+				'url' => $url,
+				'alt' => isset( $row['alt'] ) ? (string) $row['alt'] : '',
+			);
+		}
+
+		return $certificates;
 	}
 }
 
@@ -1048,7 +1184,7 @@ if ( ! function_exists( 'jsxn_support_faq_defaults' ) ) {
 			array( 'question' => __( 'What information should I include in a support request?', 'jiangsu-xuanneng' ), 'answer' => __( 'Your conveyor model or drawing, installation date, material handled, symptoms, photos or video, and site location.', 'jiangsu-xuanneng' ) ),
 			array( 'question' => __( 'Do you supply spare parts for older systems?', 'jiangsu-xuanneng' ), 'answer' => __( 'Yes. Keep your original order number or component drawings, and we will match or reproduce the parts.', 'jiangsu-xuanneng' ) ),
 			array( 'question' => __( 'Can you support installation overseas?', 'jiangsu-xuanneng' ), 'answer' => __( 'Yes. We provide remote guidance and can dispatch engineers for on-site commissioning and training.', 'jiangsu-xuanneng' ) ),
-			array( 'question' => __( 'How quickly will I get a response?', 'jiangsu-xuanneng' ), 'answer' => __( 'Our localized service network targets a 48-hour response. Urgent downtime cases are prioritized.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'How quickly will I get a response?', 'jiangsu-xuanneng' ), 'answer' => __( 'Our localized after-sales network targets a 48-hour response. Urgent downtime cases are prioritized.', 'jiangsu-xuanneng' ) ),
 			array( 'question' => __( 'Do you offer maintenance contracts?', 'jiangsu-xuanneng' ), 'answer' => __( 'We can define a periodic inspection and spare-parts plan based on your duty cycle and site conditions.', 'jiangsu-xuanneng' ) ),
 			array( 'question' => __( 'What is the typical lead time?', 'jiangsu-xuanneng' ), 'answer' => __( 'Lead time is confirmed after engineering review and order confirmation, based on scope and component availability.', 'jiangsu-xuanneng' ) ),
 			array( 'question' => __( 'Can the conveyor be customized?', 'jiangsu-xuanneng' ), 'answer' => __( 'Yes. Capacity, route, incline, material and discharge points are engineered per project.', 'jiangsu-xuanneng' ) ),
@@ -1343,29 +1479,98 @@ if ( ! function_exists( 'jsxn_social_networks' ) ) {
 	/**
 	 * Social networks configured in Theme Settings.
 	 *
-	 * Labels and SVG paths live here so the top bar and the footer always use
-	 * the same list of networks.
+	 * Each network carries its own brand colours so the top bar and the footer
+	 * render the same coloured icon. A network only appears when its URL option
+	 * has a value in wp-admin.
 	 *
-	 * @return array<string,array<string,string>>
+	 * @return array<string,array<string,mixed>>
 	 */
 	function jsxn_social_networks() {
 		return array(
-			'facebook'  => array(
+			'facebook'   => array(
 				'label' => 'Facebook',
-				'path'  => 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z',
+				'color' => '#1877F2',
+				'paths' => array(
+					array( 'd' => 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z' ),
+				),
 			),
-			'instagram' => array(
+			'instagram'  => array(
 				'label' => 'Instagram',
-				'path'  => 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.2 4.361 2.619 6.782 6.98 6.981 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.073-4.948c-.197-4.35-2.615-6.77-6.977-6.978C15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z',
+				'color' => 'url(#jsxn-social-instagram)',
+				'defs'  => '<linearGradient id="jsxn-social-instagram" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FED373"/><stop offset=".3" stop-color="#F75373"/><stop offset=".65" stop-color="#B02BD7"/><stop offset="1" stop-color="#2FA8F8"/></linearGradient>',
+				'paths' => array(
+					array( 'd' => 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.2 4.361 2.619 6.782 6.98 6.981 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.073-4.948c-.197-4.35-2.615-6.77-6.977-6.978C15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z' ),
+				),
 			),
-			'tiktok'    => array(
+			'tiktok'     => array(
 				'label' => 'TikTok',
-				'path'  => 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.07-12.07z',
+				'color' => 'url(#jsxn-social-tiktok)',
+				'defs'  => '<linearGradient id="jsxn-social-tiktok" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#25F4EE"/><stop offset=".5" stop-color="#7B5CFF"/><stop offset="1" stop-color="#FE2C55"/></linearGradient>',
+				'paths' => array(
+					array( 'd' => 'M6 0h12a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z', 'fill' => 'url(#jsxn-social-tiktok)' ),
+					array( 'd' => 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.07-12.07z', 'fill' => '#FFFFFF', 'transform' => 'translate(4.8 4.8) scale(0.6)' ),
+				),
 			),
-			'youtube'   => array(
+			'youtube'    => array(
 				'label' => 'YouTube',
-				'path'  => 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+				'color' => '#FF0033',
+				'paths' => array(
+					array( 'd' => 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z' ),
+					array( 'd' => 'M9.545 15.568V8.432L15.818 12l-6.273 3.568z', 'fill' => '#FFFFFF' ),
+				),
+			),
+			'solidworks' => array(
+				'label'   => 'SOLIDWORKS',
+				'color'   => '#C8102E',
+				'viewBox' => '3 2 18 20',
+				'paths'   => array(
+					array( 'd' => 'M12 3C7.6 3 4 5.7 4 9.4c0 2.3 1.3 4.3 3.4 5.5l1.6-2.5C7.4 11.5 6.8 10.5 6.8 9.4c0-2.3 2.3-3.8 5.2-3.8 2 0 3.7.6 4.7 1.6l2.2-2.1C16.8 4 14.7 3 12 3z' ),
+					array( 'd' => 'M12 21c4.4 0 8-2.7 8-6.4 0-2.3-1.3-4.3-3.4-5.5l-1.6 2.5c1.6.9 2.2 1.9 2.2 3 0 2.3-2.3 3.8-5.2 3.8-2 0-3.7-.6-4.7-1.6l-2.2 2.1C7.2 20 9.3 21 12 21z' ),
+				),
+			),
+			'inventor'   => array(
+				'label'   => 'Autodesk Inventor',
+				'color'   => '#F26522',
+				'viewBox' => '3 2 18 20',
+				'paths'   => array(
+					array( 'd' => 'M12 2 20.5 7v10L12 22 3.5 17V7z' ),
+					array( 'd' => 'M10.2 7h3.6v1.8h-1.2v6.4h1.2V17h-3.6v-1.8h1.2V8.8h-1.2z', 'fill' => '#FFFFFF' ),
+				),
 			),
 		);
+	}
+}
+
+if ( ! function_exists( 'jsxn_social_icon' ) ) {
+	/**
+	 * Print the coloured SVG for one social network.
+	 *
+	 * @param array<string,mixed> $data Network definition from jsxn_social_networks().
+	 * @return void
+	 */
+	function jsxn_social_icon( $data ) {
+		$paths = isset( $data['paths'] ) ? $data['paths'] : array();
+
+		if ( ! $paths ) {
+			return;
+		}
+
+		$color   = isset( $data['color'] ) ? $data['color'] : 'currentColor';
+		$viewbox = isset( $data['viewBox'] ) ? $data['viewBox'] : '0 0 24 24';
+
+		echo '<svg viewBox="' . esc_attr( $viewbox ) . '" aria-hidden="true" focusable="false">';
+
+		if ( ! empty( $data['defs'] ) ) {
+			echo '<defs>' . $data['defs'] . '</defs>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+
+		foreach ( $paths as $shape ) {
+			$fill      = isset( $shape['fill'] ) ? $shape['fill'] : $color;
+			$transform = isset( $shape['transform'] ) ? ' transform="' . esc_attr( $shape['transform'] ) . '"' : '';
+
+			echo '<path d="' . esc_attr( $shape['d'] ) . '" fill="' . esc_attr( $fill ) . '"' . $transform . '/>';
+		}
+
+		echo '</svg>';
 	}
 }

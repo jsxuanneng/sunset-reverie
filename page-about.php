@@ -29,47 +29,7 @@ if ( is_array( $culture_image ) && ! empty( $culture_image['ID'] ) ) {
 	$culture_image_id = (int) $culture_image;
 }
 
-$certificate_source = jsxn_page_repeater( 'certificates', array() );
-
-if ( empty( $certificate_source ) ) {
-	$certificate_source = (array) get_option( 'jsxn_about_certificates', array() );
-}
-
-$certificates = array();
-
-foreach ( $certificate_source as $certificate_row ) {
-	if ( ! is_array( $certificate_row ) ) {
-		continue;
-	}
-
-	$certificate_id = 0;
-
-	if ( ! empty( $certificate_row['image'] ) ) {
-		if ( is_array( $certificate_row['image'] ) ) {
-			$certificate_id = isset( $certificate_row['image']['ID'] ) ? (int) $certificate_row['image']['ID'] : 0;
-		} else {
-			$certificate_id = (int) $certificate_row['image'];
-		}
-	} elseif ( ! empty( $certificate_row['id'] ) ) {
-		$certificate_id = (int) $certificate_row['id'];
-	}
-
-	$certificate_url = $certificate_id ? (string) wp_get_attachment_url( $certificate_id ) : '';
-
-	if ( ! $certificate_url && ! empty( $certificate_row['url'] ) ) {
-		$certificate_url = (string) $certificate_row['url'];
-	}
-
-	if ( ! $certificate_url ) {
-		continue;
-	}
-
-	$certificates[] = array(
-		'id'  => $certificate_id,
-		'url' => $certificate_url,
-		'alt' => isset( $certificate_row['alt'] ) ? (string) $certificate_row['alt'] : '',
-	);
-}
+$certificates = jsxn_about_certificates();
 
 $contact_url = jsxn_get_contact_url();
 $cta_step    = $certificates ? '08' : '07';
@@ -82,8 +42,8 @@ $intro_extra  = jsxn_page_field( 'intro_extra', __( 'Our Wuxi facility combines 
 $stats_default = array(
 	array( 'value' => '2015', 'label' => __( 'Founded', 'jiangsu-xuanneng' ) ),
 	array( 'value' => '26+', 'label' => __( 'Patents & awards', 'jiangsu-xuanneng' ) ),
-	array( 'value' => '50+', 'label' => __( 'Industries served', 'jiangsu-xuanneng' ) ),
-	array( 'value' => '300+', 'label' => __( 'Cities covered', 'jiangsu-xuanneng' ) ),
+	array( 'value' => '200+', 'label' => __( 'Customers served', 'jiangsu-xuanneng' ) ),
+	array( 'value' => '3,000 t/h', 'label' => __( 'System capacity delivered', 'jiangsu-xuanneng' ) ),
 );
 $stats = jsxn_page_repeater( 'stats', $stats_default );
 
@@ -91,8 +51,8 @@ $development_title = jsxn_page_field( 'development_title', __( 'A clear path fro
 $timeline_default = array(
 	array( 'year' => '2015', 'text' => __( 'Founded in Wuxi with a focus on energy-saving conveyor systems rather than low-cost imitation.', 'jiangsu-xuanneng' ) ),
 	array( 'year' => '2015–2018', 'text' => __( 'Developed the JSDC energy-saving conveyor system with 10–25% energy efficiency improvement; obtained ISO9001, ISO14001 and ISO45001 certifications.', 'jiangsu-xuanneng' ) ),
-	array( 'year' => '2019–Now', 'text' => __( 'Recognized as a national high-tech enterprise; built an IP portfolio of invention and utility model patents and upgraded automated production.', 'jiangsu-xuanneng' ) ),
-	array( 'year' => __( 'Global', 'jiangsu-xuanneng' ), 'text' => __( 'Deployed self-developed conveying and silo technologies in 12 Belt and Road countries with 48-hour localized service response.', 'jiangsu-xuanneng' ) ),
+	array( 'year' => __( '2019–Now', 'jiangsu-xuanneng' ), 'text' => __( 'Recognized as a national high-tech enterprise; built an IP portfolio of invention and utility model patents and upgraded automated production.', 'jiangsu-xuanneng' ) ),
+	array( 'year' => __( 'Global', 'jiangsu-xuanneng' ), 'text' => __( 'Deployed self-developed conveying and silo technologies in Kazakhstan, Iran and Brazil, backed by a localized after-sales network with a 48-hour response target.', 'jiangsu-xuanneng' ) ),
 	array( 'year' => __( 'Future', 'jiangsu-xuanneng' ), 'text' => __( 'Continue delivering heavy-duty conveying systems worldwide.', 'jiangsu-xuanneng' ) ),
 );
 $timeline = jsxn_page_repeater( 'timeline', $timeline_default );
@@ -100,7 +60,7 @@ $timeline = jsxn_page_repeater( 'timeline', $timeline_default );
 $advantages_title = jsxn_page_field( 'advantages_title', __( 'Engineering depth backed by manufacturing scale.', 'jiangsu-xuanneng' ) );
 $advantages_default = array(
 	array( 'title' => __( 'Industry specialization', 'jiangsu-xuanneng' ), 'text' => __( '20 years serving central enterprises, with a full-chain team covering R&D, production and after-sales.', 'jiangsu-xuanneng' ) ),
-	array( 'title' => __( 'Self-developed systems', 'jiangsu-xuanneng' ), 'text' => __( 'Conveying and silo technologies applied in 12 Belt and Road countries; localized service network with 48-hour response.', 'jiangsu-xuanneng' ) ),
+	array( 'title' => __( 'Self-developed systems', 'jiangsu-xuanneng' ), 'text' => __( 'Conveying and silo technologies applied in Kazakhstan, Iran and Brazil, with a localized after-sales network targeting a 48-hour response.', 'jiangsu-xuanneng' ) ),
 	array( 'title' => __( 'Own factory', 'jiangsu-xuanneng' ), 'text' => __( 'Independent production from raw materials to finished goods, with one-stop ODM/OEM and 15–20% lower terminal cost through scale.', 'jiangsu-xuanneng' ) ),
 	array( 'title' => __( 'Energy-saving design', 'jiangsu-xuanneng' ), 'text' => __( 'Unique material formulation and manufacturing process reduce rolling friction and improve energy efficiency by 10–25%.', 'jiangsu-xuanneng' ) ),
 );
@@ -458,7 +418,7 @@ $cta_lead  = jsxn_page_field( 'cta_lead', __( 'Share your material, capacity and
 				<div class="home-cta__actions">
 					<a class="button" href="<?php echo esc_url( $contact_url ); ?>">
 						<?php esc_html_e( 'Request a Quote', 'jiangsu-xuanneng' ); ?>
-						<span aria-hidden="true">→</span>
+						<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 					</a>
 				</div>
 			</div>

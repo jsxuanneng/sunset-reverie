@@ -145,7 +145,7 @@ function jsxn_register_home_fields() {
 		'label'         => __( 'Secondary CTA URL', 'jiangsu-xuanneng' ),
 		'name'          => 'hero_secondary_url',
 		'type'          => 'url',
-		'default_value' => home_url( '/contact/' ),
+		'instructions'  => __( 'Leave empty to use the contact page of the current language.', 'jiangsu-xuanneng' ),
 	);
 
 	$fields[] = array(
@@ -220,6 +220,16 @@ function jsxn_register_home_fields() {
 		'name'          => 'why_image',
 		'type'          => 'image',
 		'instructions'  => __( 'Factory or manufacturing image. Loaded below the fold; compressed WebP/AVIF preferred.', 'jiangsu-xuanneng' ),
+		'return_format' => 'array',
+		'preview_size'  => 'medium',
+	);
+
+	$fields[] = array(
+		'key'           => 'field_jsxn_home_why_background_image',
+		'label'         => __( 'Why JSDC Background Image', 'jiangsu-xuanneng' ),
+		'name'          => 'why_background_image',
+		'type'          => 'image',
+		'instructions'  => __( 'Optional section background image. Falls back to Why JSDC Image when empty.', 'jiangsu-xuanneng' ),
 		'return_format' => 'array',
 		'preview_size'  => 'medium',
 	);
@@ -437,10 +447,11 @@ function jsxn_register_home_fields() {
 
 	$fields[] = array(
 		'key'           => 'field_jsxn_home_export_countries',
-		'label'         => __( 'Export Countries', 'jiangsu-xuanneng' ),
+		'label'         => __( 'Customers Served', 'jiangsu-xuanneng' ),
 		'name'          => 'export_countries',
 		'type'          => 'text',
-		'default_value' => '12 countries served',
+		'instructions'  => __( 'Shown in the home page trust block. Leave empty to use the default.', 'jiangsu-xuanneng' ),
+		'default_value' => '200+ customers served',
 	);
 
 	for ( $i = 1; $i <= 4; $i++ ) {
@@ -538,11 +549,11 @@ function jsxn_register_home_fields() {
 	);
 
 	$fields[] = array(
-		'key'     => 'field_jsxn_home_cta_url',
-		'label'   => __( 'CTA Button URL', 'jiangsu-xuanneng' ),
-		'name'    => 'cta_url',
-		'type'    => 'url',
-		'default_value' => home_url( '/contact/' ),
+		'key'           => 'field_jsxn_home_cta_url',
+		'label'         => __( 'CTA Button URL', 'jiangsu-xuanneng' ),
+		'name'          => 'cta_url',
+		'type'          => 'url',
+		'instructions'  => __( 'Leave empty to use the contact page of the current language.', 'jiangsu-xuanneng' ),
 	);
 
 	acf_add_local_field_group(

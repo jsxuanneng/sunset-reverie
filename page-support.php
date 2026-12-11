@@ -44,7 +44,7 @@ $steps = jsxn_page_repeater( 'steps', $steps_default );
 $promise_eyebrow = jsxn_page_field( 'promise_eyebrow', __( 'Our commitment', 'jiangsu-xuanneng' ) );
 $promise_title   = jsxn_page_field( 'promise_title', __( 'One accountable team, from first sketch to spare parts.', 'jiangsu-xuanneng' ) );
 $promises_default = array(
-	array( 'num' => '48h', 'title' => __( 'Response target', 'jiangsu-xuanneng' ), 'text' => __( 'A localized service network across 12 Belt and Road countries targets a 48-hour response. Urgent downtime cases are prioritized.', 'jiangsu-xuanneng' ) ),
+	array( 'num' => '48h', 'title' => __( 'After-sales response', 'jiangsu-xuanneng' ), 'text' => __( 'A localized after-sales network covering Kazakhstan, Iran and Brazil targets a 48-hour response. Urgent downtime cases are prioritized.', 'jiangsu-xuanneng' ) ),
 	array( 'num' => '24/7', 'title' => __( 'Lifecycle support', 'jiangsu-xuanneng' ), 'text' => __( 'Engineering, manufacturing, commissioning and spare parts stay with one team for the life of your conveyor.', 'jiangsu-xuanneng' ) ),
 	array( 'num' => '100%', 'title' => __( 'Genuine parts', 'jiangsu-xuanneng' ), 'text' => __( 'Wear parts are matched to your original drawing and material specification, not substituted with generic components.', 'jiangsu-xuanneng' ) ),
 );
@@ -53,6 +53,11 @@ $promises = jsxn_page_repeater( 'promises', $promises_default );
 $faq_title = jsxn_page_field( 'faq_title', __( 'Frequently asked questions', 'jiangsu-xuanneng' ) );
 $faq_lead  = jsxn_page_field( 'faq_lead', __( 'The details that help us resolve a support case faster.', 'jiangsu-xuanneng' ) );
 $faqs = jsxn_support_faqs();
+
+$support_email     = jsxn_contact_email();
+$support_email_url = jsxn_contact_email_url();
+$support_phone     = jsxn_contact_phone();
+$support_phone_url = jsxn_contact_phone_url();
 
 $cta_title  = jsxn_page_field( 'cta_title', __( 'Need help with an existing conveyor?', 'jiangsu-xuanneng' ) );
 $cta_lead   = jsxn_page_field( 'cta_lead', __( 'Share your equipment details and the issue you are facing. Our engineers will respond with a practical next step.', 'jiangsu-xuanneng' ) );
@@ -64,7 +69,6 @@ get_header();
 	<main id="primary" class="site-main support-main">
 		<section class="contact-hero support-hero"<?php echo $support_hero_style; ?>>
 			<div class="home-container">
-				<p class="home-eyebrow home-eyebrow--light">06 / <?php esc_html_e( 'Support', 'jiangsu-xuanneng' ); ?></p>
 				<h1><?php echo esc_html( $hero_title ); ?></h1>
 				<p class="contact-hero__lead"><?php echo esc_html( $hero_lead ); ?></p>
 			</div>
@@ -129,6 +133,20 @@ get_header();
 				<div class="support-faq__intro">
 					<h2><?php echo esc_html( $faq_title ); ?></h2>
 					<p class="home-lead"><?php echo esc_html( $faq_lead ); ?></p>
+
+					<div class="support-faq__contact">
+						<h3><?php esc_html_e( 'Talk to us directly', 'jiangsu-xuanneng' ); ?></h3>
+						<p><?php echo esc_html( jsxn_response_time() ); ?></p>
+						<div class="support-faq__contact-links">
+							<?php if ( $support_email_url ) : ?>
+								<a href="<?php echo esc_url( $support_email_url ); ?>"><span><?php esc_html_e( 'Email', 'jiangsu-xuanneng' ); ?>:</span> <?php echo esc_html( $support_email ); ?></a>
+							<?php endif; ?>
+							<?php if ( $support_phone_url ) : ?>
+								<a href="<?php echo esc_url( $support_phone_url ); ?>"><span><?php esc_html_e( 'Phone', 'jiangsu-xuanneng' ); ?>:</span> <?php echo esc_html( $support_phone ); ?></a>
+							<?php endif; ?>
+						</div>
+						<a class="button" href="<?php echo esc_url( jsxn_get_contact_url() ); ?>"><?php esc_html_e( 'Get a Quote', 'jiangsu-xuanneng' ); ?></a>
+					</div>
 				</div>
 
 				<div class="support-faq__list">

@@ -232,12 +232,22 @@ if ( ! function_exists( 'jsxn_product_url_by_slug' ) ) {
 
 if ( ! function_exists( 'jsxn_product_category_slugs' ) ) {
 	/**
-	 * Top-level product category slugs in the order used across the site.
+	 * Top-level product category slugs in display order.
+	 *
+	 * The seven lines the site was designed around keep their fixed order.
+	 * Any additional top-level category created in wp-admin is appended
+	 * alphabetically, so a new product line shows up without a code change.
 	 *
 	 * @return array<int, string>
 	 */
 	function jsxn_product_category_slugs() {
-		return array(
+		static $slugs = null;
+
+		if ( null !== $slugs ) {
+			return $slugs;
+		}
+
+		$preferred = array(
 			'belt-conveyor',
 			'screw-conveyor',
 			'bucket-elevator',
@@ -246,6 +256,84 @@ if ( ! function_exists( 'jsxn_product_category_slugs' ) ) {
 			'mining-terminal-silo',
 			'conveyor-components',
 		);
+
+		// Component pages that are reached from the components line, not from
+		// the top-level product navigation. They stay top-level terms so their
+		// URLs keep working, but they are not product lines.
+		$component_slugs = array( 'idlers', 'pulleys' );
+
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'product_cat',
+				'lang'       => 'en',
+				'parent'     => 0,
+				'hide_empty' => false,
+				'orderby'    => 'name',
+				'order'      => 'ASC',
+			)
+		);
+
+		if ( is_wp_error( $terms ) || empty( $terms ) ) {
+			$slugs = $preferred;
+
+			return $slugs;
+		}
+
+		$found = wp_list_pluck( $terms, 'slug' );
+		$found = array_map( 'strval', $found );
+		$found = array_values( array_diff( $found, $component_slugs ) );
+		$slugs = array();
+
+		foreach ( $preferred as $slug ) {
+			if ( in_array( $slug, $found, true ) ) {
+				$slugs[] = $slug;
+			}
+		}
+
+		foreach ( $found as $slug ) {
+			if ( ! in_array( $slug, $slugs, true ) ) {
+				$slugs[] = $slug;
+			}
+		}
+
+		/**
+		 * Filter the product line slugs used by navigation, hero chips and footer.
+		 *
+		 * @param array<int, string> $slugs English product category slugs.
+		 */
+		$slugs = (array) apply_filters( 'jsxn_product_category_slugs', $slugs );
+
+		return $slugs;
+	}
+}
+
+if ( ! function_exists( 'jsxn_product_term_localized' ) ) {
+	/**
+	 * Resolve an English product category slug to its current-language term.
+	 *
+	 * @param string $slug English category slug.
+	 * @return WP_Term|null
+	 */
+	function jsxn_product_term_localized( $slug ) {
+		$term = jsxn_product_source_term( $slug );
+
+		if ( ! $term ) {
+			return null;
+		}
+
+		if ( function_exists( 'pll_get_term' ) ) {
+			$translated_id = pll_get_term( (int) $term->term_id );
+
+			if ( $translated_id ) {
+				$translated = get_term( (int) $translated_id, 'product_cat' );
+
+				if ( $translated && ! is_wp_error( $translated ) ) {
+					return $translated;
+				}
+			}
+		}
+
+		return $term;
 	}
 }
 
@@ -259,20 +347,10 @@ if ( ! function_exists( 'jsxn_product_category_links' ) ) {
 		$links = array();
 
 		foreach ( jsxn_product_category_slugs() as $slug ) {
-			$term = jsxn_product_source_term( $slug );
+			$term = jsxn_product_term_localized( $slug );
 
 			if ( ! $term ) {
 				continue;
-			}
-
-			if ( function_exists( 'pll_get_term' ) ) {
-				$translated_id = pll_get_term( (int) $term->term_id );
-				if ( $translated_id ) {
-					$translated = get_term( (int) $translated_id, 'product_cat' );
-					if ( $translated && ! is_wp_error( $translated ) ) {
-						$term = $translated;
-					}
-				}
 			}
 
 			$link = get_term_link( $term->term_id, 'product_cat' );
@@ -300,20 +378,10 @@ if ( ! function_exists( 'jsxn_hero_categories' ) ) {
 		$links = array();
 
 		foreach ( jsxn_product_category_slugs() as $slug ) {
-			$term = jsxn_product_source_term( $slug );
+			$term = jsxn_product_term_localized( $slug );
 
 			if ( ! $term ) {
 				continue;
-			}
-
-			if ( function_exists( 'pll_get_term' ) ) {
-				$translated_id = pll_get_term( (int) $term->term_id );
-				if ( $translated_id ) {
-					$translated = get_term( (int) $translated_id, 'product_cat' );
-					if ( $translated && ! is_wp_error( $translated ) ) {
-						$term = $translated;
-					}
-				}
 			}
 
 			$link = get_term_link( $term->term_id, 'product_cat' );
@@ -327,6 +395,35 @@ if ( ! function_exists( 'jsxn_hero_categories' ) ) {
 		}
 
 		return $links;
+	}
+}
+
+if ( ! function_exists( 'jsxn_quick_inquiry_form_id' ) ) {
+	/**
+	 * ID of the short inquiry form used on the front page.
+	 *
+	 * @return int
+	 */
+	function jsxn_quick_inquiry_form_id() {
+		static $form_id = null;
+
+		if ( null !== $form_id ) {
+			return $form_id;
+		}
+
+		global $wpdb;
+
+		$table = $wpdb->prefix . 'fluentform_forms';
+
+		if ( ! $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) {
+			$form_id = 0;
+			return $form_id;
+		}
+
+		$found   = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE title = %s ORDER BY id ASC LIMIT 1", 'Quick Inquiry' ) );
+		$form_id = $found ? (int) $found : 0;
+
+		return $form_id;
 	}
 }
 
@@ -358,7 +455,7 @@ if ( ! function_exists( 'jsxn_product_datasheet' ) ) {
 		}
 
 		return array(
-			'url'   => add_query_arg( 'request', 'datasheet', jsxn_get_contact_url() ),
+			'url'   => function_exists( 'jsxn_get_inquiry_url' ) ? jsxn_get_inquiry_url( jsxn_product_inquiry_line() ) : add_query_arg( 'request', 'datasheet', jsxn_get_contact_url() ),
 			'label' => __( 'Request Datasheet', 'jiangsu-xuanneng' ),
 		);
 	}

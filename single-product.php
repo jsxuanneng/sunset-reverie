@@ -22,6 +22,7 @@ get_header();
 			$key_features  = jsxn_get_product_field( 'key_features' );
 			$gallery       = jsxn_get_product_field( 'gallery' );
 			$product_terms = get_the_terms( get_the_ID(), 'product_cat' );
+			$inquiry_url   = jsxn_get_inquiry_url( jsxn_product_inquiry_line() );
 			$related_cases = jsxn_get_related_case_posts( 3 );
 			$related_components = jsxn_get_related_component_products( 3 );
 
@@ -62,11 +63,16 @@ get_header();
 						<?php endif; ?>
 
 						<div class="product-hero__actions">
-							<a class="button" href="<?php echo esc_url( jsxn_get_contact_url() ); ?>">
+							<a class="button" href="<?php echo esc_url( $inquiry_url ); ?>">
 								<?php esc_html_e( 'Request a Quote', 'jiangsu-xuanneng' ); ?>
 							</a>
-							<?php $datasheet = jsxn_product_datasheet(); ?>
-							<a class="button button--ghost" href="<?php echo esc_url( $datasheet['url'] ); ?>"<?php echo 0 === strpos( $datasheet['url'], 'http' ) ? ' rel="noopener" target="_blank"' : ''; ?>>
+							<?php
+							$datasheet          = jsxn_product_datasheet();
+							$datasheet_host     = wp_parse_url( $datasheet['url'], PHP_URL_HOST );
+							$site_host          = wp_parse_url( home_url(), PHP_URL_HOST );
+							$datasheet_external = $datasheet_host && $site_host && $datasheet_host !== $site_host;
+							?>
+							<a class="button button--ghost" href="<?php echo esc_url( $datasheet['url'] ); ?>"<?php echo $datasheet_external ? ' rel="noopener" target="_blank"' : ''; ?>>
 								<?php echo esc_html( $datasheet['label'] ); ?>
 							</a>
 						</div>
@@ -142,7 +148,7 @@ get_header();
 									</span>
 									<span class="product-related-card__content">
 										<span class="product-related-card__title"><?php echo esc_html( get_the_title( $case ) ); ?></span>
-										<span class="product-related-card__link"><?php esc_html_e( 'Read case', 'jiangsu-xuanneng' ); ?> <span aria-hidden="true">&rarr;</span></span>
+										<span class="product-related-card__link"><?php esc_html_e( 'Read case', 'jiangsu-xuanneng' ); ?> <span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span></span>
 									</span>
 								</a>
 							<?php endforeach; ?>
@@ -176,7 +182,7 @@ get_header();
 									</span>
 									<span class="product-related-card__content">
 										<span class="product-related-card__title"><?php echo esc_html( get_the_title( $component ) ); ?></span>
-										<span class="product-related-card__link"><?php esc_html_e( 'View component', 'jiangsu-xuanneng' ); ?> <span aria-hidden="true">&rarr;</span></span>
+										<span class="product-related-card__link"><?php esc_html_e( 'View component', 'jiangsu-xuanneng' ); ?> <span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span></span>
 									</span>
 								</a>
 							<?php endforeach; ?>
@@ -187,15 +193,15 @@ get_header();
 				<section class="product-section product-cta">
 					<h2><?php esc_html_e( 'Need a Custom Conveying Solution?', 'jiangsu-xuanneng' ); ?></h2>
 					<p><?php esc_html_e( 'Send your material, capacity and site conditions. Our team will recommend the right conveyor system.', 'jiangsu-xuanneng' ); ?></p>
-					<a class="button" href="<?php echo esc_url( jsxn_get_contact_url() ); ?>">
-						<?php esc_html_e( 'Send Inquiry', 'jiangsu-xuanneng' ); ?>
+					<a class="button" href="<?php echo esc_url( $inquiry_url ); ?>">
+						<?php esc_html_e( 'Request a Quote', 'jiangsu-xuanneng' ); ?>
 					</a>
 				</section>
 			</article>
 			<?php
 		endwhile;
 		?>
-		<a class="product-sticky-cta" href="<?php echo esc_url( jsxn_get_contact_url() ); ?>"><?php esc_html_e( 'Request a Quote', 'jiangsu-xuanneng' ); ?></a>
+		<a class="product-sticky-cta" href="<?php echo esc_url( $inquiry_url ); ?>"><?php esc_html_e( 'Request a Quote', 'jiangsu-xuanneng' ); ?></a>
 	</main>
 
 <?php

@@ -171,7 +171,7 @@ get_header();
 										</span>
 										<span class="product-related-card__content">
 											<span class="product-related-card__title"><?php the_title(); ?></span>
-											<span class="product-related-card__link"><?php esc_html_e( 'View Product', 'jiangsu-xuanneng' ); ?> <span aria-hidden="true">&rarr;</span></span>
+											<span class="product-related-card__link"><?php esc_html_e( 'View Product', 'jiangsu-xuanneng' ); ?> <span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span></span>
 										</span>
 									</a>
 									<?php
@@ -189,7 +189,7 @@ get_header();
 									?>
 									<a class="article-related__product" href="<?php the_permalink(); ?>">
 										<span><?php the_title(); ?></span>
-										<span aria-hidden="true">→</span>
+										<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 									</a>
 									<?php
 								endwhile;

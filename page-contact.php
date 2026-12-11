@@ -49,7 +49,6 @@ get_header();
 			?>
 			<section class="contact-hero"<?php echo $contact_hero_style; ?>>
 				<div class="home-container">
-					<p class="home-eyebrow home-eyebrow--light">05 / <?php esc_html_e( 'Contact', 'jiangsu-xuanneng' ); ?></p>
 					<h1><?php echo esc_html( $contact_hero_title ); ?></h1>
 					<p class="contact-hero__lead"><?php echo esc_html( $contact_hero_lead ); ?></p>
 				</div>
@@ -57,7 +56,33 @@ get_header();
 
 			<section class="contact-body">
 				<div class="home-container contact-grid">
-					<div class="contact-form-card">
+					<div class="contact-form-card" id="inquiry-form">
+						<?php if ( function_exists( 'jsxn_drawings_strings' ) ) : ?>
+							<?php $drawings_strings = jsxn_drawings_strings(); ?>
+							<div
+								class="contact-upload"
+								data-jsxn-upload
+								data-endpoint="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"
+								data-action="jsxn_upload_drawings"
+								data-nonce="<?php echo esc_attr( wp_create_nonce( 'jsxn_drawings' ) ); ?>"
+								data-max-files="<?php echo esc_attr( JSXN_DRAWINGS_MAX_FILES ); ?>"
+								data-max-bytes="<?php echo esc_attr( JSXN_DRAWINGS_MAX_BYTES ); ?>"
+								data-msg-uploading="<?php echo esc_attr( $drawings_strings['uploading'] ); ?>"
+								data-msg-uploaded="<?php echo esc_attr( $drawings_strings['uploaded'] ); ?>"
+								data-msg-type="<?php echo esc_attr( $drawings_strings['error_type'] ); ?>"
+								data-msg-size="<?php echo esc_attr( $drawings_strings['error_size'] ); ?>"
+								data-msg-count="<?php echo esc_attr( $drawings_strings['error_count'] ); ?>"
+								data-msg-failed="<?php echo esc_attr( $drawings_strings['error_failed'] ); ?>"
+							>
+								<p class="contact-upload__title"><?php echo esc_html( $drawings_strings['title'] ); ?></p>
+								<label class="contact-upload__control">
+									<input class="jsxn-drawings__input" type="file" name="drawings[]" accept=".pdf,.jpg,.jpeg,.png,.zip,.dwg,.dxf,.step,.stp,.iges,.igs,.stl,.sldprt,.sldasm,.slddrw,.ipt,.iam,.idw" multiple>
+									<span class="jsxn-drawings__button"><?php echo esc_html( $drawings_strings['button'] ); ?></span>
+								</label>
+								<p class="contact-upload__help"><?php echo esc_html( $drawings_strings['help'] ); ?></p>
+								<p class="jsxn-drawings__status" role="status" aria-live="polite"></p>
+							</div>
+						<?php endif; ?>
 						<?php the_content(); ?>
 						<p class="contact-form-note">
 							<?php echo esc_html( $privacy_note ); ?>
@@ -104,7 +129,6 @@ get_header();
 						</div>
 
 						<div class="contact-aside__note">
-							<span class="contact-aside__num">01</span>
 							<p><?php echo esc_html( $contact_note ); ?></p>
 						</div>
 					</aside>

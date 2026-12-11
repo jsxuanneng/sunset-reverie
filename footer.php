@@ -48,8 +48,6 @@ $footer_company_links = jsxn_footer_repeater(
 		array( 'label' => __( 'Home', 'jiangsu-xuanneng' ), 'url' => $home_url ),
 		array( 'label' => __( 'About', 'jiangsu-xuanneng' ), 'url' => jsxn_get_about_url() ),
 		array( 'label' => __( 'Insights', 'jiangsu-xuanneng' ), 'url' => jsxn_get_insights_url() ),
-		array( 'label' => __( 'Factory', 'jiangsu-xuanneng' ), 'url' => $home_url . '#why' ),
-		array( 'label' => __( 'Industries', 'jiangsu-xuanneng' ), 'url' => $home_url . '#industries' ),
 		array( 'label' => __( 'How we work', 'jiangsu-xuanneng' ), 'url' => $home_url . '#process' ),
 		array( 'label' => __( 'Contact', 'jiangsu-xuanneng' ), 'url' => $contact_url ),
 	)
@@ -98,10 +96,9 @@ $footer_legal_links = jsxn_footer_repeater(
 					foreach ( $social_networks as $network => $data ) {
 						$url = trim( (string) get_option( 'jsxn_social_' . $network, '' ) );
 						if ( $url ) {
-							$footer_socials[ $network ] = array(
-								'label' => $data['label'],
-								'path'  => $data['path'],
-								'url'   => $url,
+							$footer_socials[ $network ] = array_merge(
+								$data,
+								array( 'url' => $url )
 							);
 						}
 					}
@@ -111,11 +108,8 @@ $footer_legal_links = jsxn_footer_repeater(
 							<span class="footer-socials__title"><?php echo esc_html( $footer_socials_title ); ?></span>
 							<div class="footer-socials__links">
 								<?php foreach ( $footer_socials as $network => $data ) : ?>
-									<a class="footer-socials__link footer-socials__link--<?php echo esc_attr( $network ); ?>" href="<?php echo esc_url( $data['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $data['label'] ); ?>">
-										<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-											<path d="<?php echo esc_attr( $data['path'] ); ?>"/>
-										</svg>
-										<span><?php echo esc_html( $data['label'] ); ?></span>
+									<a class="footer-socials__link footer-socials__link--<?php echo esc_attr( $network ); ?>" href="<?php echo esc_url( $data['url'] ); ?>" target="_blank" rel="noopener" title="<?php echo esc_attr( $data['label'] ); ?>" aria-label="<?php echo esc_attr( $data['label'] ); ?>">
+										<?php jsxn_social_icon( $data ); ?>
 									</a>
 								<?php endforeach; ?>
 							</div>

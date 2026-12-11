@@ -204,6 +204,51 @@
 	margin-bottom: var(--space-4);
 }
 
+.support-faq__contact {
+	display: grid;
+	gap: var(--space-3);
+	margin-top: var(--space-8);
+	padding: var(--space-6);
+	border: 1px solid var(--color-line);
+	background: var(--color-surface);
+
+	h3 {
+		margin: 0;
+		font-size: var(--font-size-lg);
+	}
+
+	p {
+		margin: 0;
+		color: var(--color-ink-soft);
+	}
+
+	.button {
+		justify-self: start;
+		margin-top: var(--space-2);
+	}
+}
+
+.support-faq__contact-links {
+	display: grid;
+	gap: var(--space-2);
+
+	a {
+		color: var(--color-ink);
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+
+	a:hover,
+	a:focus-visible {
+		color: var(--color-brand);
+	}
+
+	span {
+		color: var(--color-ink-soft);
+		font-weight: 400;
+	}
+}
+
 .support-faq__list {
 	border-top: 1px solid var(--color-line);
 }

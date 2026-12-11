@@ -94,14 +94,18 @@
   margin-top: 0;
 }
 
+/* 打开菜单时让导航本身脱离定位上下文，
+   否则绝对定位的 .nav-list 会以 fit-content 的导航按钮为包含块，菜单被压成 36px 宽。 */
+@media (max-width: 1023px) {
+  .main-navigation--mobile {
+    position: static;
+  }
+}
+
 .nav-mobile[open] .nav-list {
   display: flex;
 
   @media (max-width: 1023px) {
-    .main-navigation--mobile {
-      position: static;
-    }
-
     position: absolute;
     top: 100%;
     right: 0;

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'JSXN_BOOTSTRAP_VERSION' ) ) {
-	define( 'JSXN_BOOTSTRAP_VERSION', '8' );
+	define( 'JSXN_BOOTSTRAP_VERSION', '13' );
 }
 
 add_action( 'init', 'jsxn_bootstrap_site', 20 );
@@ -48,6 +48,7 @@ function jsxn_bootstrap_site() {
 	$page_ids = jsxn_bootstrap_pages();
 	jsxn_bootstrap_dedupe_menus();
 	jsxn_bootstrap_menus( $page_ids );
+	jsxn_bootstrap_prune_retired_menu_items();
 	jsxn_bootstrap_categories();
 	jsxn_bootstrap_settings( $page_ids );
 
@@ -90,6 +91,27 @@ function jsxn_bootstrap_page_map() {
 			'contact'  => array( '联系我们', 'lianxi-women', 'page-contact.php' ),
 			'support'  => array( '技术支持', 'jishu-zhichi', 'page-support.php' ),
 		),
+		'fr' => array(
+			'home'     => array( 'Accueil', 'accueil', 'template-home.php' ),
+			'about'    => array( 'À propos', 'a-propos', 'page-about.php' ),
+			'insights' => array( 'Actualités', 'actualites', 'page-insights.php' ),
+			'contact'  => array( 'Contact', 'nous-contacter', 'page-contact.php' ),
+			'support'  => array( 'Support technique', 'support-technique', 'page-support.php' ),
+		),
+		'es' => array(
+			'home'     => array( 'Inicio', 'inicio', 'template-home.php' ),
+			'about'    => array( 'Sobre nosotros', 'sobre-nosotros', 'page-about.php' ),
+			'insights' => array( 'Perspectivas', 'perspectivas', 'page-insights.php' ),
+			'contact'  => array( 'Contacto', 'contacto', 'page-contact.php' ),
+			'support'  => array( 'Soporte técnico', 'soporte-tecnico', 'page-support.php' ),
+		),
+		'ar' => array(
+			'home'     => array( 'الرئيسية', 'al-raisiyya', 'template-home.php' ),
+			'about'    => array( 'من نحن', 'man-nahnu', 'page-about.php' ),
+			'insights' => array( 'مقالات', 'maqalat', 'page-insights.php' ),
+			'contact'  => array( 'اتصل بنا', 'ittisal-bina', 'page-contact.php' ),
+			'support'  => array( 'الدعم الفني', 'al-dam-al-fanni', 'page-support.php' ),
+		),
 	);
 }
 
@@ -125,15 +147,35 @@ function jsxn_bootstrap_find_inquiry_form() {
 function jsxn_bootstrap_pages() {
 	$map        = jsxn_bootstrap_page_map();
 	$ids        = array();
+	$stored     = (array) get_option( 'jsxn_bootstrap_page_ids', array() );
 	$contact_ff = jsxn_bootstrap_find_inquiry_form();
 
 	foreach ( $map as $lang => $pages ) {
 		foreach ( $pages as $key => $definition ) {
 			list( $title, $slug, $template ) = $definition;
 
-			$page = get_page_by_path( $slug, OBJECT, 'page' );
+			$page_id = 0;
 
-			if ( ! $page ) {
+			// Prefer the ID recorded on a previous run: titles and slugs are
+			// editorial fields, so resolving by slug would recreate a page
+			// after someone renamed it in wp-admin.
+			if ( isset( $stored[ $lang ][ $key ] ) ) {
+				$existing = get_post( (int) $stored[ $lang ][ $key ] );
+
+				if ( $existing && 'page' === $existing->post_type && 'trash' !== $existing->post_status ) {
+					$page_id = (int) $existing->ID;
+				}
+			}
+
+			if ( ! $page_id ) {
+				$page = get_page_by_path( $slug, OBJECT, 'page' );
+
+				if ( $page ) {
+					$page_id = (int) $page->ID;
+				}
+			}
+
+			if ( ! $page_id ) {
 				$content = 'contact' === $key && $contact_ff
 					? '[fluentform id="' . (int) $contact_ff . '"]'
 					: '';
@@ -152,10 +194,10 @@ function jsxn_bootstrap_pages() {
 				if ( is_wp_error( $page_id ) ) {
 					continue;
 				}
-			} else {
-				$page_id = (int) $page->ID;
+			} elseif ( 'contact' === $key && $contact_ff ) {
+				$page = get_post( $page_id );
 
-				if ( 'contact' === $key && $contact_ff && '' === trim( (string) $page->post_content ) ) {
+				if ( $page && '' === trim( (string) $page->post_content ) ) {
 					wp_update_post(
 						array(
 							'ID'           => (int) $page_id,
@@ -165,7 +207,12 @@ function jsxn_bootstrap_pages() {
 				}
 			}
 
-			update_post_meta( $page_id, '_wp_page_template', $template );
+			$current_template = (string) get_post_meta( $page_id, '_wp_page_template', true );
+
+			// An explicit template chosen in wp-admin wins over the seeder.
+			if ( '' === $current_template || 'default' === $current_template ) {
+				update_post_meta( $page_id, '_wp_page_template', $template );
+			}
 
 			if ( function_exists( 'pll_set_post_language' ) ) {
 				pll_set_post_language( (int) $page_id, $lang );
@@ -190,6 +237,8 @@ function jsxn_bootstrap_pages() {
 			}
 		}
 	}
+
+	update_option( 'jsxn_bootstrap_page_ids', $ids );
 
 	return $ids;
 }
@@ -245,10 +294,13 @@ function jsxn_bootstrap_dedupe_menus() {
  */
 function jsxn_bootstrap_menus( $page_ids ) {
 	$labels = array(
-		'en' => array( 'Home', 'About', 'Insights', 'Products', 'Factory', 'Support', 'Industries', 'Contact' ),
-		'de' => array( 'Startseite', 'Über uns', 'Einblicke', 'Produkte', 'Werk', 'Support', 'Branchen', 'Kontakt' ),
-		'ru' => array( 'Главная', 'О нас', 'Инсайты', 'Продукция', 'Завод', 'Поддержка', 'Отрасли', 'Контакты' ),
-		'zh' => array( '首页', '关于我们', '技术文章', '产品', '工厂', '技术支持', '行业', '联系我们' ),
+		'en' => array( 'Home', 'About', 'Insights', 'Products', 'Support', 'Contact' ),
+		'de' => array( 'Startseite', 'Über uns', 'Einblicke', 'Produkte', 'Support', 'Kontakt' ),
+		'ru' => array( 'Главная', 'О нас', 'Инсайты', 'Продукция', 'Поддержка', 'Контакты' ),
+		'zh' => array( '首页', '关于我们', '技术文章', '产品', '技术支持', '联系我们' ),
+		'fr' => array( 'Accueil', 'À propos', 'Actualités', 'Produits', 'Support', 'Contact' ),
+		'es' => array( 'Inicio', 'Nosotros', 'Perspectivas', 'Productos', 'Soporte', 'Contacto' ),
+		'ar' => array( 'الرئيسية', 'من نحن', 'مقالات', 'المنتجات', 'الدعم', 'اتصل بنا' ),
 	);
 
 	$menu_ids = array();
@@ -292,6 +344,67 @@ function jsxn_bootstrap_menus( $page_ids ) {
 	if ( isset( $menu_ids['en'] ) ) {
 		set_theme_mod( 'nav_menu_locations', array( 'menu-1' => $menu_ids['en'] ) );
 	}
+
+	jsxn_bootstrap_assign_menu_locations( $menu_ids );
+}
+
+/**
+ * Remove retired anchor items (Factory, Industries) from the primary menus.
+ *
+ * Both entries pointed at home-page sections rather than real pages, so they
+ * never produced a page to clean up. Keep this idempotent: it only looks at
+ * menus created by jsxn_bootstrap_menus() and only at those two fragments.
+ */
+function jsxn_bootstrap_prune_retired_menu_items() {
+	$retired = array( '#why', '#industries' );
+
+	foreach ( (array) wp_get_nav_menus() as $menu ) {
+		if ( 0 !== strpos( $menu->name, 'Primary Menu ' ) ) {
+			continue;
+		}
+
+		foreach ( (array) wp_get_nav_menu_items( $menu->term_id, array( 'post_status' => 'any' ) ) as $item ) {
+			$url = untrailingslashit( (string) $item->url );
+
+			foreach ( $retired as $fragment ) {
+				if ( $fragment === substr( $url, -strlen( $fragment ) ) ) {
+					wp_delete_post( (int) $item->ID, true );
+					break;
+				}
+			}
+		}
+	}
+}
+
+/**
+ * Bind every language menu to the primary location.
+ *
+ * Polylang keeps the per-language theme locations in its own option, so the
+ * English theme mod above is not enough: without this map the fr/de/ru/zh
+ * sites that were added later render no navigation at all.
+ *
+ * @param array<string, int> $menu_ids Menu IDs by language.
+ */
+function jsxn_bootstrap_assign_menu_locations( $menu_ids ) {
+	$menu_ids = array_filter( array_map( 'intval', $menu_ids ) );
+
+	if ( ! $menu_ids ) {
+		return;
+	}
+
+	$option = get_option( 'polylang' );
+
+	if ( ! is_array( $option ) ) {
+		return;
+	}
+
+	$theme = get_template();
+
+	$option['nav_menus'] = isset( $option['nav_menus'] ) && is_array( $option['nav_menus'] ) ? $option['nav_menus'] : array();
+	$option['nav_menus'][ $theme ] = isset( $option['nav_menus'][ $theme ] ) && is_array( $option['nav_menus'][ $theme ] ) ? $option['nav_menus'][ $theme ] : array();
+	$option['nav_menus'][ $theme ]['menu-1'] = $menu_ids;
+
+	update_option( 'polylang', $option );
 }
 
 /**
@@ -310,9 +423,7 @@ function jsxn_bootstrap_menu_urls( $lang, $page_ids ) {
 		isset( $page_ids[ $lang ]['about'] ) ? get_permalink( $page_ids[ $lang ]['about'] ) : $home_url . 'about/',
 		isset( $page_ids[ $lang ]['insights'] ) ? get_permalink( $page_ids[ $lang ]['insights'] ) : $home_url . 'insights/',
 		$home_url . 'products/',
-		$home_url . '#why',
 		isset( $page_ids[ $lang ]['support'] ) ? get_permalink( $page_ids[ $lang ]['support'] ) : $home_url . 'support/',
-		$home_url . '#industries',
 		isset( $page_ids[ $lang ]['contact'] ) ? get_permalink( $page_ids[ $lang ]['contact'] ) : $home_url . 'contact/',
 	);
 
@@ -381,6 +492,9 @@ function jsxn_bootstrap_categories() {
 		'de' => array( 'projektfaelle' => 'Projektfälle', 'technische-anleitungen' => 'Technische Anleitungen', 'unternehmensneuigkeiten' => 'Unternehmensneuigkeiten', 'wartungstipps' => 'Wartungstipps' ),
 		'ru' => array( 'proekty' => 'Проекты', 'inzhenernye-gidy' => 'Инженерные руководства', 'novosti-kompanii' => 'Новости компании', 'sovety-po-ekspluatatsii' => 'Советы по эксплуатации' ),
 		'zh' => array( 'xiangmu-anli' => '项目案例', 'gongcheng-zhinan' => '工程指南', 'gongsi-dongtai' => '公司动态', 'weihu-jiqiao' => '维护技巧' ),
+		'fr' => array( 'etudes-de-cas' => 'Études de cas', 'guides-techniques' => 'Guides techniques', 'actualites-entreprise' => 'Actualités de l’entreprise', 'conseils-maintenance' => 'Conseils de maintenance' ),
+		'es' => array( 'casos-de-exito' => 'Casos de éxito', 'guias-tecnicas' => 'Guías técnicas', 'noticias-empresa' => 'Noticias de la empresa', 'consejos-mantenimiento' => 'Consejos de mantenimiento' ),
+		'ar' => array( 'dirasat-hala' => 'دراسات حالة', 'adillat-fanniyya' => 'أدلة فنية', 'akhbar-alsharika' => 'أخبار الشركة', 'nasaih-alsiyana' => 'نصائح الصيانة' ),
 	);
 
 	$term_ids = array();
@@ -451,6 +565,18 @@ function jsxn_bootstrap_site_identity_translations() {
 		'zh' => array(
 			'blogname'        => 'JSDC – 皮带输送系统',
 			'blogdescription' => '矿山、港口与重型输送机',
+		),
+		'fr' => array(
+			'blogname'        => 'JSDC – Systèmes de convoyeurs à bande',
+			'blogdescription' => 'Convoyeurs lourds pour mines, ports et manutention en vrac',
+		),
+		'es' => array(
+			'blogname'        => 'JSDC – Transportadores de banda',
+			'blogdescription' => 'Transportadores pesados para minería, puertos y manejo de materiales a granel',
+		),
+		'ar' => array(
+			'blogname'        => 'JSDC – أنظمة السيور الناقلة',
+			'blogdescription' => 'سيور ناقلة ثقيلة للتعدين والموانئ ومناولة المواد السائبة',
 		),
 	);
 

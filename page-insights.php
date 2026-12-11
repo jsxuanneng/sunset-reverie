@@ -101,7 +101,7 @@ get_header();
 				<div class="home-cta__actions">
 					<a class="button" href="<?php echo esc_url( $contact_url ); ?>">
 						<?php esc_html_e( 'Request a Quote', 'jiangsu-xuanneng' ); ?>
-						<span aria-hidden="true">→</span>
+						<span aria-hidden="true"><?php echo esc_html( jsxn_arrow() ); ?></span>
 					</a>
 				</div>
 			</div>

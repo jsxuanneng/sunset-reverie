@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'JSXN_THEME_VERSION' ) ) {
-	define( 'JSXN_THEME_VERSION', '0.24.45' );
+	define( 'JSXN_THEME_VERSION', '0.24.58' );
 }
 
 if ( ! defined( 'JSXN_HOME_HERO_SLIDES' ) ) {
@@ -30,6 +30,7 @@ foreach ( array(
 	'inc/fluentform-i18n.php',
 	'inc/template-tags.php',
 	'inc/conversion.php',
+	'inc/drawings-upload.php',
 	'inc/analytics.php',
 	'inc/performance.php',
 	'inc/nav-menu.php',

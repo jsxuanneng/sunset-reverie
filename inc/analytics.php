@@ -29,6 +29,8 @@ if ( ! function_exists( 'jsxn_analytics_options' ) ) {
 			'jsxn_social_instagram' => __( 'Instagram URL', 'jiangsu-xuanneng' ),
 			'jsxn_social_tiktok'    => __( 'TikTok URL', 'jiangsu-xuanneng' ),
 			'jsxn_social_youtube'   => __( 'YouTube URL', 'jiangsu-xuanneng' ),
+			'jsxn_social_solidworks' => __( 'SOLIDWORKS URL', 'jiangsu-xuanneng' ),
+			'jsxn_social_inventor'   => __( 'Autodesk Inventor URL', 'jiangsu-xuanneng' ),
 		);
 	}
 }

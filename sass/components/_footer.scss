@@ -98,16 +98,18 @@
   color: rgb(255 255 255 / 80%);
   font-size: var(--font-size-xs);
   text-decoration: none;
+  transition: transform var(--motion-fast) var(--motion-ease);
   @include m.focus-ring;
 
   svg {
-    width: 1rem;
-    height: 1rem;
+    width: 1.5rem;
+    height: 1.5rem;
     flex: 0 0 auto;
   }
 
   &:hover {
     color: var(--color-paper);
+    transform: translateY(-1px);
   }
 }
 

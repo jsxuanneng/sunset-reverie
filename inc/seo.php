@@ -212,8 +212,8 @@ if ( ! function_exists( 'jsxn_schema_organization' ) ) {
 		}
 
 		$same_as = array();
-		foreach ( array( 'jsxn_social_facebook', 'jsxn_social_instagram', 'jsxn_social_tiktok', 'jsxn_social_youtube' ) as $option ) {
-			$url = trim( (string) get_option( $option, '' ) );
+		foreach ( array_keys( jsxn_social_networks() ) as $network ) {
+			$url = trim( (string) get_option( 'jsxn_social_' . $network, '' ) );
 
 			if ( '' !== $url && filter_var( $url, FILTER_VALIDATE_URL ) ) {
 				$same_as[] = $url;
@@ -568,13 +568,53 @@ if ( ! function_exists( 'jsxn_seo_current_language' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jsxn_rank_math_home_label_setting' ) ) {
+	/**
+	 * Read `breadcrumbs_home_label` exactly as stored in wp_options.
+	 *
+	 * get_option() must not be used here. Polylang registers this Rank Math
+	 * option as translatable and rewrites its value on read, so a label the
+	 * editor customized looks identical to the translated default. Only the
+	 * raw row still tells us whether a human touched the field.
+	 *
+	 * @return string
+	 */
+	function jsxn_rank_math_home_label_setting() {
+		static $label = null;
+
+		if ( null !== $label ) {
+			return $label;
+		}
+
+		global $wpdb;
+
+		$raw = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT option_value FROM {$wpdb->options} WHERE option_name = %s",
+				'rank-math-options-general'
+			)
+		);
+
+		$options = maybe_unserialize( $raw );
+		$label   = is_array( $options ) && isset( $options['breadcrumbs_home_label'] )
+			? trim( (string) $options['breadcrumbs_home_label'] )
+			: '';
+
+		return $label;
+	}
+}
+
 if ( ! function_exists( 'jsxn_breadcrumb_strings' ) ) {
 	/**
 	 * Localized breadcrumb labels for Rank Math.
 	 *
 	 * Rank Math builds the visible trail and the BreadcrumbList schema from the
-	 * same crumb array, so translating these labels keeps both in sync. English
-	 * keeps whatever is configured in Rank Math → General Settings.
+	 * same crumb array, so translating these labels keeps both in sync.
+	 *
+	 * Only `breadcrumbs_home_label` is exposed in Rank Math → General Settings.
+	 * As soon as an editor changes it away from the shipped default, that value
+	 * wins and the theme stops overriding it. The 404 / search / archive
+	 * strings have no Rank Math setting, so they always come from this table.
 	 *
 	 * @param array<string,string> $strings Breadcrumb labels.
 	 * @return array<string,string>
@@ -585,6 +625,24 @@ if ( ! function_exists( 'jsxn_breadcrumb_strings' ) ) {
 		}
 
 		$labels = array(
+			'fr' => array(
+				'home'           => 'Accueil',
+				'error404'       => '404 : page introuvable',
+				'search_format'  => 'Résultats pour %s',
+				'archive_format' => 'Archive pour %s',
+			),
+			'es' => array(
+				'home'           => 'Inicio',
+				'error404'       => '404: página no encontrada',
+				'search_format'  => 'Resultados para %s',
+				'archive_format' => 'Archivo de %s',
+			),
+			'ar' => array(
+				'home'           => 'الرئيسية',
+				'error404'       => '404: الصفحة غير موجودة',
+				'search_format'  => 'نتائج البحث عن %s',
+				'archive_format' => 'أرشيف %s',
+			),
 			'de' => array(
 				'home'           => 'Startseite',
 				'error404'       => '404: Seite nicht gefunden',
@@ -607,7 +665,25 @@ if ( ! function_exists( 'jsxn_breadcrumb_strings' ) ) {
 
 		$lang = jsxn_seo_current_language();
 
-		return isset( $labels[ $lang ] ) ? array_merge( $strings, $labels[ $lang ] ) : $strings;
+		if ( ! isset( $labels[ $lang ] ) ) {
+			return $strings;
+		}
+
+		$localized = $labels[ $lang ];
+
+		$home_setting = jsxn_rank_math_home_label_setting();
+
+		$home_is_custom = '' !== $home_setting
+			&& 'Home' !== $home_setting
+			&& $home_setting !== $localized['home'];
+
+		if ( $home_is_custom ) {
+			// Use the stored value directly: Rank Math + Polylang would return
+			// the untranslated original for this key, hiding the editor's text.
+			$localized['home'] = $home_setting;
+		}
+
+		return array_merge( $strings, $localized );
 	}
 }
 add_filter( 'rank_math/frontend/breadcrumb/strings', 'jsxn_breadcrumb_strings', 10, 1 );

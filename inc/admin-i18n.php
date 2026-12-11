@@ -23,6 +23,9 @@ function jsxn_load_admin_translations() {
 		'zh_CN' => 'zh_CN',
 		'de_DE' => 'de_DE',
 		'ru_RU' => 'ru_RU',
+		'fr_FR' => 'fr_FR',
+		'es_ES' => 'es_ES',
+		'ar'    => 'ar',
 	);
 
 	$language = '';
