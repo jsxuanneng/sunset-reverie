@@ -134,7 +134,7 @@ function jsxn_acf_repeater( $key, $label, $name, $subfields ) {
 		'label'         => __( $label, 'jiangsu-xuanneng' ),
 		'name'          => $name,
 		'type'          => 'repeater',
-		'fields'        => $fields,
+		'sub_fields'    => $fields,
 		'layout'        => 'table',
 		'button_label'  => __( 'Add row', 'jiangsu-xuanneng' ),
 	);
@@ -228,7 +228,7 @@ function jsxn_acf_about_fields() {
 			)
 		),
 
-		jsxn_acf_field( 'about_advantages_title', 'Advantages Title', 'advantages_title' ),
+		jsxn_acf_field( 'about_advantages_section_title', 'Advantages Title', 'advantages_title' ),
 		jsxn_acf_repeater(
 			'about_advantages',
 			'Technical Advantages',
@@ -276,7 +276,7 @@ function jsxn_acf_about_fields() {
 			)
 		),
 
-		jsxn_acf_field( 'about_capabilities_title', 'Capabilities Title', 'capabilities_title' ),
+		jsxn_acf_field( 'about_capabilities_section_title', 'Capabilities Title', 'capabilities_title' ),
 		jsxn_acf_repeater(
 			'about_capabilities',
 			'Core Capabilities',
@@ -362,7 +362,7 @@ function jsxn_acf_support_fields() {
 		jsxn_acf_field( 'support_hero_title', 'Hero Title', 'hero_title' ),
 		jsxn_acf_field( 'support_hero_lead', 'Hero Lead', 'hero_lead', 'textarea', array( 'rows' => 3 ) ),
 
-		jsxn_acf_field( 'support_services_title', 'Services Title', 'services_title' ),
+		jsxn_acf_field( 'support_services_section_title', 'Services Title', 'services_title' ),
 		jsxn_acf_field( 'support_services_lead', 'Services Lead', 'services_lead', 'textarea', array( 'rows' => 3 ) ),
 		jsxn_acf_repeater(
 			'support_services',
@@ -446,6 +446,13 @@ if ( ! function_exists( 'jsxn_page_field' ) ) {
 	function jsxn_page_field( $name, $fallback = '' ) {
 		$value = function_exists( 'get_field' ) ? get_field( $name ) : '';
 
+		if ( ( ! is_string( $value ) || '' === $value ) && get_the_ID() ) {
+			$legacy = get_post_meta( get_the_ID(), $name, true );
+			if ( is_string( $legacy ) && '' !== $legacy ) {
+				$value = $legacy;
+			}
+		}
+
 		if ( is_string( $value ) && '' !== $value ) {
 			return $value;
 		}
@@ -464,6 +471,13 @@ if ( ! function_exists( 'jsxn_page_repeater' ) ) {
 	 */
 	function jsxn_page_repeater( $name, $defaults ) {
 		$rows = function_exists( 'get_field' ) ? get_field( $name ) : array();
+
+		if ( ( ! is_array( $rows ) || empty( $rows ) ) && get_the_ID() ) {
+			$legacy = get_post_meta( get_the_ID(), $name, true );
+			if ( is_array( $legacy ) && ! empty( $legacy ) ) {
+				$rows = $legacy;
+			}
+		}
 
 		if ( ! is_array( $rows ) || empty( $rows ) ) {
 			return $defaults;

@@ -162,7 +162,7 @@ function jsxn_register_product_fields() {
 					'instructions'  => __( 'Leave empty to use the default trade and service information.', 'jiangsu-xuanneng' ),
 					'button_label'  => __( 'Add row', 'jiangsu-xuanneng' ),
 					'layout'        => 'table',
-					'fields'        => array(
+					'sub_fields'    => array(
 						array(
 							'key'   => 'field_jsxn_buying_term',
 							'label' => __( 'Term', 'jiangsu-xuanneng' ),
@@ -300,7 +300,7 @@ function jsxn_register_product_category_fields() {
 					'type'          => 'repeater',
 					'button_label'  => __( 'Add FAQ', 'jiangsu-xuanneng' ),
 					'layout'        => 'table',
-					'fields'        => array(
+					'sub_fields'    => array(
 						array(
 							'key'   => 'field_jsxn_cat_faq_question',
 							'label' => __( 'Question', 'jiangsu-xuanneng' ),
