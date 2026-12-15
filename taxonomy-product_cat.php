@@ -24,16 +24,12 @@ get_header();
 			}
 
 			$category_intro = '';
-			$category_faq_title = __( 'Frequently asked questions', 'jiangsu-xuanneng' );
+			$category_faq_title = jsxn_category_faq_title( $term );
 
 			if ( $term && function_exists( 'get_field' ) ) {
 				$intro = get_field( 'category_intro', $term );
 				if ( is_string( $intro ) && '' !== $intro ) {
 					$category_intro = $intro;
-				}
-				$faq_title = get_field( 'category_faq_title', $term );
-				if ( is_string( $faq_title ) && '' !== $faq_title ) {
-					$category_faq_title = $faq_title;
 				}
 			}
 

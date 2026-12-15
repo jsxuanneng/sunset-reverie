@@ -152,7 +152,6 @@ function jsxn_register_product_fields() {
 					'label'   => __( 'Buying Information Title', 'jiangsu-xuanneng' ),
 					'name'    => 'buying_info_title',
 					'type'    => 'text',
-					'default_value' => 'Buying information',
 				),
 				array(
 					'key'           => 'field_jsxn_buying_info',
@@ -291,7 +290,6 @@ function jsxn_register_product_category_fields() {
 					'label'   => __( 'FAQ Title', 'jiangsu-xuanneng' ),
 					'name'    => 'category_faq_title',
 					'type'    => 'text',
-					'default_value' => 'Frequently asked questions',
 				),
 				array(
 					'key'           => 'field_jsxn_cat_faqs',

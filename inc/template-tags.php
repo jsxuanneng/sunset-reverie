@@ -84,6 +84,31 @@ if ( ! function_exists( 'jsxn_post_thumbnail' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jsxn_normalize_product_field' ) ) {
+	/**
+	 * Treat legacy English defaults as empty so translated fallbacks run.
+	 *
+	 * @param string $name  Field name.
+	 * @param mixed  $value Field value.
+	 * @return mixed
+	 */
+	function jsxn_normalize_product_field( $name, $value ) {
+		if ( ! is_string( $value ) ) {
+			return $value;
+		}
+
+		$legacy = array(
+			'buying_info_title' => 'Buying information',
+		);
+
+		if ( isset( $legacy[ $name ] ) && trim( $value ) === $legacy[ $name ] ) {
+			return '';
+		}
+
+		return $value;
+	}
+}
+
 if ( ! function_exists( 'jsxn_get_product_field' ) ) {
 	/**
 	 * Read an ACF field with a post meta fallback.
@@ -98,11 +123,11 @@ if ( ! function_exists( 'jsxn_get_product_field' ) ) {
 		if ( function_exists( 'get_field' ) ) {
 			$value = get_field( $name, $post_id );
 			if ( null !== $value && false !== $value && '' !== $value ) {
-				return $value;
+				return jsxn_normalize_product_field( $name, $value );
 			}
 		}
 
-		return get_post_meta( $post_id, $name, true );
+		return jsxn_normalize_product_field( $name, get_post_meta( $post_id, $name, true ) );
 	}
 }
 
@@ -204,13 +229,16 @@ if ( ! function_exists( 'jsxn_product_inquiry_line' ) ) {
 
 		$lines = array(
 			'belt-conveyor'           => 'Belt Conveyor',
+			'incline-belt-conveyor'   => 'Belt Conveyor',
 			'overland-belt-conveyor'  => 'Belt Conveyor',
+			'sidewall-belt-conveyor'  => 'Belt Conveyor',
 			'screw-conveyor'          => 'Screw Conveyor',
 			'bucket-elevator'         => 'Bucket Elevator',
 			'stacker-conveyor'        => 'Stacker Conveyor',
 			'ship-loader'             => 'Ship Loader',
 			'mining-terminal-silo'    => 'Mining/Terminal Silo',
 			'conveyor-components'     => 'Conveyor Components',
+			'belt-cleaners'           => 'Conveyor Components',
 			'idlers'                  => 'Conveyor Components',
 			'pulleys'                 => 'Conveyor Components',
 		);
@@ -1372,6 +1400,30 @@ if ( ! function_exists( 'jsxn_category_faqs' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jsxn_category_faq_title' ) ) {
+	/**
+	 * Product category FAQ title with translated fallback.
+	 *
+	 * @param WP_Term|null $term Category term.
+	 * @return string
+	 */
+	function jsxn_category_faq_title( $term = null ) {
+		$term = $term ? $term : get_queried_object();
+
+		if ( $term && function_exists( 'get_field' ) ) {
+			$title = get_field( 'category_faq_title', $term );
+			if ( is_string( $title ) ) {
+				$title = trim( $title );
+				if ( '' !== $title && 'Frequently asked questions' !== $title ) {
+					return $title;
+				}
+			}
+		}
+
+		return __( 'Frequently asked questions', 'jiangsu-xuanneng' );
+	}
+}
+
 if ( ! function_exists( 'jsxn_schema_product_description' ) ) {
 	/**
 	 * Product description for JSON-LD, mirroring visible content.
@@ -1607,22 +1659,11 @@ if ( ! function_exists( 'jsxn_social_networks' ) ) {
 					array( 'd' => 'M9.545 15.568V8.432L15.818 12l-6.273 3.568z', 'fill' => '#FFFFFF' ),
 				),
 			),
-			'solidworks' => array(
-				'label'   => 'SOLIDWORKS',
-				'color'   => '#C8102E',
-				'viewBox' => '3 2 18 20',
-				'paths'   => array(
-					array( 'd' => 'M12 3C7.6 3 4 5.7 4 9.4c0 2.3 1.3 4.3 3.4 5.5l1.6-2.5C7.4 11.5 6.8 10.5 6.8 9.4c0-2.3 2.3-3.8 5.2-3.8 2 0 3.7.6 4.7 1.6l2.2-2.1C16.8 4 14.7 3 12 3z' ),
-					array( 'd' => 'M12 21c4.4 0 8-2.7 8-6.4 0-2.3-1.3-4.3-3.4-5.5l-1.6 2.5c1.6.9 2.2 1.9 2.2 3 0 2.3-2.3 3.8-5.2 3.8-2 0-3.7-.6-4.7-1.6l-2.2 2.1C7.2 20 9.3 21 12 21z' ),
-				),
-			),
-			'inventor'   => array(
-				'label'   => 'Autodesk Inventor',
-				'color'   => '#F26522',
-				'viewBox' => '3 2 18 20',
-				'paths'   => array(
-					array( 'd' => 'M12 2 20.5 7v10L12 22 3.5 17V7z' ),
-					array( 'd' => 'M10.2 7h3.6v1.8h-1.2v6.4h1.2V17h-3.6v-1.8h1.2V8.8h-1.2z', 'fill' => '#FFFFFF' ),
+			'linkedin'   => array(
+				'label' => 'LinkedIn',
+				'color' => '#0A66C2',
+				'paths' => array(
+					array( 'd' => 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z' ),
 				),
 			),
 		);

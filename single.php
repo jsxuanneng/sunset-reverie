@@ -13,8 +13,6 @@ get_header();
 ?>
 
 	<main id="primary" class="site-main article-main">
-		<?php jsxn_breadcrumb(); ?>
-
 		<?php
 		while ( have_posts() ) :
 			the_post();
@@ -73,6 +71,7 @@ get_header();
 
 			<article class="article-hero<?php echo $is_project_case ? ' article-hero--case' : ''; ?>">
 				<div class="home-container">
+					<?php jsxn_breadcrumb(); ?>
 					<h1><?php the_title(); ?></h1>
 					<p class="article-hero__meta">
 						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>

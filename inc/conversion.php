@@ -257,10 +257,9 @@ if ( ! function_exists( 'jsxn_product_category_slugs' ) ) {
 			'conveyor-components',
 		);
 
-		// Component pages that are reached from the components line, not from
-		// the top-level product navigation. They stay top-level terms so their
-		// URLs keep working, but they are not product lines.
-		$component_slugs = array( 'idlers', 'pulleys' );
+		// Component subcategories stay out of product-line links even if they
+		// are temporarily created at the top level by mistake.
+		$component_slugs = array( 'belt-cleaners', 'idlers', 'pulleys' );
 
 		$terms = get_terms(
 			array(
