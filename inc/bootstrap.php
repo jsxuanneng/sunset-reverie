@@ -415,16 +415,25 @@ function jsxn_bootstrap_assign_menu_locations( $menu_ids ) {
  * @return array<int, string>
  */
 function jsxn_bootstrap_menu_urls( $lang, $page_ids ) {
-	$home_url = isset( $page_ids[ $lang ]['home'] ) ? get_permalink( $page_ids[ $lang ]['home'] ) : pll_home_url( $lang );
-	$home_url = trailingslashit( $home_url );
+	if ( 'en' === $lang || ! function_exists( 'pll_home_url' ) ) {
+		$root_url = home_url( '/' );
+	} else {
+		$root_url = pll_home_url( $lang );
+	}
+
+	if ( ! is_string( $root_url ) || '' === $root_url ) {
+		$root_url = home_url( '/' );
+	}
+
+	$root_url = trailingslashit( $root_url );
 
 	$urls = array(
-		$home_url,
-		isset( $page_ids[ $lang ]['about'] ) ? get_permalink( $page_ids[ $lang ]['about'] ) : $home_url . 'about/',
-		isset( $page_ids[ $lang ]['insights'] ) ? get_permalink( $page_ids[ $lang ]['insights'] ) : $home_url . 'insights/',
-		$home_url . 'products/',
-		isset( $page_ids[ $lang ]['support'] ) ? get_permalink( $page_ids[ $lang ]['support'] ) : $home_url . 'support/',
-		isset( $page_ids[ $lang ]['contact'] ) ? get_permalink( $page_ids[ $lang ]['contact'] ) : $home_url . 'contact/',
+		$root_url,
+		isset( $page_ids[ $lang ]['about'] ) ? get_permalink( $page_ids[ $lang ]['about'] ) : $root_url . 'about/',
+		isset( $page_ids[ $lang ]['insights'] ) ? get_permalink( $page_ids[ $lang ]['insights'] ) : $root_url . 'insights/',
+		$root_url . 'products/',
+		isset( $page_ids[ $lang ]['support'] ) ? get_permalink( $page_ids[ $lang ]['support'] ) : $root_url . 'support/',
+		isset( $page_ids[ $lang ]['contact'] ) ? get_permalink( $page_ids[ $lang ]['contact'] ) : $root_url . 'contact/',
 	);
 
 	return $urls;

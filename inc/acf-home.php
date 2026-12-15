@@ -42,7 +42,6 @@ function jsxn_register_home_fields() {
 		'label'   => __( 'Hero Title', 'jiangsu-xuanneng' ),
 		'name'    => 'hero_title',
 		'type'    => 'text',
-		'default_value' => 'Belt Conveyor Systems for Mining, Ports and Bulk Materials',
 	);
 
 	$fields[] = array(
@@ -67,7 +66,6 @@ function jsxn_register_home_fields() {
 		'label'   => __( 'Hero Subtitle', 'jiangsu-xuanneng' ),
 		'name'    => 'hero_subtitle',
 		'type'    => 'text',
-		'default_value' => 'JSDC designs, manufactures and delivers complete belt conveying systems for continuous bulk material handling.',
 	);
 
 	$fields[] = array(
@@ -76,7 +74,6 @@ function jsxn_register_home_fields() {
 		'name'    => 'hero_description',
 		'type'    => 'textarea',
 		'rows'    => 3,
-		'default_value' => 'From heavy-duty and overland conveyors to troughed, sidewall and incline systems, we engineer reliable conveying solutions around your material, capacity and site conditions.',
 	);
 
 	for ( $i = 1; $i <= 4; $i++ ) {
@@ -121,7 +118,6 @@ function jsxn_register_home_fields() {
 		'label'         => __( 'Primary CTA Label', 'jiangsu-xuanneng' ),
 		'name'          => 'hero_primary_label',
 		'type'          => 'text',
-		'default_value' => 'View Products',
 	);
 
 	$fields[] = array(
@@ -137,7 +133,6 @@ function jsxn_register_home_fields() {
 		'label'         => __( 'Secondary CTA Label', 'jiangsu-xuanneng' ),
 		'name'          => 'hero_secondary_label',
 		'type'          => 'text',
-		'default_value' => 'Get a Quote',
 	);
 
 	$fields[] = array(
@@ -153,7 +148,6 @@ function jsxn_register_home_fields() {
 		'label'   => __( 'Product Lines Title', 'jiangsu-xuanneng' ),
 		'name'    => 'lines_title',
 		'type'    => 'text',
-		'default_value' => 'Product Categories',
 	);
 
 	$fields[] = array(
@@ -162,7 +156,6 @@ function jsxn_register_home_fields() {
 		'name'    => 'lines_description',
 		'type'    => 'textarea',
 		'rows'    => 3,
-		'default_value' => 'Conveying systems, bulk handling equipment and components for mining, ports and industry.',
 	);
 
 	for ( $i = 1; $i <= 7; $i++ ) {
@@ -203,7 +196,6 @@ function jsxn_register_home_fields() {
 		'label'   => __( 'Why JSDC Title', 'jiangsu-xuanneng' ),
 		'name'    => 'why_title',
 		'type'    => 'text',
-		'default_value' => 'Built for Continuous Bulk Handling',
 	);
 
 	$fields[] = array(
@@ -257,7 +249,6 @@ function jsxn_register_home_fields() {
 		'label'         => __( 'Industries Title', 'jiangsu-xuanneng' ),
 		'name'          => 'industries_title',
 		'type'          => 'text',
-		'default_value' => 'Built for the materials you actually move.',
 	);
 
 	$fields[] = array(
@@ -266,7 +257,6 @@ function jsxn_register_home_fields() {
 		'name'          => 'industries_description',
 		'type'          => 'textarea',
 		'rows'          => 3,
-		'default_value' => 'Cement, aggregate, coal, fertilizer and asphalt each behave differently in a conveyor. We size the belt, drive and discharge around the material, not the catalogue.',
 	);
 
 	$industry_scenes = array(
@@ -329,7 +319,6 @@ function jsxn_register_home_fields() {
 		'label'         => __( 'About JSDC Title', 'jiangsu-xuanneng' ),
 		'name'          => 'company_title',
 		'type'          => 'text',
-		'default_value' => 'Trusted manufacturer behind every conveyor.',
 	);
 
 	$fields[] = array(
@@ -338,7 +327,6 @@ function jsxn_register_home_fields() {
 		'name'          => 'company_description',
 		'type'          => 'textarea',
 		'rows'          => 4,
-		'default_value' => 'Founded in 2015 in Wuxi, JSDC combines in-house engineering, standard production and complete testing. 26+ patents and awards support every custom conveying project.',
 	);
 
 	$fields[] = array(
@@ -346,7 +334,6 @@ function jsxn_register_home_fields() {
 		'label'         => __( 'About JSDC Link Label', 'jiangsu-xuanneng' ),
 		'name'          => 'company_link_label',
 		'type'          => 'text',
-		'default_value' => 'Learn about JSDC',
 	);
 
 	$fields[] = array(
@@ -380,7 +367,6 @@ function jsxn_register_home_fields() {
 		'label'         => __( 'Featured Projects Title', 'jiangsu-xuanneng' ),
 		'name'          => 'projects_title',
 		'type'          => 'text',
-		'default_value' => 'Projects delivered worldwide',
 	);
 
 	for ( $i = 1; $i <= 3; $i++ ) {
@@ -389,7 +375,6 @@ function jsxn_register_home_fields() {
 			'label'         => sprintf( __( 'Project %d Title', 'jiangsu-xuanneng' ), $i ),
 			'name'          => 'project_' . $i . '_title',
 			'type'          => 'text',
-			'default_value' => 'Bulk handling conveyor project',
 		);
 
 		$fields[] = array(
@@ -442,7 +427,6 @@ function jsxn_register_home_fields() {
 		'label'         => __( 'Trust Section Title', 'jiangsu-xuanneng' ),
 		'name'          => 'trust_title',
 		'type'          => 'text',
-		'default_value' => 'Qualified for demanding projects',
 	);
 
 	$fields[] = array(
@@ -451,7 +435,6 @@ function jsxn_register_home_fields() {
 		'name'          => 'export_countries',
 		'type'          => 'text',
 		'instructions'  => __( 'Shown in the home page trust block. Leave empty to use the default.', 'jiangsu-xuanneng' ),
-		'default_value' => '200+ customers served',
 	);
 
 	for ( $i = 1; $i <= 4; $i++ ) {
@@ -469,7 +452,6 @@ function jsxn_register_home_fields() {
 		'name'          => 'projects_description',
 		'type'          => 'textarea',
 		'rows'          => 3,
-		'default_value' => 'Representative applications across mining, ports and bulk material handling. Project details are confirmed during engineering.',
 	);
 
 	$fields[] = array(
@@ -477,7 +459,6 @@ function jsxn_register_home_fields() {
 		'label'         => __( 'How We Work Title', 'jiangsu-xuanneng' ),
 		'name'          => 'process_title',
 		'type'          => 'text',
-		'default_value' => 'From your material to a running conveyor.',
 	);
 
 	$fields[] = array(
@@ -486,25 +467,14 @@ function jsxn_register_home_fields() {
 		'name'          => 'process_description',
 		'type'          => 'textarea',
 		'rows'          => 3,
-		'default_value' => 'One accountable team from first calculation to commissioning and spare parts.',
 	);
 
-	// Keep ACF defaults in English source text; templates translate fallbacks with __().
-	$process_defaults = array(
-		array( 'title' => 'Consultation', 'text' => 'Share material, capacity, distance and site layout.' ),
-		array( 'title' => 'Engineering', 'text' => 'We size the belt, drive, supports and discharge points.' ),
-		array( 'title' => 'Manufacturing', 'text' => 'Fabrication and quality checks in our Wuxi workshop.' ),
-		array( 'title' => 'Installation & service', 'text' => 'Delivery, commissioning and spare parts support.' ),
-	);
-
-	foreach ( $process_defaults as $i => $process ) {
-		$step = $i + 1;
+	for ( $step = 1; $step <= 4; $step++ ) {
 		$fields[] = array(
 			'key'           => 'field_jsxn_home_process_' . $step . '_title',
 			'label'         => sprintf( __( 'Process Step %d Title', 'jiangsu-xuanneng' ), $step ),
 			'name'          => 'process_' . $step . '_title',
 			'type'          => 'text',
-			'default_value' => $process['title'],
 		);
 		$fields[] = array(
 			'key'           => 'field_jsxn_home_process_' . $step . '_text',
@@ -512,7 +482,6 @@ function jsxn_register_home_fields() {
 			'name'          => 'process_' . $step . '_text',
 			'type'          => 'textarea',
 			'rows'          => 2,
-			'default_value' => $process['text'],
 		);
 	}
 
@@ -521,7 +490,6 @@ function jsxn_register_home_fields() {
 		'label'         => __( 'Insights Title', 'jiangsu-xuanneng' ),
 		'name'          => 'insights_title',
 		'type'          => 'text',
-		'default_value' => 'Ideas, cases and engineering notes.',
 	);
 
 	$fields[] = array(
@@ -529,7 +497,6 @@ function jsxn_register_home_fields() {
 		'label'   => __( 'CTA Title', 'jiangsu-xuanneng' ),
 		'name'    => 'cta_title',
 		'type'    => 'text',
-		'default_value' => 'Need a Belt Conveyor for Your Project?',
 	);
 
 	$fields[] = array(
@@ -545,7 +512,6 @@ function jsxn_register_home_fields() {
 		'label'   => __( 'CTA Button Label', 'jiangsu-xuanneng' ),
 		'name'    => 'cta_label',
 		'type'    => 'text',
-		'default_value' => 'Request a Quote',
 	);
 
 	$fields[] = array(

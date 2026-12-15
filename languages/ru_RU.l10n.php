@@ -599,6 +599,7 @@ return array(
 		'Link Label' => 'Текст ссылки',
 		'Link URL' => 'URL ссылки',
 		'Product Lines Description' => 'Описание продуктовых линеек',
+		'Conveying systems, bulk handling equipment and components for mining, ports and industry.' => 'Конвейерные системы, оборудование для перевалки сыпучих материалов и комплектующие для горнодобычи, портов и промышленности.',
 		'Product Lines Title' => 'Заголовок продуктовых линеек',
 		'Product Technical Specs' => 'Технические характеристики продукта',
 		'Product categories' => 'Категории продуктов',

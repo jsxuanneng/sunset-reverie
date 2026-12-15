@@ -107,6 +107,7 @@ return array(
 		'Secondary CTA URL'           => '次按钮链接',
 		'Product Lines Title'         => '产品线区块标题',
 		'Product Lines Description'   => '产品线区块描述',
+		'Conveying systems, bulk handling equipment and components for mining, ports and industry.' => '面向矿山、港口及工业的输送系统、散料装备与配件',
 		'Product Line %d Title'       => '产品线 %d 标题',
 		'Product Line %d Description' => '产品线 %d 描述',
 		'Product Line %d Image'       => '产品线 %d 图片',

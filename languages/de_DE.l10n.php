@@ -599,6 +599,7 @@ return array(
 		'Link Label' => 'Linktext',
 		'Link URL' => 'Link-URL',
 		'Product Lines Description' => 'Beschreibung der Produktlinien',
+		'Conveying systems, bulk handling equipment and components for mining, ports and industry.' => 'Fördersysteme, Ausrüstung für den Schüttgutumschlag und Komponenten für Bergbau, Häfen und Industrie.',
 		'Product Lines Title' => 'Titel der Produktlinien',
 		'Product Technical Specs' => 'Technische Produktdaten',
 		'Product categories' => 'Produktkategorien',

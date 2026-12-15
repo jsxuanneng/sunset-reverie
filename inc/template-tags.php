@@ -1018,6 +1018,92 @@ if ( ! function_exists( 'jsxn_get_home_page_id' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jsxn_home_legacy_defaults' ) ) {
+	/**
+	 * Legacy English ACF defaults for home page text fields.
+	 *
+	 * These strings used to be registered as ACF default_value, which made
+	 * empty fields render in English instead of triggering __() fallbacks.
+	 * Keep this map so already-saved defaults are treated as empty too.
+	 *
+	 * @return array<string, string>
+	 */
+	function jsxn_home_legacy_defaults() {
+		static $defaults = null;
+
+		if ( null !== $defaults ) {
+			return $defaults;
+		}
+
+		$defaults = array(
+			'hero_title'               => 'Belt Conveyor Systems for Mining, Ports and Bulk Materials',
+			'hero_subtitle'            => 'JSDC designs, manufactures and delivers complete belt conveying systems for continuous bulk material handling.',
+			'hero_description'         => 'From heavy-duty and overland conveyors to troughed, sidewall and incline systems, we engineer reliable conveying solutions around your material, capacity and site conditions.',
+			'hero_primary_label'       => 'View Products',
+			'hero_secondary_label'     => 'Get a Quote',
+			'lines_title'              => 'Product Categories',
+			'lines_description'        => 'Conveying systems, bulk handling equipment and components for mining, ports and industry.',
+			'why_title'                => 'Built for Continuous Bulk Handling',
+			'industries_title'         => 'Built for the materials you actually move.',
+			'industries_description'   => 'Cement, aggregate, coal, fertilizer and asphalt each behave differently in a conveyor. We size the belt, drive and discharge around the material, not the catalogue.',
+			'company_title'            => 'Trusted manufacturer behind every conveyor.',
+			'company_description'      => 'Founded in 2015 in Wuxi, JSDC combines in-house engineering, standard production and complete testing. 26+ patents and awards support every custom conveying project.',
+			'company_link_label'       => 'Learn about JSDC',
+			'projects_title'           => 'Projects delivered worldwide',
+			'trust_title'              => 'Qualified for demanding projects',
+			'export_countries'         => '200+ customers served',
+			'projects_description'     => 'Representative applications across mining, ports and bulk material handling. Project details are confirmed during engineering.',
+			'process_title'            => 'From your material to a running conveyor.',
+			'process_description'      => 'One accountable team from first calculation to commissioning and spare parts.',
+			'insights_title'           => 'Ideas, cases and engineering notes.',
+			'cta_title'                => 'Need a Belt Conveyor for Your Project?',
+			'cta_label'                => 'Request a Quote',
+		);
+
+		foreach ( range( 1, 3 ) as $i ) {
+			$defaults[ 'project_' . $i . '_title' ] = 'Bulk handling conveyor project';
+		}
+
+		$processes = array(
+			array( 'Consultation', 'Share material, capacity, distance and site layout.' ),
+			array( 'Engineering', 'We size the belt, drive, supports and discharge points.' ),
+			array( 'Manufacturing', 'Fabrication and quality checks in our Wuxi workshop.' ),
+			array( 'Installation & service', 'Delivery, commissioning and spare parts support.' ),
+		);
+
+		foreach ( $processes as $i => $process ) {
+			$step = $i + 1;
+			$defaults[ 'process_' . $step . '_title' ] = $process[0];
+			$defaults[ 'process_' . $step . '_text' ]  = $process[1];
+		}
+
+		return $defaults;
+	}
+}
+
+if ( ! function_exists( 'jsxn_normalize_home_field' ) ) {
+	/**
+	 * Treat saved legacy English defaults as empty so translated fallbacks run.
+	 *
+	 * @param string $name  Field name.
+	 * @param mixed  $value Field value.
+	 * @return mixed
+	 */
+	function jsxn_normalize_home_field( $name, $value ) {
+		if ( ! is_string( $value ) ) {
+			return $value;
+		}
+
+		$defaults = jsxn_home_legacy_defaults();
+
+		if ( isset( $defaults[ $name ] ) && trim( $value ) === trim( $defaults[ $name ] ) ) {
+			return '';
+		}
+
+		return $value;
+	}
+}
+
 if ( ! function_exists( 'jsxn_get_home_field' ) ) {
 	/**
 	 * Read a home page field.
@@ -1032,7 +1118,9 @@ if ( ! function_exists( 'jsxn_get_home_field' ) ) {
 			return '';
 		}
 
-		return jsxn_get_product_field( $name, $page_id );
+		$value = jsxn_get_product_field( $name, $page_id );
+
+		return jsxn_normalize_home_field( $name, $value );
 	}
 }
 
