@@ -20,7 +20,8 @@ get_header();
 			$hero_id       = jsxn_get_product_hero_id();
 			$spec_rows     = jsxn_product_spec_rows();
 			$key_features  = jsxn_get_product_field( 'key_features' );
-			$gallery       = jsxn_get_product_field( 'gallery' );
+			$gallery_ids   = jsxn_product_gallery_ids();
+			$media_ids     = array_values( array_unique( array_merge( $hero_id ? array( (int) $hero_id ) : array(), $gallery_ids ) ) );
 			$product_terms = get_the_terms( get_the_ID(), 'product_cat' );
 			$inquiry_url   = jsxn_get_inquiry_url( jsxn_product_inquiry_line() );
 			$related_cases = jsxn_get_related_case_posts( 3 );
@@ -45,9 +46,9 @@ get_header();
 				<?php jsxn_product_breadcrumb(); ?>
 
 				<header class="product-hero">
-					<?php if ( $hero_id ) : ?>
+					<?php if ( ! empty( $media_ids ) ) : ?>
 						<div class="product-hero__media">
-							<?php jsxn_product_hero_image(); ?>
+							<?php jsxn_product_gallery( $media_ids ); ?>
 						</div>
 					<?php endif; ?>
 
@@ -114,13 +115,6 @@ get_header();
 						<?php endforeach; ?>
 					</dl>
 				</section>
-
-				<?php if ( ! empty( $gallery ) ) : ?>
-					<section class="product-section product-gallery-section">
-						<h2><?php esc_html_e( 'Product Gallery', 'jiangsu-xuanneng' ); ?></h2>
-						<?php jsxn_product_gallery(); ?>
-					</section>
-				<?php endif; ?>
 
 				<?php if ( ! empty( $related_cases ) ) : ?>
 					<section class="product-section product-related-section">

@@ -10,6 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'acf/init', 'jsxn_register_product_fields' );
+
+/**
+ * Hide the legacy model number field from product editing; products are project-based.
+ */
+add_filter( 'acf/prepare_field/name=model_number', '__return_false' );
 /**
  * Register product field groups when ACF is active.
  */

@@ -60,6 +60,19 @@ function jsxn_enqueue_assets() {
 		)
 	);
 
+	if ( is_singular( 'product' ) ) {
+		wp_enqueue_script(
+			'jsxn-product-gallery',
+			get_template_directory_uri() . '/assets/js/product-gallery.js',
+			array( 'jsxn-lightbox-nav' ),
+			JSXN_THEME_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
 	if ( 'hidden' !== get_option( 'jsxn_floating_contact_position', 'right' ) ) {
 		wp_enqueue_script(
 			'jsxn-whatsapp-chat',

@@ -186,6 +186,10 @@ if ( ! function_exists( 'jsxn_schema_organization' ) ) {
 			'areaServed'    => 'Worldwide',
 			'knowsAbout'    => array(
 				'Belt conveyor systems',
+				'Stacker conveyors',
+				'Ship loaders',
+				'Industrial silos',
+				'Bulk storage systems',
 				'Conveyor idlers',
 				'Conveyor pulleys',
 				'Bulk material handling',
@@ -303,7 +307,6 @@ if ( ! function_exists( 'jsxn_schema_product_node' ) ) {
 		$hero_id       = function_exists( 'jsxn_get_product_hero_id' ) ? jsxn_get_product_hero_id( $product_id ) : 0;
 		$product_image = $hero_id ? wp_get_attachment_image_url( $hero_id, 'full' ) : '';
 		$terms         = get_the_terms( $product_id, 'product_cat' );
-		$model_number  = function_exists( 'jsxn_get_product_field' ) ? trim( (string) jsxn_get_product_field( 'model_number', $product_id ) ) : '';
 
 		$product = array(
 			'@type'        => 'Product',
@@ -318,11 +321,6 @@ if ( ! function_exists( 'jsxn_schema_product_node' ) ) {
 
 		if ( $product_image ) {
 			$product['image'] = $product_image;
-		}
-
-		if ( '' !== $model_number ) {
-			$product['sku'] = $model_number;
-			$product['mpn'] = $model_number;
 		}
 
 		return $product;
@@ -696,10 +694,10 @@ if ( ! function_exists( 'jsxn_product_archive_seo_copy' ) ) {
 	 */
 	function jsxn_product_archive_seo_copy() {
 		return array(
-			'en' => 'Explore JSDC belt conveyors, idlers, pulleys and bulk handling equipment engineered for mining, ports, quarries and heavy-duty industrial projects.',
-			'de' => 'Entdecken Sie JSDC-Gurtförderer, Rollen, Umlenkrollen und Schüttguttechnik für Bergbau, Häfen, Steinbrüche und schwere Industrieprojekte.',
-			'ru' => 'Ознакомьтесь с ленточными конвейерами JSDC, роликами, барабанами и оборудованием для насыпных грузов, созданными для горнодобычи, портов и карьеров.',
-			'zh' => '浏览 JSDC 皮带输送机、托辊、滚筒及散料输送设备，适用于矿山、港口、采石场和重型工业项目。',
+			'en' => 'Explore JSDC belt conveyors, stacker conveyors, ship loaders, industrial silos, idlers and pulleys for mining, ports, quarries and bulk material projects.',
+			'de' => 'Entdecken Sie JSDC-Gurtförderer, Stapelförderer, Schiffsbelader, Schüttgutsilos, Rollen und Trommeln für Bergbau, Häfen, Steinbrüche und Schüttgutprojekte.',
+			'ru' => 'Ознакомьтесь с ленточными и штабелирующими конвейерами, судопогрузчиками, промышленными силосами, роликами и барабанами JSDC для горнодобычи, портов, карьеров и проектов сыпучих материалов.',
+			'zh' => '浏览 JSDC 带式输送机、堆垛输送机、装船机、工业筒仓、托辊与滚筒，适用于矿山、港口、采石场和散料处理项目。',
 		);
 	}
 }

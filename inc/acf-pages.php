@@ -444,14 +444,9 @@ if ( ! function_exists( 'jsxn_page_field' ) ) {
 	 * @return string
 	 */
 	function jsxn_page_field( $name, $fallback = '' ) {
-		$value = function_exists( 'get_field' ) ? get_field( $name ) : '';
-
-		if ( ( ! is_string( $value ) || '' === $value ) && get_the_ID() ) {
-			$legacy = get_post_meta( get_the_ID(), $name, true );
-			if ( is_string( $legacy ) && '' !== $legacy ) {
-				$value = $legacy;
-			}
-		}
+		$value = function_exists( 'jsxn_get_field_with_image_fallback' )
+			? jsxn_get_field_with_image_fallback( $name, get_the_ID() )
+			: ( function_exists( 'get_field' ) ? get_field( $name ) : '' );
 
 		if ( is_string( $value ) && '' !== $value ) {
 			return $value;
@@ -470,12 +465,28 @@ if ( ! function_exists( 'jsxn_page_repeater' ) ) {
 	 * @return array
 	 */
 	function jsxn_page_repeater( $name, $defaults ) {
-		$rows = function_exists( 'get_field' ) ? get_field( $name ) : array();
+		$rows = function_exists( 'jsxn_get_field_with_image_fallback' )
+			? jsxn_get_field_with_image_fallback( $name, get_the_ID() )
+			: ( function_exists( 'get_field' ) ? get_field( $name ) : array() );
 
-		if ( ( ! is_array( $rows ) || empty( $rows ) ) && get_the_ID() ) {
-			$legacy = get_post_meta( get_the_ID(), $name, true );
-			if ( is_array( $legacy ) && ! empty( $legacy ) ) {
-				$rows = $legacy;
+		if ( is_array( $rows ) && function_exists( 'jsxn_get_english_source_id' ) && get_the_ID() ) {
+			$source_id = jsxn_get_english_source_id( get_the_ID() );
+
+			if ( $source_id && function_exists( 'jsxn_get_raw_field_value' ) ) {
+				$source_rows = jsxn_get_raw_field_value( $name, $source_id );
+
+				if ( is_array( $source_rows ) ) {
+					foreach ( $rows as $index => &$row ) {
+						if ( ! is_array( $row ) || ! empty( $row['image'] ) ) {
+							continue;
+						}
+
+						if ( isset( $source_rows[ $index ] ) && is_array( $source_rows[ $index ] ) && ! empty( $source_rows[ $index ]['image'] ) ) {
+							$row['image'] = $source_rows[ $index ]['image'];
+						}
+					}
+					unset( $row );
+				}
 			}
 		}
 
@@ -524,7 +535,9 @@ if ( ! function_exists( 'jsxn_page_image_url' ) ) {
 	 * @return string
 	 */
 	function jsxn_page_image_url( $field, $option = '' ) {
-		$value = function_exists( 'get_field' ) ? get_field( $field ) : '';
+		$value = function_exists( 'jsxn_get_field_with_image_fallback' )
+			? jsxn_get_field_with_image_fallback( $field, get_the_ID() )
+			: ( function_exists( 'get_field' ) ? get_field( $field ) : '' );
 		$url   = '';
 
 		if ( is_array( $value ) && ! empty( $value['url'] ) ) {

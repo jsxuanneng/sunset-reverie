@@ -20,32 +20,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 function jsxn_home_seo_copy() {
 	return array(
 		'en' => array(
-			'title'       => 'JSDC | Belt Conveyor Systems for Mining, Ports & Bulk Material',
-			'description' => 'JSDC designs and manufactures heavy-duty belt conveyor systems, idlers, pulleys and bulk handling equipment for mining, ports and quarry projects worldwide.',
+			'title'       => 'JSDC | Bulk Material Handling: Conveyors, Silos & Ship Loaders',
+			'description' => 'JSDC designs and manufactures belt conveyors, stacker conveyors, ship loaders, industrial silos, idlers and pulleys for mining, ports and bulk material projects worldwide.',
 		),
 		'de' => array(
-			'title'       => 'JSDC | Gurtförderer für Bergbau, Häfen und Schüttgut',
-			'description' => 'JSDC entwickelt und fertigt Gurtförderer, Rollen, Trommeln und Schüttgut-Equipment für Bergbau, Häfen und Steinbrüche weltweit.',
+			'title'       => 'JSDC | Schüttguttechnik: Förderer, Silos & Schiffsbelader',
+			'description' => 'JSDC entwickelt und fertigt Gurtförderer, Stapelförderer, Schiffsbelader, Schüttgutsilos, Rollen und Trommeln für Bergbau, Häfen und Schüttgutprojekte weltweit.',
 		),
 		'ru' => array(
-			'title'       => 'JSDC | Ленточные конвейеры для горнодобычи, портов и сыпучих материалов',
-			'description' => 'JSDC проектирует и производит ленточные конвейеры, ролики, барабаны и оборудование для сыпучих материалов для горнодобычи, портов и карьеров.',
+			'title'       => 'JSDC | Конвейеры, силосы и судопогрузчики для сыпучих материалов',
+			'description' => 'JSDC проектирует и производит ленточные и штабелирующие конвейеры, судопогрузчики, промышленные силосы, ролики и барабаны для горнодобычи, портов и сыпучих материалов.',
 		),
 		'zh' => array(
-			'title'       => 'JSDC 江苏炫能 | 矿山、港口与皮带输送系统',
-			'description' => '江苏炫能 JSDC 专业设计制造重型皮带输送系统、托辊、滚筒及输送设备，服务矿山、港口与砂石骨料项目。',
+			'title'       => 'JSDC 江苏炫能 | 散料输送设备：输送机、堆垛机、装船机与筒仓',
+			'description' => '江苏炫能 JSDC 设计制造带式输送机、堆垛输送机、装船机、工业筒仓、托辊和滚筒，服务矿山、港口、砂石骨料及散料处理项目。',
 		),
 		'fr' => array(
-			'title'       => 'JSDC | Convoyeurs à bande pour mines, ports et vrac',
-			'description' => 'JSDC conçoit et fabrique des convoyeurs à bande robustes, des rouleaux, des tambours et des équipements de manutention pour les mines, les ports et les carrières.',
+			'title'       => 'JSDC | Convoyeurs, silos et chargeurs de navires pour vrac',
+			'description' => 'JSDC conçoit et fabrique convoyeurs à bande, convoyeurs empileurs, chargeurs de navires, silos industriels, rouleaux et tambours pour mines, ports et manutention en vrac.',
 		),
 		'es' => array(
-			'title'       => 'JSDC | Transportadores de banda para minería, puertos y graneles',
-			'description' => 'JSDC diseña y fabrica transportadores de banda, rodillos, poleas y equipos de manejo de materiales a granel para minería, puertos y canteras en todo el mundo.',
+			'title'       => 'JSDC | Transportadores, silos y cargadores de barcos para graneles',
+			'description' => 'JSDC diseña y fabrica transportadores de banda, apiladores, cargadores de barcos, silos industriales, rodillos y poleas para minería, puertos y proyectos de graneles.',
 		),
 		'ar' => array(
-			'title'       => 'JSDC | أنظمة السيور الناقلة للتعدين والموانئ والمواد السائبة',
-			'description' => 'تصمم JSDC وتصنع أنظمة سيور ناقلة ثقيلة وبكرات وطنابير ومعدات مناولة المواد السائبة لمشروعات التعدين والموانئ والمحاجر حول العالم.',
+			'title'       => 'JSDC | سيور ناقلة وصوامع ومحملات سفن لمناولة المواد السائبة',
+			'description' => 'تصمم JSDC وتصنع السيور الناقلة وناقلات التكديس ومحملات السفن والصوامع الصناعية والبكرات والطنابير لمشروعات التعدين والموانئ ومناولة المواد السائبة.',
 		),
 	);
 }

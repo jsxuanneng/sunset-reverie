@@ -84,6 +84,154 @@ if ( ! function_exists( 'jsxn_post_thumbnail' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jsxn_field_value_is_empty' ) ) {
+	/**
+	 * Check whether an ACF value should trigger an English image fallback.
+	 *
+	 * @param mixed $value Field value.
+	 * @return bool
+	 */
+	function jsxn_field_value_is_empty( $value ) {
+		if ( is_array( $value ) ) {
+			foreach ( $value as $item ) {
+				if ( is_array( $item ) ) {
+					if ( ! empty( $item['ID'] ) || ! empty( $item['url'] ) || ! empty( $item['image'] ) ) {
+						return false;
+					}
+					continue;
+				}
+
+				if ( is_numeric( $item ) && (int) $item > 0 ) {
+					return false;
+				}
+
+				if ( is_string( $item ) && '' !== trim( $item ) ) {
+					return false;
+				}
+			}
+
+			return true;
+		}
+
+		return null === $value || false === $value || '' === trim( (string) $value );
+	}
+}
+
+if ( ! function_exists( 'jsxn_is_image_field' ) ) {
+	/**
+	 * Whether a field stores images rather than localizable copy.
+	 *
+	 * @param string $name Field name.
+	 * @return bool
+	 */
+	function jsxn_is_image_field( $name ) {
+		$name = (string) $name;
+
+		if ( in_array( $name, array( 'show_cover_image', 'image_alt', 'image_url' ), true ) ) {
+			return false;
+		}
+
+		if ( in_array(
+			$name,
+			array(
+				'gallery',
+				'hero_image',
+				'cover_image',
+				'culture_image',
+				'certificates',
+				'about_advantage_photos',
+				'about_capabilities',
+				'about_quality_photos',
+				'about_certificates',
+			),
+			true
+		) ) {
+			return true;
+		}
+
+		return (bool) preg_match( '/(^|_)(image|images|photo|photos|gallery|thumb|thumbnail|picture)(_|$)/i', $name );
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_english_source_id' ) ) {
+	/**
+	 * Resolve the English source post for a Polylang translation.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return int
+	 */
+	function jsxn_get_english_source_id( $post_id ) {
+		static $sources = array();
+
+		$post_id = (int) $post_id;
+		if ( ! $post_id || isset( $sources[ $post_id ] ) ) {
+			return isset( $sources[ $post_id ] ) ? (int) $sources[ $post_id ] : 0;
+		}
+
+		$source = 0;
+
+		if ( function_exists( 'pll_get_post_language' ) && function_exists( 'pll_get_post' ) ) {
+			$language = (string) pll_get_post_language( $post_id, 'slug' );
+			if ( '' !== $language && 'en' !== $language ) {
+				$translated = pll_get_post( $post_id, 'en' );
+				if ( $translated && (int) $translated !== $post_id ) {
+					$source = (int) $translated;
+				}
+			}
+		}
+
+		$sources[ $post_id ] = $source;
+
+		return $source;
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_raw_field_value' ) ) {
+	/**
+	 * Read an ACF field or legacy post meta without image fallback.
+	 *
+	 * @param string $name    Field name.
+	 * @param int    $post_id Post ID.
+	 * @return mixed
+	 */
+	function jsxn_get_raw_field_value( $name, $post_id ) {
+		if ( function_exists( 'get_field' ) ) {
+			$value = get_field( $name, $post_id );
+			if ( null !== $value && false !== $value && '' !== $value ) {
+				return $value;
+			}
+		}
+
+		return get_post_meta( $post_id, $name, true );
+	}
+}
+
+if ( ! function_exists( 'jsxn_get_field_with_image_fallback' ) ) {
+	/**
+	 * Read a field, inheriting empty image fields from the English source.
+	 *
+	 * @param string   $name    Field name.
+	 * @param int|null $post_id Post ID.
+	 * @return mixed
+	 */
+	function jsxn_get_field_with_image_fallback( $name, $post_id = null ) {
+		$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+		$value   = $post_id ? jsxn_get_raw_field_value( $name, $post_id ) : '';
+
+		if ( jsxn_field_value_is_empty( $value ) && jsxn_is_image_field( $name ) && $post_id ) {
+			$source_id = jsxn_get_english_source_id( $post_id );
+			if ( $source_id ) {
+				$source_value = jsxn_get_raw_field_value( $name, $source_id );
+				if ( ! jsxn_field_value_is_empty( $source_value ) ) {
+					$value = $source_value;
+				}
+			}
+		}
+
+		return $value;
+	}
+}
+
 if ( ! function_exists( 'jsxn_normalize_product_field' ) ) {
 	/**
 	 * Treat legacy English defaults as empty so translated fallbacks run.
@@ -119,15 +267,9 @@ if ( ! function_exists( 'jsxn_get_product_field' ) ) {
 	 */
 	function jsxn_get_product_field( $name, $post_id = null ) {
 		$post_id = $post_id ? $post_id : get_the_ID();
+		$value   = jsxn_get_field_with_image_fallback( $name, $post_id );
 
-		if ( function_exists( 'get_field' ) ) {
-			$value = get_field( $name, $post_id );
-			if ( null !== $value && false !== $value && '' !== $value ) {
-				return jsxn_normalize_product_field( $name, $value );
-			}
-		}
-
-		return jsxn_normalize_product_field( $name, get_post_meta( $post_id, $name, true ) );
+		return jsxn_normalize_product_field( $name, $value );
 	}
 }
 
@@ -441,17 +583,14 @@ if ( ! function_exists( 'jsxn_get_post_cover_id' ) ) {
 	 */
 	function jsxn_get_post_cover_id( $post_id = null ) {
 		$post_id = $post_id ? $post_id : get_the_ID();
+		$cover   = jsxn_get_field_with_image_fallback( 'cover_image', $post_id );
 
-		if ( function_exists( 'get_field' ) ) {
-			$cover = get_field( 'cover_image', $post_id );
+		if ( is_array( $cover ) && ! empty( $cover['ID'] ) ) {
+			return (int) $cover['ID'];
+		}
 
-			if ( is_array( $cover ) && ! empty( $cover['ID'] ) ) {
-				return (int) $cover['ID'];
-			}
-
-			if ( is_numeric( $cover ) ) {
-				return (int) $cover;
-			}
+		if ( is_numeric( $cover ) ) {
+			return (int) $cover;
 		}
 
 		return (int) get_post_thumbnail_id( $post_id );
@@ -824,43 +963,92 @@ if ( ! function_exists( 'jsxn_product_hero_image' ) ) {
 	}
 }
 
-if ( ! function_exists( 'jsxn_product_gallery' ) ) {
+if ( ! function_exists( 'jsxn_product_gallery_ids' ) ) {
 	/**
-	 * Print the product gallery with lazy loading.
+	 * Collect product gallery attachment IDs.
+	 *
+	 * @param int|null $post_id Post ID.
+	 * @return array<int,int>
 	 */
-	function jsxn_product_gallery() {
-		$gallery = jsxn_get_product_field( 'gallery' );
-
-		if ( ! is_array( $gallery ) || empty( $gallery ) ) {
-			return;
-		}
-
+	function jsxn_product_gallery_ids( $post_id = null ) {
+		$gallery   = jsxn_get_product_field( 'gallery', $post_id );
 		$image_ids = array();
 
-		foreach ( $gallery as $image ) {
-			if ( is_array( $image ) && ! empty( $image['ID'] ) ) {
-				$image_ids[] = (int) $image['ID'];
-			} elseif ( is_numeric( $image ) ) {
-				$image_ids[] = (int) $image;
+		if ( is_array( $gallery ) ) {
+			foreach ( $gallery as $image ) {
+				if ( is_array( $image ) && ! empty( $image['ID'] ) ) {
+					$image_ids[] = (int) $image['ID'];
+				} elseif ( is_numeric( $image ) ) {
+					$image_ids[] = (int) $image;
+				}
 			}
 		}
+
+		return array_values( array_unique( array_filter( $image_ids ) ) );
+	}
+}
+
+if ( ! function_exists( 'jsxn_product_gallery' ) ) {
+	/**
+	 * Print the product gallery as a stage with clickable thumbnails.
+	 *
+	 * @param array<int,int>|null $image_ids Optional attachment IDs.
+	 */
+	function jsxn_product_gallery( $image_ids = null ) {
+		if ( ! is_array( $image_ids ) || empty( $image_ids ) ) {
+			$image_ids = jsxn_product_gallery_ids();
+		}
+
+		$image_ids = array_values( array_unique( array_filter( array_map( 'intval', (array) $image_ids ) ) ) );
 
 		if ( empty( $image_ids ) ) {
 			return;
 		}
 
-		echo '<div class="product-gallery">';
-		foreach ( $image_ids as $image_id ) {
-			jsxn_product_lightbox_image(
-				$image_id,
-				'medium_large',
-				array(
-					'class'    => 'product-gallery__image',
-					'alt'      => jsxn_image_alt( $image_id, get_the_title() ),
-					'loading'  => 'lazy',
-					'decoding' => 'async',
-				)
+		$classes = count( $image_ids ) > 1 ? 'product-gallery' : 'product-gallery product-gallery--single';
+
+		echo '<div class="' . esc_attr( $classes ) . '" data-product-gallery>';
+
+		echo '<div class="product-gallery__stage">';
+		foreach ( $image_ids as $index => $image_id ) {
+			$image_args = array(
+				'class'    => 'product-gallery__image',
+				'alt'      => jsxn_image_alt( $image_id, get_the_title() ),
+				'decoding' => 'async',
 			);
+
+			if ( 0 === $index ) {
+				$image_args['loading']      = 'eager';
+				$image_args['fetchpriority'] = 'high';
+			} else {
+				$image_args['loading'] = 'lazy';
+			}
+
+			echo '<div class="product-gallery__slide' . ( 0 === $index ? ' is-active' : '' ) . '" data-index="' . (int) $index . '">';
+			jsxn_product_lightbox_image( $image_id, 'large', $image_args );
+			echo '</div>';
+		}
+		echo '</div>';
+
+		if ( count( $image_ids ) > 1 ) {
+			echo '<div class="product-gallery__thumbs">';
+			foreach ( $image_ids as $index => $image_id ) {
+				$alt = jsxn_image_alt( $image_id, get_the_title() );
+				echo '<button class="product-gallery__thumb' . ( 0 === $index ? ' is-active' : '' ) . '" type="button" data-index="' . (int) $index . '" aria-label="' . esc_attr( $alt ) . '" aria-pressed="' . ( 0 === $index ? 'true' : 'false' ) . '">';
+				echo wp_get_attachment_image(
+					$image_id,
+					'thumbnail',
+					false,
+					array(
+						'class'    => 'product-gallery__thumb-image',
+						'alt'      => $alt,
+						'loading'  => 'lazy',
+						'decoding' => 'async',
+					)
+				); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '</button>';
+			}
+			echo '</div>';
 		}
 		echo '</div>';
 	}
@@ -901,7 +1089,6 @@ if ( ! function_exists( 'jsxn_product_spec_rows' ) ) {
 	 */
 	function jsxn_product_spec_rows( $post_id = null ) {
 		$field_map = array(
-			__( 'Model Number', 'jiangsu-xuanneng' )   => 'model_number',
 			__( 'Capacity', 'jiangsu-xuanneng' )       => 'capacity',
 			__( 'Belt Width', 'jiangsu-xuanneng' )      => 'belt_width',
 			__( 'Belt Speed', 'jiangsu-xuanneng' )      => 'belt_speed',

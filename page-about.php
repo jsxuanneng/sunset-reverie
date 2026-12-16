@@ -20,7 +20,7 @@ $hero_style = $hero_image
 	? sprintf( ' style="%s"', esc_attr( sprintf( '--contact-hero-image: url(%s);', $hero_image ) ) )
 	: '';
 $entrance_image   = jsxn_get_page_image_url( 'entrance_image', 'jsxn_about_entrance_image' );
-$culture_image    = function_exists( 'get_field' ) ? get_field( 'culture_image' ) : null;
+$culture_image    = function_exists( 'jsxn_get_field_with_image_fallback' ) ? jsxn_get_field_with_image_fallback( 'culture_image' ) : ( function_exists( 'get_field' ) ? get_field( 'culture_image' ) : null );
 $culture_image_id = 0;
 
 if ( is_array( $culture_image ) && ! empty( $culture_image['ID'] ) ) {
