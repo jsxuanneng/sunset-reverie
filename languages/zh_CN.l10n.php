@@ -300,6 +300,8 @@ return array(
 		'Engineering support from first sketch to commissioning.' => '从第一张草图到现场调试的工程支持。',
 		'3D drawing'                              => '3D 绘图',
 		'Image'                                   => '图片',
+		'Certificate & Patent Images'             => '证书与专利图片',
+		'Leave empty to inherit the English images.' => '留空则继承英文首页的图片。',
 		'Workshop Photos'                         => '车间图片',
 		'JSDC conveyor manufacturing workshop.'   => 'JSDC 输送机制造车间。',
 		'Fast drawing output to move from concept to layout quickly.' => '快速输出图纸，让概念迅速进入布局阶段。',

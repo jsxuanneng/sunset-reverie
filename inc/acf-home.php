@@ -446,6 +446,25 @@ function jsxn_register_home_fields() {
 		);
 	}
 
+	$certificate_images = jsxn_acf_repeater(
+		'home_certificates',
+		__( 'Certificate & Patent Images', 'jiangsu-xuanneng' ),
+		'home_certificates',
+		array(
+			'image' => array(
+				'label' => __( 'Image', 'jiangsu-xuanneng' ),
+				'type'  => 'image',
+				'extra' => array(
+					'return_format' => 'array',
+					'preview_size'  => 'medium',
+				),
+			),
+			'alt' => __( 'Alt Text', 'jiangsu-xuanneng' ),
+		)
+	);
+	$certificate_images['instructions'] = __( 'Leave empty to inherit the English images.', 'jiangsu-xuanneng' );
+	$fields[]                           = $certificate_images;
+
 	$fields[] = array(
 		'key'           => 'field_jsxn_home_projects_description',
 		'label'         => __( 'Featured Projects Description', 'jiangsu-xuanneng' ),

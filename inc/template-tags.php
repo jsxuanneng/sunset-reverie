@@ -138,6 +138,7 @@ if ( ! function_exists( 'jsxn_is_image_field' ) ) {
 				'hero_image',
 				'cover_image',
 				'culture_image',
+				'home_certificates',
 				'certificates',
 				'about_advantage_photos',
 				'about_capabilities',
@@ -411,7 +412,18 @@ if ( ! function_exists( 'jsxn_about_certificates' ) ) {
 	 * @return array<int, array{id:int,url:string,alt:string}>
 	 */
 	function jsxn_about_certificates() {
-		$source = function_exists( 'jsxn_page_repeater' ) ? jsxn_page_repeater( 'certificates', array() ) : array();
+		$source = array();
+
+		if ( is_front_page() && function_exists( 'jsxn_get_home_field' ) ) {
+			$home_rows = jsxn_get_home_field( 'home_certificates' );
+			if ( is_array( $home_rows ) ) {
+				$source = $home_rows;
+			}
+		}
+
+		if ( empty( $source ) && function_exists( 'jsxn_page_repeater' ) ) {
+			$source = jsxn_page_repeater( 'certificates', array() );
+		}
 
 		if ( empty( $source ) ) {
 			$source = (array) get_option( 'jsxn_about_certificates', array() );
