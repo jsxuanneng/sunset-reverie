@@ -27,7 +27,7 @@ $footer_company_title      = jsxn_footer_field( 'footer_company_title', __( 'Com
 $footer_inquiry_title      = jsxn_footer_field( 'footer_inquiry_title', __( 'General inquiry', 'jiangsu-xuanneng' ) );
 $footer_response_text      = jsxn_footer_field( 'footer_inquiry_response', jsxn_response_time() );
 $footer_cta_label          = jsxn_footer_field( 'footer_cta_label', __( 'Get a Quote', 'jiangsu-xuanneng' ) );
-$footer_copyright          = jsxn_footer_field( 'footer_copyright', '© {year} Jiangsu Xuanneng Conveyor Belt Co.' );
+$footer_copyright          = jsxn_footer_field( 'footer_copyright', '© {year} Jiangsu Dazzling Conveyor Belt Co.' );
 
 $footer_product_defaults = array();
 foreach ( array_slice( jsxn_hero_categories(), 0, 4 ) as $category ) {

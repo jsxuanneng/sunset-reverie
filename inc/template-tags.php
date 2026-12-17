@@ -1108,7 +1108,6 @@ if ( ! function_exists( 'jsxn_product_spec_rows' ) ) {
 			__( 'Inclination', 'jiangsu-xuanneng' )     => 'inclination',
 			__( 'Material Handled', 'jiangsu-xuanneng' ) => 'material_type',
 			__( 'Application', 'jiangsu-xuanneng' )     => 'application',
-			__( 'MOQ', 'jiangsu-xuanneng' )             => 'moq',
 			__( 'Lead Time', 'jiangsu-xuanneng' )       => 'lead_time',
 			__( 'Packaging', 'jiangsu-xuanneng' )       => 'packaging',
 			__( 'Certifications', 'jiangsu-xuanneng' )  => 'certifications',

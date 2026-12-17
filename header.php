@@ -53,7 +53,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					?>
 					<span class="site-branding__divider" aria-hidden="true"></span>
 					<span class="site-branding__text">
-						<span class="site-branding__line"><?php esc_html_e( 'Jiangsu Xuanneng', 'jiangsu-xuanneng' ); ?></span>
+						<span class="site-branding__line"><?php esc_html_e( 'Jiangsu Dazzling', 'jiangsu-xuanneng' ); ?></span>
 						<span class="site-branding__line site-branding__line--muted"><?php esc_html_e( 'Conveyor Belt Co.', 'jiangsu-xuanneng' ); ?></span>
 					</span>
 				</a>

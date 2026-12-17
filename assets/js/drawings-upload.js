@@ -29,9 +29,10 @@
 		failed: root.getAttribute( 'data-msg-failed' ) || ''
 	};
 
-	function setStatus( text, isError ) {
+	function setStatus( text, isError, isSuccess ) {
 		status.textContent = text || '';
 		status.classList.toggle( 'is-error', !! isError );
+		status.classList.toggle( 'is-success', !! isSuccess );
 	}
 
 	function resetToken() {
@@ -116,7 +117,7 @@
 				}
 
 				var names = result.data.files || [];
-				setStatus( messages.uploaded + ' ' + names.join( ', ' ), false );
+				setStatus( messages.uploaded + ' ' + names.join( ', ' ), false, true );
 			} )
 			.catch( function ( error ) {
 				resetToken();

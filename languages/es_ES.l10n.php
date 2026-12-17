@@ -191,7 +191,7 @@ return array(
 		'JSDC engineers and manufactures %s for bulk material handling projects. Share your material, capacity, route and site conditions for a project-specific recommendation.' => 'JSDC diseña y fabrica %s para proyectos de manejo de materiales a granel. Comparta su material, capacidad, trazado y condiciones del sitio para recibir una recomendación específica.',
 		'JSDC engineers and manufactures bulk material handling equipment. Share your material, capacity, route and site conditions for a project-specific recommendation.' => 'JSDC diseña y fabrica equipos de manejo de materiales a granel. Comparta su material, capacidad, trazado y condiciones del sitio para recibir una recomendación específica.',
 		'JSDC factory entrance in Wuxi, Jiangsu, China.' => 'Entrada de la fábrica de JSDC en Wuxi, Jiangsu, China.',
-		'Jiangsu Xuanneng' => 'Jiangsu Xuanneng',
+		'Jiangsu Dazzling' => 'Jiangsu Dazzling',
 		'Keep reading.' => 'Siga leyendo.',
 		'Key Features' => 'Características principales',
 		'Language switcher' => 'Selector de idioma',

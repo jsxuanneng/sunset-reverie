@@ -109,8 +109,8 @@ if ( ! function_exists( 'jsxn_organization_defaults' ) ) {
 	 */
 	function jsxn_organization_defaults() {
 		return array(
-			'jsxn_org_name'          => 'Jiangsu Xuanneng Conveyor Belt Co., Ltd.',
-			'jsxn_org_legal_name'    => 'Jiangsu Xuanneng Conveyor Belt Co., Ltd.',
+			'jsxn_org_name'          => 'Jiangsu Dazzling Conveyor Belt Co., Ltd.',
+			'jsxn_org_legal_name'    => 'Jiangsu Dazzling Conveyor Belt Co., Ltd.',
 			'jsxn_org_founding_date' => '2015',
 			'jsxn_org_street'        => 'Tianrun Yuan, Huishan District',
 			'jsxn_org_locality'      => 'Wuxi',

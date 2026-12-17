@@ -388,7 +388,7 @@ return array(
 		'Conveyor Belt Co.' => 'Conveyor Belt Co.',
 		'Results for "%s"' => 'Результаты по запросу «%s»',
 		'Results for “%s”' => 'Результаты по запросу «%s»',
-		'Jiangsu Xuanneng' => 'Цзянсу Сюаньнэн',
+		'Jiangsu Dazzling' => 'Jiangsu Dazzling',
 		'Search products, articles and pages' => 'Поиск по продуктам, статьям и страницам',
 
 		'SEO Title' => 'SEO-заголовок',
@@ -684,6 +684,6 @@ return array(
 		'Why JSDC Image' => 'Изображение раздела «Почему JSDC»',
 		'Why JSDC Title' => 'Заголовок раздела «Почему JSDC»',
 		'Yes. Capacity, route, incline, material and discharge points are engineered per project.' => 'Да. Производительность, маршрут, уклон, материал и точки выгрузки проектируются индивидуально.',
-		'Jiangsu Xuanneng Conveyor Belt Co., Ltd.' => 'Jiangsu Xuanneng Conveyor Belt Co., Ltd.',
+		'Jiangsu Dazzling Conveyor Belt Co., Ltd.' => 'Jiangsu Dazzling Conveyor Belt Co., Ltd.',
 	),
 );

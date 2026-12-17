@@ -493,7 +493,7 @@ return array(
 		'Conveyor Belt Co.' => '输送带有限公司',
 		'Results for "%s"' => '"%s"的搜索结果',
 		'Results for “%s”' => '“%s”的搜索结果',
-		'Jiangsu Xuanneng' => '江苏炫能',
+		'Jiangsu Dazzling' => '江苏炫能',
 		'Search products, articles and pages' => '搜索产品、文章和页面',
 
 		'SEO Title' => 'SEO 标题',
@@ -700,7 +700,7 @@ return array(
 		'Which spare parts are recommended?' => '推荐哪些备件？',
 		'Why Choose JSDC' => '为什么选择 JSDC',
 		'Yes. Capacity, route, incline, material and discharge points are engineered per project.' => '可以。输送量、线路、倾角、物料和卸料点均按项目设计。',
-		'Jiangsu Xuanneng Conveyor Belt Co., Ltd.' => '江苏炫能输送带有限公司',
+		'Jiangsu Dazzling Conveyor Belt Co., Ltd.' => '江苏炫能输送带有限公司',
 		'Alt Text' => '替代文本',
 		'Caption' => '图片说明',
 		'Certificates & Patents' => '证书与专利',

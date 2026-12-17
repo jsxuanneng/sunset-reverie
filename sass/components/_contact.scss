@@ -127,21 +127,37 @@
 .contact-upload__help {
   margin: var(--space-3) 0 0;
   color: var(--color-ink-soft);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   line-height: 1.55;
 }
 
 .jsxn-drawings__status {
   margin: var(--space-2) 0 0;
   color: var(--color-ink-soft);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
 
   &:empty {
     display: none;
   }
 
+  &.is-success {
+    padding: var(--space-3);
+    border-left: 2px solid var(--color-success);
+    background: var(--color-success-soft);
+    color: var(--color-success-dark);
+    font-weight: 600;
+
+    &::before {
+      content: '✓';
+      display: inline-block;
+      margin-right: var(--space-2);
+      font-weight: 700;
+    }
+  }
+
   &.is-error {
-    color: var(--color-brand);
+    color: var(--color-danger);
     font-weight: 600;
   }
 }
@@ -361,16 +377,18 @@
   .ff-message-success,
   .ff_message_success {
     padding: var(--space-4);
-    background: var(--color-brand-soft);
-    border-left: 2px solid var(--color-brand);
-    color: var(--color-brand-dark);
+    background: var(--color-success-soft);
+    border-left: 2px solid var(--color-success);
+    color: var(--color-success-dark);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
   }
 }
 
 .contact-form-note {
   margin: var(--space-4) 0 0;
   color: var(--color-ink-soft);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   line-height: 1.6;
 }
 

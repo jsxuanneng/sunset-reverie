@@ -404,6 +404,46 @@ function jsxn_fluentform_translate_messages( $messages ) {
 add_filter( 'fluentform/form_submission_messages', 'jsxn_fluentform_translate_messages', 10, 1 );
 
 /**
+ * Whether the submitted form is a shared inquiry form.
+ *
+ * Forms 3 and 4 are the Project Inquiry and Quick Inquiry forms used by this
+ * project. Their confirmation text must follow the current Polylang language
+ * even when an older localized message was saved in the Fluent Forms form
+ * settings. Other forms are only translated when they still use a known
+ * success message from one of the theme's languages.
+ *
+ * @param object $form         Form object.
+ * @param string $message      Stored confirmation message.
+ * @return bool
+ */
+function jsxn_fluentform_is_inquiry_confirmation( $form, $message ) {
+	$form_id = 0;
+
+	if ( is_object( $form ) && isset( $form->id ) ) {
+		$form_id = (int) $form->id;
+	}
+
+	if ( in_array( $form_id, array( 3, 4 ), true ) ) {
+		return true;
+	}
+
+	$message = trim( (string) $message );
+
+	if ( '' === $message ) {
+		return false;
+	}
+
+	foreach ( jsxn_fluentform_strings() as $strings ) {
+		$success = isset( $strings['_success']['message'] ) ? trim( (string) $strings['_success']['message'] ) : '';
+		if ( $success && $success === $message ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
  * Translate the same-page confirmation message.
  *
  * The success text is a per-form setting, so it is not covered by the
@@ -425,17 +465,16 @@ function jsxn_fluentform_translate_confirmation( $confirmation, $form_data, $for
 	}
 
 	$strings = jsxn_fluentform_current_strings();
-	$source  = jsxn_fluentform_source_strings();
 
 	if ( empty( $strings['_success']['message'] ) ) {
 		return $confirmation;
 	}
 
-	$english = isset( $source['_success']['message'] ) ? $source['_success']['message'] : '';
-
-	if ( jsxn_fluentform_should_translate( $confirmation['messageToShow'], $english ) ) {
-		$confirmation['messageToShow'] = $strings['_success']['message'];
+	if ( ! jsxn_fluentform_is_inquiry_confirmation( $form, $confirmation['messageToShow'] ) ) {
+		return $confirmation;
 	}
+
+	$confirmation['messageToShow'] = $strings['_success']['message'];
 
 	return $confirmation;
 }
