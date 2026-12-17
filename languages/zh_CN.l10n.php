@@ -45,6 +45,7 @@ return array(
 		'Previous page'               => '上一页',
 		'Next page'                   => '下一页',
 		'Product pagination'          => '产品分页',
+		'Article pagination'          => '文章分页',
 		'Product Categories'          => '产品分类',
 		'Product Category'            => '产品分类',
 		'Search Product Categories'   => '搜索产品分类',

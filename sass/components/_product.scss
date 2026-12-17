@@ -305,7 +305,8 @@
   object-fit: cover;
 }
 
-.product-pagination {
+.product-pagination,
+.insights-pagination {
   margin-top: var(--space-12);
 
   ul.page-numbers {

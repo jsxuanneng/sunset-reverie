@@ -77,12 +77,25 @@ get_header();
 					</div>
 
 					<?php
-					echo paginate_links(
+					$pagination = paginate_links(
 						array(
-							'current' => $paged,
-							'total'   => $insights_query->max_num_pages,
+							'current'      => $paged,
+							'total'        => (int) $insights_query->max_num_pages,
+							'type'         => 'list',
+							'mid_size'     => 2,
+							'prev_text'    => __( 'Previous page', 'jiangsu-xuanneng' ),
+							'next_text'    => __( 'Next page', 'jiangsu-xuanneng' ),
+							'aria_current' => 'page',
 						)
 					);
+
+					if ( $pagination ) :
+						?>
+						<nav class="insights-pagination" aria-label="<?php esc_attr_e( 'Article pagination', 'jiangsu-xuanneng' ); ?>">
+							<?php echo wp_kses_post( $pagination ); ?>
+						</nav>
+						<?php
+					endif;
 					?>
 					<?php wp_reset_postdata(); ?>
 				<?php else : ?>

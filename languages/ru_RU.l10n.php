@@ -121,6 +121,7 @@ return array(
 		'Previous page'                           => 'Предыдущая страница',
 		'Next page'                               => 'Следующая страница',
 		'Product pagination'                      => 'Страницы товаров',
+		'Article pagination'                      => 'Страницы статей',
 		'General inquiry'                         => 'Общий запрос',
 		'All rights reserved.'                    => 'Все права защищены.',
 		'About'                                   => 'О нас',

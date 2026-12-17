@@ -33,6 +33,7 @@ return array(
 		'Previous page' => 'Page précédente',
 		'Next page' => 'Page suivante',
 		'Product pagination' => 'Pages des produits',
+		'Article pagination' => 'Pages des articles',
 		'All articles' => 'Tous les articles',
 		'Also available' => 'Également disponible',
 		'Application' => 'Application',

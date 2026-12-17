@@ -121,6 +121,7 @@ return array(
 		'Previous page'                           => 'Vorherige Seite',
 		'Next page'                               => 'Nächste Seite',
 		'Product pagination'                      => 'Produktseiten',
+		'Article pagination'                      => 'Artikelseiten',
 		'General inquiry'                         => 'Allgemeine Anfrage',
 		'All rights reserved.'                    => 'Alle Rechte vorbehalten.',
 		'About'                                   => 'Über uns',
