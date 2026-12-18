@@ -128,7 +128,7 @@ return array(
 		'Equipment used in this project.' => 'المعدات المستخدمة في هذا المشروع.',
 		'Every conveyor is sized around material, capacity and distance.' => 'يتم تحديد أبعاد كل ناقل وفق المادة والسعة والمسافة.',
 		'Explore Belt Conveyors' => 'استكشف السيور الناقلة',
-		'FOB, CIF and CFR are available. Payment is usually T/T and is confirmed per project.' => 'تتوفر شروط FOB وCIF وCFR. يكون الدفع عادةً بتحويل بنكي (T/T) ويُؤكد لكل مشروع.',
+		'FOB, CIF, CFR and EXW are available. Payment is usually T/T and is confirmed per project.' => 'تتوفر شروط FOB وCIF وCFR وEXW. يكون الدفع عادةً بتحويل بنكي (T/T) ويُؤكد لكل مشروع.',
 		'Fabrication and quality checks in our Wuxi workshop.' => 'التصنيع وفحوص الجودة في ورشتنا في ووشي.',
 		'Factory' => 'المصنع',
 		'Fast delivery' => 'تسليم سريع',
@@ -379,6 +379,10 @@ return array(
 		'Yes. Keep your original order number or component drawings, and we will match or reproduce the parts.' => 'نعم. احتفظ برقم طلبك الأصلي أو رسومات المكونات، وسنطابق القطع أو نعيد تصنيعها.',
 		'Yes. We provide remote guidance and can dispatch engineers for on-site commissioning and training.' => 'نعم. نقدم إرشادات عن بعد ويمكننا إرسال مهندسين للتشغيل والتدريب في الموقع.',
 		'Your conveyor model or drawing, installation date, material handled, symptoms, photos or video, and site location.' => 'طراز ناقلك أو رسمه، وتاريخ التركيب، والمادة المنقولة، والأعراض، والصور أو الفيديو، وموقع الموقع.',
+		'Heavy-duty Fabrication' => 'تصنيع للخدمة الشاقة',
+		'Larger pulleys, stronger bearings and heavier frames for demanding bulk material duty.' => 'بكرات أكبر ومحامل أقوى وهياكل أثقل للتعامل الشاق مع المواد السائبة.',
+		'Quality Control' => 'مراقبة الجودة',
+		'Incoming material inspection, fabrication checks, assembly and factory acceptance before shipment.' => 'فحص المواد الواردة وعمليات التصنيع والتجميع والاختبار في المصنع قبل الشحن.',
 	),
 );
 

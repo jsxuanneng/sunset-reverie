@@ -128,7 +128,7 @@ return array(
 		'Equipment used in this project.' => 'Equipos utilizados en este proyecto.',
 		'Every conveyor is sized around material, capacity and distance.' => 'Cada transportador se dimensiona según el material, la capacidad y la distancia.',
 		'Explore Belt Conveyors' => 'Descubrir transportadores de banda',
-		'FOB, CIF and CFR are available. Payment is usually T/T and is confirmed per project.' => 'FOB, CIF y CFR disponibles. El pago suele ser por transferencia (T/T) y se confirma por proyecto.',
+		'FOB, CIF, CFR and EXW are available. Payment is usually T/T and is confirmed per project.' => 'FOB, CIF, CFR y EXW disponibles. El pago suele ser por transferencia (T/T) y se confirma por proyecto.',
 		'Fabrication and quality checks in our Wuxi workshop.' => 'Fabricación y controles de calidad en nuestro taller de Wuxi.',
 		'Factory' => 'Fábrica',
 		'Fast delivery' => 'Entrega rápida',
@@ -379,6 +379,10 @@ return array(
 		'Yes. Keep your original order number or component drawings, and we will match or reproduce the parts.' => 'Sí. Conserve su número de pedido original o los planos de los componentes: adaptaremos o reproduciremos las piezas.',
 		'Yes. We provide remote guidance and can dispatch engineers for on-site commissioning and training.' => 'Sí. Ofrecemos indicaciones remotas y podemos enviar ingenieros para la puesta en marcha y la formación en sitio.',
 		'Your conveyor model or drawing, installation date, material handled, symptoms, photos or video, and site location.' => 'El modelo o plano de su transportador, la fecha de instalación, el material transportado, los síntomas, fotos o vídeo y la ubicación del sitio.',
+		'Heavy-duty Fabrication' => 'Fabricación robusta',
+		'Larger pulleys, stronger bearings and heavier frames for demanding bulk material duty.' => 'Tambores más grandes, rodamientos reforzados y bastidores más pesados para exigentes aplicaciones de manejo de materiales a granel.',
+		'Quality Control' => 'Control de calidad',
+		'Incoming material inspection, fabrication checks, assembly and factory acceptance before shipment.' => 'Inspección de materiales entrantes, controles de fabricación, montaje y pruebas de fábrica antes del envío.',
 	),
 );
 

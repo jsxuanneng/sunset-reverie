@@ -186,7 +186,13 @@ function jsxn_acf_contact_fields() {
 		jsxn_acf_field( 'contact_privacy_note', 'Form Privacy Text', 'form_privacy_text', 'textarea', array( 'rows' => 2 ) ),
 		jsxn_acf_field( 'contact_direct_title', 'Direct Contact Title', 'direct_contact_title' ),
 		jsxn_acf_field( 'contact_terms_title', 'Commercial Terms Title', 'terms_title' ),
-		jsxn_acf_field( 'contact_terms_trade', 'Trade Terms Value', 'trade_terms' ),
+		jsxn_acf_field(
+			'contact_terms_trade',
+			'Trade Terms Value',
+			'trade_terms',
+			'text',
+			array( 'default_value' => 'FOB / CIF / CFR / EXW' )
+		),
 		jsxn_acf_field( 'contact_terms_payment', 'Payment Terms Value', 'payment_terms' ),
 		jsxn_acf_field( 'contact_terms_lead', 'Lead Time Value', 'lead_time_terms' ),
 		jsxn_acf_field( 'contact_terms_warranty', 'Warranty & Spares Value', 'warranty_terms' ),

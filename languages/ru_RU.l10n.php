@@ -504,7 +504,7 @@ return array(
 		'Explain what can be customized and what information the customer needs to provide.' => 'Укажите, что можно адаптировать и какие данные должен предоставить заказчик.',
 		'Customers Served' => 'Обслужено клиентов',
 		'Export packing or project-specific packing.' => 'Экспортная упаковка или упаковка по требованиям проекта.',
-		'FOB, CIF and CFR are available. Payment is usually T/T and is confirmed per project.' => 'Доступны условия FOB, CIF и CFR. Оплата обычно производится T/T и подтверждается для каждого проекта.',
+		'FOB, CIF, CFR and EXW are available. Payment is usually T/T and is confirmed per project.' => 'Доступны условия FOB, CIF, CFR и EXW. Оплата обычно производится T/T и подтверждается для каждого проекта.',
 		'Factory or company building image. Falls back to the site option.' => 'Изображение завода или корпоративного здания. При отсутствии используется настройка сайта.',
 		'Factory or manufacturing image. Loaded below the fold; compressed WebP/AVIF preferred.' => 'Изображение завода или производства. Загружается ниже первого экрана; предпочтительно сжатое WebP/AVIF.',
 		'Featured Products' => 'Избранные продукты',
@@ -685,5 +685,9 @@ return array(
 		'Why JSDC Title' => 'Заголовок раздела «Почему JSDC»',
 		'Yes. Capacity, route, incline, material and discharge points are engineered per project.' => 'Да. Производительность, маршрут, уклон, материал и точки выгрузки проектируются индивидуально.',
 		'Jiangsu Dazzling Conveyor Belt Co., Ltd.' => 'Jiangsu Dazzling Conveyor Belt Co., Ltd.',
+		'Heavy-duty Fabrication' => 'Производство тяжелого оборудования',
+		'Larger pulleys, stronger bearings and heavier frames for demanding bulk material duty.' => 'Увеличенные барабаны, усиленные подшипники и более массивные рамы для сложных условий перевалки сыпучих материалов.',
+		'Quality Control' => 'Контроль качества',
+		'Incoming material inspection, fabrication checks, assembly and factory acceptance before shipment.' => 'Входной контроль материалов, проверки при изготовлении, сборка и заводские испытания перед отгрузкой.',
 	),
 );

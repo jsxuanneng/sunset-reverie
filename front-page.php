@@ -264,16 +264,31 @@ if ( $why_background_url && 0 === strpos( $why_background_url, home_url( '/' ) )
 }
 $why_style = $why_background_url ? sprintf( ' style="%s"', esc_attr( sprintf( '--why-image: url(%s);', $why_background_url ) ) ) : '';
 
+$why_reason_defaults = array(
+	array(
+		'title' => __( 'Project-specific Engineering', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Conveyor design based on material, capacity, route, incline and site conditions.', 'jiangsu-xuanneng' ),
+	),
+	array(
+		'title' => __( 'Heavy-duty Fabrication', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Larger pulleys, stronger bearings and heavier frames for demanding bulk material duty.', 'jiangsu-xuanneng' ),
+	),
+	array(
+		'title' => __( 'Quality Control', 'jiangsu-xuanneng' ),
+		'text'  => __( 'Incoming material inspection, fabrication checks, assembly and factory acceptance before shipment.', 'jiangsu-xuanneng' ),
+	),
+);
+
 $reasons = array();
 for ( $i = 1; $i <= 3; $i++ ) {
 	$reason_title = jsxn_get_home_field( 'why_' . $i . '_title' );
 	$reason_text  = jsxn_get_home_field( 'why_' . $i . '_text' );
 
 	if ( ! $reason_title ) {
-		$reason_title = __( 'Project-specific Engineering', 'jiangsu-xuanneng' );
+		$reason_title = $why_reason_defaults[ $i - 1 ]['title'];
 	}
 	if ( ! $reason_text ) {
-		$reason_text = __( 'Conveyor design based on material, capacity, route, incline and site conditions.', 'jiangsu-xuanneng' );
+		$reason_text = $why_reason_defaults[ $i - 1 ]['text'];
 	}
 
 	$reasons[] = array(

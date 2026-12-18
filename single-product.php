@@ -35,11 +35,18 @@ get_header();
 				array( 'term' => __( 'Lead time', 'jiangsu-xuanneng' ), 'value' => __( 'Confirmed after engineering review and order confirmation.', 'jiangsu-xuanneng' ) ),
 				array( 'term' => __( 'Customization', 'jiangsu-xuanneng' ), 'value' => __( 'Capacity, route, incline, material and discharge points are engineered per project.', 'jiangsu-xuanneng' ) ),
 				array( 'term' => __( 'Installation', 'jiangsu-xuanneng' ), 'value' => __( 'Supervision, commissioning and training can be included in the scope.', 'jiangsu-xuanneng' ) ),
-				array( 'term' => __( 'Trade terms', 'jiangsu-xuanneng' ), 'value' => 'FOB / CIF / CFR · T/T' ),
+				array( 'term' => __( 'Trade terms', 'jiangsu-xuanneng' ), 'value' => 'FOB / CIF / CFR / EXW · T/T' ),
 				array( 'term' => __( 'Spare parts', 'jiangsu-xuanneng' ), 'value' => __( 'Recommended spare parts list included with the quotation.', 'jiangsu-xuanneng' ) ),
 			);
 			if ( ! is_array( $buying_rows ) || empty( $buying_rows ) ) {
 				$buying_rows = $buying_defaults;
+			} else {
+				foreach ( $buying_rows as &$buying_row ) {
+					if ( is_array( $buying_row ) && isset( $buying_row['value'] ) ) {
+						$buying_row['value'] = jsxn_trade_terms_with_exw( $buying_row['value'] );
+					}
+				}
+				unset( $buying_row );
 			}
 			?>
 			<article id="post-<?php the_ID(); ?>" <?php post_class( 'product-single' ); ?>>

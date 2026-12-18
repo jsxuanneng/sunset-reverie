@@ -128,7 +128,7 @@ return array(
 		'Equipment used in this project.' => 'Équipements utilisés dans ce projet.',
 		'Every conveyor is sized around material, capacity and distance.' => 'Chaque convoyeur est dimensionné selon le matériau, le débit et la distance.',
 		'Explore Belt Conveyors' => 'Découvrir les convoyeurs à bande',
-		'FOB, CIF and CFR are available. Payment is usually T/T and is confirmed per project.' => 'FOB, CIF et CFR disponibles. Le paiement se fait généralement par virement (T/T), confirmé pour chaque projet.',
+		'FOB, CIF, CFR and EXW are available. Payment is usually T/T and is confirmed per project.' => 'FOB, CIF, CFR et EXW disponibles. Le paiement se fait généralement par virement (T/T), confirmé pour chaque projet.',
 		'Fabrication and quality checks in our Wuxi workshop.' => 'Fabrication et contrôles qualité dans notre atelier de Wuxi.',
 		'Factory' => 'Usine',
 		'Fast delivery' => 'Livraison rapide',
@@ -379,6 +379,10 @@ return array(
 		'Yes. Keep your original order number or component drawings, and we will match or reproduce the parts.' => 'Oui. Conservez votre numéro de commande d’origine ou les plans des composants : nous adapterons ou reproduirons les pièces.',
 		'Yes. We provide remote guidance and can dispatch engineers for on-site commissioning and training.' => 'Oui. Nous fournissons des consignes à distance et pouvons envoyer des ingénieurs pour la mise en service et la formation sur site.',
 		'Your conveyor model or drawing, installation date, material handled, symptoms, photos or video, and site location.' => 'Le modèle ou le plan de votre convoyeur, la date d’installation, le matériau transporté, les symptômes, des photos ou une vidéo, et la localisation du site.',
+		'Heavy-duty Fabrication' => 'Fabrication robuste',
+		'Larger pulleys, stronger bearings and heavier frames for demanding bulk material duty.' => 'Des tambours plus grands, des roulements renforcés et des châssis plus lourds pour les applications exigeantes de manutention en vrac.',
+		'Quality Control' => 'Contrôle qualité',
+		'Incoming material inspection, fabrication checks, assembly and factory acceptance before shipment.' => 'Contrôle des matières entrantes, vérifications pendant la fabrication, assemblage et essais en usine avant expédition.',
 	),
 );
 

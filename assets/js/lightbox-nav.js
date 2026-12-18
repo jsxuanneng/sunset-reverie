@@ -2,7 +2,7 @@
 	'use strict';
 
 	function getScope( box ) {
-		return box.closest( '.product-gallery, .about-certificates__track' );
+		return box.closest( '.product-gallery, .about-certificates__track, .article-content' );
 	}
 
 	Array.prototype.forEach.call(

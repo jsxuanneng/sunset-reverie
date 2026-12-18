@@ -258,6 +258,33 @@ if ( ! function_exists( 'jsxn_normalize_product_field' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jsxn_trade_terms_with_exw' ) ) {
+	/**
+	 * Upgrade saved legacy trade-term strings to include EXW.
+	 *
+	 * @param mixed $value Trade terms value.
+	 * @return mixed
+	 */
+	function jsxn_trade_terms_with_exw( $value ) {
+		if ( ! is_string( $value ) || '' === trim( $value ) || false !== stripos( $value, 'EXW' ) ) {
+			return $value;
+		}
+
+		$replacements = array(
+			'FOB / CIF / CFR'     => 'FOB / CIF / CFR / EXW',
+			'FOB, CIF and CFR'    => 'FOB, CIF, CFR and EXW',
+			'FOB、CIF 和 CFR'      => 'FOB、CIF、CFR 和 EXW',
+			'FOB, CIF und CFR'    => 'FOB, CIF, CFR und EXW',
+			'FOB, CIF и CFR'      => 'FOB, CIF, CFR и EXW',
+			'FOB, CIF et CFR'     => 'FOB, CIF, CFR et EXW',
+			'FOB, CIF y CFR'      => 'FOB, CIF, CFR y EXW',
+			'FOB وCIF وCFR'       => 'FOB وCIF وCFR وEXW',
+		);
+
+		return str_ireplace( array_keys( $replacements ), array_values( $replacements ), $value );
+	}
+}
+
 if ( ! function_exists( 'jsxn_get_product_field' ) ) {
 	/**
 	 * Read an ACF field with a post meta fallback.
@@ -879,7 +906,7 @@ if ( ! function_exists( 'jsxn_lightbox_image' ) ) {
 	 *
 	 * @param int                  $image_id   Attachment ID.
 	 * @param string               $size       Thumbnail size for the visible image.
-	 * @param array<string,string> $image_args Attributes for the visible image.
+	 * @param array<string,string> $image_args Attributes for the visible image. May include `image_html`.
 	 */
 	function jsxn_lightbox_image( $image_id, $size, $image_args = array() ) {
 		static $instance = 0;
@@ -894,21 +921,30 @@ if ( ! function_exists( 'jsxn_lightbox_image' ) ) {
 			$image_args['alt'] = jsxn_image_alt( $image_id, get_the_title() );
 		}
 
+		$image_html = '';
+		if ( ! empty( $image_args['image_html'] ) ) {
+			$image_html = (string) $image_args['image_html'];
+			unset( $image_args['image_html'] );
+		}
+
 		$zoom_tip = '';
 		if ( ! empty( $image_args['zoom_tip'] ) ) {
 			$zoom_tip = (string) $image_args['zoom_tip'];
 			unset( $image_args['zoom_tip'] );
 		}
 
-		$image = wp_get_attachment_image( $image_id, $size, false, $image_args );
-		if ( ! $image ) {
+		if ( '' === $image_html ) {
+			$image_html = wp_get_attachment_image( $image_id, $size, false, $image_args );
+		}
+
+		if ( ! $image_html ) {
 			return;
 		}
 
 		$large_url = wp_get_attachment_image_url( $image_id, 'large' );
 
 		if ( ! $large_url ) {
-			echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			return;
 		}
 
@@ -918,7 +954,7 @@ if ( ! function_exists( 'jsxn_lightbox_image' ) ) {
 
 		echo '<div class="product-lightbox">';
 		echo '<input class="product-lightbox__toggle" type="checkbox" id="' . esc_attr( $toggle_id ) . '">';
-		echo '<label class="product-lightbox__trigger" for="' . esc_attr( $toggle_id ) . '" aria-label="' . esc_attr( $image_args['alt'] ) . '">' . $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<label class="product-lightbox__trigger" for="' . esc_attr( $toggle_id ) . '" aria-label="' . esc_attr( $image_args['alt'] ) . '">' . $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( $zoom_tip ) {
 			echo '<span class="product-lightbox__tip" aria-hidden="true">' . esc_html( $zoom_tip ) . '</span>';
 		}
@@ -949,6 +985,65 @@ if ( ! function_exists( 'jsxn_product_lightbox_image' ) ) {
 	function jsxn_product_lightbox_image( $image_id, $size, $image_args = array() ) {
 		jsxn_lightbox_image( $image_id, $size, $image_args );
 	}
+}
+
+if ( ! function_exists( 'jsxn_content_images_lightbox' ) ) {
+	/**
+	 * Reuse the existing CSS-only lightbox for article content images.
+	 *
+	 * Content may use either Gutenberg figure markup or a bare <img> tag. Both
+	 * are supported when the image can be resolved to a media-library item via
+	 * its `wp-image-{id}` class or its source URL.
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	function jsxn_content_images_lightbox( $content ) {
+		if ( ! is_singular( 'post' ) || ! function_exists( 'jsxn_lightbox_image' ) || '' === trim( (string) $content ) ) {
+			return $content;
+		}
+
+		return preg_replace_callback(
+			'/<img\b([^>]*)>/i',
+			function ( $matches ) {
+				$image_attrs = $matches[1];
+				$image_id    = 0;
+
+				if ( preg_match( '/wp-image-(\d+)/i', $image_attrs, $id_match ) ) {
+					$image_id = (int) $id_match[1];
+				}
+
+				if ( ! $image_id && preg_match( '/\bsrc=["\']([^"\']+)["\']/i', $image_attrs, $src_match ) ) {
+					$src      = html_entity_decode( $src_match[1], ENT_QUOTES, 'UTF-8' );
+					$image_id = function_exists( 'attachment_url_to_postid' ) ? (int) attachment_url_to_postid( $src ) : 0;
+				}
+
+				if ( ! $image_id || ! wp_attachment_is_image( $image_id ) ) {
+					return $matches[0];
+				}
+
+				$alt = '';
+				if ( preg_match( '/\balt=["\']([^"\']*)["\']/i', $image_attrs, $alt_match ) ) {
+					$alt = html_entity_decode( $alt_match[1], ENT_QUOTES, 'UTF-8' );
+				}
+
+				ob_start();
+				jsxn_lightbox_image(
+					$image_id,
+					'large',
+					array(
+						'image_html' => $matches[0],
+						'alt'        => $alt,
+						'zoom_tip'   => __( 'Click to enlarge', 'jiangsu-xuanneng' ),
+					)
+				);
+
+				return (string) ob_get_clean();
+			},
+			$content
+		);
+	}
+	add_filter( 'the_content', 'jsxn_content_images_lightbox', 9 );
 }
 
 if ( ! function_exists( 'jsxn_product_hero_image' ) ) {
@@ -1504,7 +1599,7 @@ if ( ! function_exists( 'jsxn_support_faq_defaults' ) ) {
 			array( 'question' => __( 'Can the conveyor be customized?', 'jiangsu-xuanneng' ), 'answer' => __( 'Yes. Capacity, route, incline, material and discharge points are engineered per project.', 'jiangsu-xuanneng' ) ),
 			array( 'question' => __( 'Do you support overseas installation?', 'jiangsu-xuanneng' ), 'answer' => __( 'We provide remote guidance and can dispatch engineers for on-site commissioning and training.', 'jiangsu-xuanneng' ) ),
 			array( 'question' => __( 'Which spare parts are recommended?', 'jiangsu-xuanneng' ), 'answer' => __( 'A recommended spare parts list is included with the quotation and based on duty cycle and site conditions.', 'jiangsu-xuanneng' ) ),
-			array( 'question' => __( 'What payment and trade terms do you use?', 'jiangsu-xuanneng' ), 'answer' => __( 'FOB, CIF and CFR are available. Payment is usually T/T and is confirmed per project.', 'jiangsu-xuanneng' ) ),
+			array( 'question' => __( 'What payment and trade terms do you use?', 'jiangsu-xuanneng' ), 'answer' => __( 'FOB, CIF, CFR and EXW are available. Payment is usually T/T and is confirmed per project.', 'jiangsu-xuanneng' ) ),
 		);
 	}
 }
@@ -1529,12 +1624,14 @@ if ( ! function_exists( 'jsxn_filter_faq_rows' ) ) {
 
 			$question = isset( $row['question'] ) ? trim( wp_strip_all_tags( (string) $row['question'] ) ) : '';
 			$answer   = isset( $row['answer'] ) ? trim( wp_strip_all_tags( (string) $row['answer'] ) ) : '';
+			$answer   = jsxn_trade_terms_with_exw( $answer );
 
 			if ( '' === $question || '' === $answer ) {
 				continue;
 			}
 
-			$clean[] = $row;
+			$row['answer'] = $answer;
+			$clean[]       = $row;
 		}
 
 		return $clean;
@@ -1570,7 +1667,7 @@ if ( ! function_exists( 'jsxn_category_faq_defaults' ) ) {
 			),
 			array(
 				'question' => __( 'What trade terms are available?', 'jiangsu-xuanneng' ),
-				'answer'   => __( 'FOB, CIF and CFR are available. Payment is usually T/T and is confirmed per project.', 'jiangsu-xuanneng' ),
+				'answer'   => __( 'FOB, CIF, CFR and EXW are available. Payment is usually T/T and is confirmed per project.', 'jiangsu-xuanneng' ),
 			),
 		);
 	}

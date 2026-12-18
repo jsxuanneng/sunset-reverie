@@ -587,7 +587,7 @@ return array(
 		'Email' => '邮箱',
 		'Engineering and equipment supply' => '设计与设备供货',
 		'Customers Served' => '服务客户',
-		'FOB, CIF and CFR are available. Payment is usually T/T and is confirmed per project.' => '可提供 FOB、CIF 和 CFR 条款。付款通常为 T/T，并按项目确认。',
+		'FOB, CIF, CFR and EXW are available. Payment is usually T/T and is confirmed per project.' => '可提供 FOB、CIF、CFR 和 EXW 条款。付款通常为 T/T，并按项目确认。',
 		'Factory or company building image. Falls back to the site option.' => '工厂或公司建筑图片。为空时回退到站点设置。',
 		'Featured Products' => '精选产品',
 		'Featured Projects Description' => '精选项目描述',
@@ -836,5 +836,9 @@ return array(
 		'Why JSDC Background Image' => '“为什么选择 JSDC”背景图',
 		'Workshop or production photo shown beside the culture block.' => '文化区块旁展示的车间或生产图片。',
 		'Year / Period' => '年份 / 时间段',
+		'Heavy-duty Fabrication' => '重型制造能力',
+		'Larger pulleys, stronger bearings and heavier frames for demanding bulk material duty.' => '针对高负荷散料输送工况，采用更大滚筒、更强轴承和更重型机架。',
+		'Quality Control' => '质量控制',
+		'Incoming material inspection, fabrication checks, assembly and factory acceptance before shipment.' => '来料检验、制造检查、装配检验及发运前的工厂验收。',
 	),
 );

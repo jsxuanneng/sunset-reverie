@@ -91,8 +91,62 @@ hr {
 
 .entry-content,
 .page-content {
+  line-height: 1.75;
+
   > :last-child {
     margin-bottom: 0;
+  }
+
+  p {
+    margin-bottom: var(--space-5);
+  }
+
+  h2,
+  h3,
+  h4 {
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-3);
+    line-height: 1.25;
+    scroll-margin-top: 96px;
+  }
+
+  h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  h3 {
+    font-size: var(--font-size-lg);
+  }
+
+  h4 {
+    font-size: var(--font-size-base);
+  }
+
+  ul,
+  ol {
+    margin-bottom: var(--space-5);
+    padding-left: 1.4rem;
+  }
+
+  li {
+    margin-bottom: var(--space-2);
+  }
+
+  li > ul,
+  li > ol {
+    margin-top: var(--space-2);
+    margin-bottom: 0;
+  }
+
+  blockquote {
+    margin-bottom: var(--space-5);
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--color-brand);
+    color: var(--color-ink-soft);
+  }
+
+  strong {
+    font-weight: 700;
   }
 
   img {
@@ -102,7 +156,7 @@ hr {
   table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
   }
 
   table,

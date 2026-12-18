@@ -504,7 +504,7 @@ return array(
 		'Explain what can be customized and what information the customer needs to provide.' => 'Beschreiben Sie, was angepasst werden kann und welche Angaben der Kunde liefern muss.',
 		'Customers Served' => 'Kunden beliefert',
 		'Export packing or project-specific packing.' => 'Exportverpackung oder projektspezifische Verpackung.',
-		'FOB, CIF and CFR are available. Payment is usually T/T and is confirmed per project.' => 'FOB, CIF und CFR sind möglich. Die Zahlung erfolgt in der Regel per T/T und wird projektspezifisch bestätigt.',
+		'FOB, CIF, CFR and EXW are available. Payment is usually T/T and is confirmed per project.' => 'FOB, CIF, CFR und EXW sind möglich. Die Zahlung erfolgt in der Regel per T/T und wird projektspezifisch bestätigt.',
 		'Factory or company building image. Falls back to the site option.' => 'Bild der Fabrik oder des Firmengebäudes. Fällt auf die Site-Option zurück.',
 		'Factory or manufacturing image. Loaded below the fold; compressed WebP/AVIF preferred.' => 'Bild aus Fabrik oder Fertigung. Wird unterhalb des Falts geladen; komprimiertes WebP/AVIF bevorzugt.',
 		'Featured Products' => 'Ausgewählte Produkte',
@@ -685,5 +685,9 @@ return array(
 		'Why JSDC Title' => 'Titel „Warum JSDC"',
 		'Yes. Capacity, route, incline, material and discharge points are engineered per project.' => 'Ja. Leistung, Förderweg, Steigung, Material und Entladepunkte werden projektspezifisch ausgelegt.',
 		'Jiangsu Dazzling Conveyor Belt Co., Ltd.' => 'Jiangsu Dazzling Conveyor Belt Co., Ltd.',
+		'Heavy-duty Fabrication' => 'Schwerlastfertigung',
+		'Larger pulleys, stronger bearings and heavier frames for demanding bulk material duty.' => 'Größere Trommeln, stärkere Lager und schwerere Rahmen für anspruchsvolle Schüttgutanwendungen.',
+		'Quality Control' => 'Qualitätskontrolle',
+		'Incoming material inspection, fabrication checks, assembly and factory acceptance before shipment.' => 'Eingangsmaterialprüfung, Fertigungskontrollen, Montage und Werksabnahme vor dem Versand.',
 	),
 );
