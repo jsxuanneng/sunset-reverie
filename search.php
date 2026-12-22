@@ -36,6 +36,7 @@ get_header();
 	<main id="primary" class="site-main search-main">
 		<section class="search-hero">
 			<div class="home-container">
+				<?php jsxn_breadcrumb(); ?>
 				<p class="home-eyebrow home-eyebrow--light"><?php esc_html_e( 'Search', 'jiangsu-xuanneng' ); ?></p>
 				<h1>
 					<?php
@@ -99,15 +100,23 @@ get_header();
 					</ul>
 
 					<?php
-					echo wp_kses_post(
-						paginate_links(
-							array(
-								'current' => max( 1, (int) get_query_var( 'paged' ) ),
-								'total'   => (int) $content_query->max_num_pages,
-								'type'    => 'list',
-							)
+					$search_pagination = paginate_links(
+						array(
+							'current'      => max( 1, (int) get_query_var( 'paged' ) ),
+							'total'        => (int) $content_query->max_num_pages,
+							'type'         => 'list',
+							'prev_text'    => __( 'Previous page', 'jiangsu-xuanneng' ),
+							'next_text'    => __( 'Next page', 'jiangsu-xuanneng' ),
+							'aria_current' => 'page',
 						)
 					);
+					if ( $search_pagination ) :
+						?>
+						<nav class="search-pagination" aria-label="<?php esc_attr_e( 'Search results pagination', 'jiangsu-xuanneng' ); ?>">
+							<?php echo wp_kses_post( $search_pagination ); ?>
+						</nav>
+						<?php
+					endif;
 					wp_reset_postdata();
 					?>
 				</section>
