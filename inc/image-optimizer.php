@@ -332,13 +332,34 @@ function jsxn_webp_admin_menu() {
 add_action( 'admin_menu', 'jsxn_webp_admin_menu' );
 
 /**
- * Redirect the legacy tool page to the unified settings center.
+ * Redirect the legacy tool page before any admin output is sent.
+ */
+function jsxn_webp_legacy_redirect() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	if ( ! isset( $_GET['page'] ) || 'jsxn-image-optimizer' !== sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+		return;
+	}
+
+	wp_safe_redirect( admin_url( 'admin.php?page=jsxn-theme-settings&tab=images' ) );
+	exit;
+}
+add_action( 'admin_init', 'jsxn_webp_legacy_redirect' );
+
+/**
+ * Fallback content for the legacy tool page if reached after output started.
  */
 function jsxn_webp_admin_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 
-	wp_safe_redirect( admin_url( 'admin.php?page=jsxn-theme-settings&tab=images' ) );
-	exit;
+	$url = admin_url( 'admin.php?page=jsxn-theme-settings&tab=images' );
+
+	echo '<div class="wrap">';
+	echo '<h1>' . esc_html__( 'Image Optimizer', 'jiangsu-xuanneng' ) . '</h1>';
+	echo '<p><a href="' . esc_url( $url ) . '">' . esc_html__( 'Continue to Theme Settings → Image Optimizer', 'jiangsu-xuanneng' ) . '</a></p>';
+	echo '</div>';
 }

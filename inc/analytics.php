@@ -49,15 +49,36 @@ function jsxn_analytics_admin_menu() {
 }
 
 /**
- * Redirect the legacy settings page to the unified settings center.
+ * Redirect the legacy settings page before any admin output is sent.
+ */
+function jsxn_analytics_legacy_redirect() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	if ( ! isset( $_GET['page'] ) || 'jsxn-conversion-tracking' !== sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+		return;
+	}
+
+	wp_safe_redirect( admin_url( 'admin.php?page=jsxn-theme-settings&tab=general' ) );
+	exit;
+}
+add_action( 'admin_init', 'jsxn_analytics_legacy_redirect' );
+
+/**
+ * Fallback content for the legacy settings page if reached after output started.
  */
 function jsxn_analytics_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 
-	wp_safe_redirect( admin_url( 'admin.php?page=jsxn-theme-settings&tab=general' ) );
-	exit;
+	$url = admin_url( 'admin.php?page=jsxn-theme-settings&tab=general' );
+
+	echo '<div class="wrap">';
+	echo '<h1>' . esc_html__( 'Conversion & Contact', 'jiangsu-xuanneng' ) . '</h1>';
+	echo '<p><a href="' . esc_url( $url ) . '">' . esc_html__( 'Continue to Theme Settings → Contact & Tracking', 'jiangsu-xuanneng' ) . '</a></p>';
+	echo '</div>';
 }
 
 add_action( 'wp_head', 'jsxn_analytics_head', 1 );
