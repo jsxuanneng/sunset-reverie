@@ -127,7 +127,8 @@
   padding-block: 0;
 }
 
-.search-main + .site-footer {
+.search-main + .site-footer,
+.error404-main + .site-footer {
   margin-top: 0;
 }
 
@@ -312,6 +313,47 @@
   p {
     max-width: 46ch;
     color: var(--color-ink-soft);
+  }
+}
+
+/* 404 page */
+.error404-main {
+  width: 100%;
+  max-width: none;
+  padding-block: 0;
+}
+
+.error404-hero__path {
+  max-width: 64ch;
+  margin: var(--space-3) 0 0;
+  color: rgb(255 255 255 / 72%);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+  direction: ltr;
+  unicode-bidi: isolate;
+
+  code {
+    color: var(--color-paper);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+.error404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+
+  .button--ghost {
+    color: var(--color-paper);
+    border-color: rgb(255 255 255 / 40%);
+
+    &:hover {
+      color: var(--color-paper);
+      border-color: var(--color-paper);
+      background: rgb(255 255 255 / 12%);
+    }
   }
 }
 
