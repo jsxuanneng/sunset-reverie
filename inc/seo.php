@@ -13,6 +13,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( ! function_exists( 'jsxn_feed_noindex_headers' ) ) {
+	/**
+	 * Ask search engines not to index RSS/Atom feeds.
+	 *
+	 * Feeds do not print a robots meta tag, so the hint is sent as an
+	 * X-Robots-Tag response header through wp_headers.
+	 *
+	 * @param array $headers Response headers.
+	 * @return array
+	 */
+	function jsxn_feed_noindex_headers( $headers ) {
+		if ( is_feed() ) {
+			$headers['X-Robots-Tag'] = 'noindex, follow';
+		}
+		return $headers;
+	}
+}
+add_filter( 'wp_headers', 'jsxn_feed_noindex_headers' );
+
 if ( ! function_exists( 'jsxn_rank_math_schema_active' ) ) {
 	/**
 	 * Whether Rank Math is active and owns the JSON-LD graph.

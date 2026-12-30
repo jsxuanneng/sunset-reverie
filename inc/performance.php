@@ -46,6 +46,19 @@ if ( ! function_exists( 'jsxn_lcp_image_id' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jsxn_hero_lcp_image_sizes' ) ) {
+	/**
+	 * Sizes attribute shared by the first hero slide markup and its preload.
+	 *
+	 * On phones this resolves to the 1024px candidate instead of the 1536px one.
+	 *
+	 * @return string
+	 */
+	function jsxn_hero_lcp_image_sizes() {
+		return '(max-width: 767px) 380px, 100vw';
+	}
+}
+
 if ( ! function_exists( 'jsxn_preload_lcp_image' ) ) {
 	/**
 	 * Preload the LCP hero image with the same srcset used by the markup.
@@ -64,7 +77,7 @@ if ( ! function_exists( 'jsxn_preload_lcp_image' ) ) {
 		}
 
 		$srcset = wp_get_attachment_image_srcset( $image_id, 'full' );
-		$sizes  = wp_get_attachment_image_sizes( $image_id, 'full' );
+		$sizes  = jsxn_hero_lcp_image_sizes();
 
 		$type = '';
 	if ( function_exists( 'jsxn_maybe_webp_url' ) ) {

@@ -16,9 +16,70 @@
 		return;
 	}
 
+	var slideElements = Array.prototype.slice.call(
+		hero.querySelectorAll('.home-carousel__slide')
+	);
+
 	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	var timer = null;
 	var paused = false;
+
+	function currentIndex() {
+		return slides.findIndex(function (slide) {
+			return slide.checked;
+		});
+	}
+
+	function loadSlide(index) {
+		var slide = slideElements[index];
+
+		if (!slide) {
+			return;
+		}
+
+		var image = slide.querySelector('.home-carousel__image');
+
+		if (!image) {
+			return;
+		}
+
+		var dataSrc = image.getAttribute('data-src');
+		var dataSrcset = image.getAttribute('data-srcset');
+
+		if (!dataSrc && !dataSrcset) {
+			return;
+		}
+
+		var dataSizes = image.getAttribute('data-sizes');
+
+		image.setAttribute('loading', 'eager');
+
+		if (dataSizes) {
+			image.setAttribute('sizes', dataSizes);
+			image.removeAttribute('data-sizes');
+		}
+
+		if (dataSrcset) {
+			image.setAttribute('srcset', dataSrcset);
+			image.removeAttribute('data-srcset');
+		}
+
+		if (dataSrc) {
+			image.setAttribute('src', dataSrc);
+			image.removeAttribute('data-src');
+		}
+	}
+
+	function loadAround() {
+		var index = currentIndex();
+
+		if (index < 0) {
+			index = 0;
+		}
+
+		loadSlide(index);
+		loadSlide((index + 1) % slides.length);
+	}
 
 	function stop() {
 		if (timer) {
@@ -28,9 +89,7 @@
 	}
 
 	function advance() {
-		var current = slides.findIndex(function (slide) {
-			return slide.checked;
-		});
+		var current = currentIndex();
 		var next = (current + 1) % slides.length;
 		slides[next].checked = true;
 	}
@@ -65,7 +124,8 @@
 		paused = false;
 	});
 
-	carousel.addEventListener('change', function () {
+	hero.addEventListener('change', function () {
+		loadAround();
 		paused = false;
 		start();
 	});
@@ -80,6 +140,16 @@
 
 	if (typeof reduceMotion.addEventListener === 'function') {
 		reduceMotion.addEventListener('change', start);
+	}
+
+	function scheduleLoadAround() {
+		window.setTimeout(loadAround, 400);
+	}
+
+	if (document.readyState === 'complete') {
+		scheduleLoadAround();
+	} else {
+		window.addEventListener('load', scheduleLoadAround);
 	}
 
 	start();

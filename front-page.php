@@ -448,24 +448,50 @@ get_header();
 								continue;
 							}
 
-							$image_args = array(
-								'class'    => 'home-carousel__image',
-								'alt'      => $slide['caption'] ? $slide['caption'] : $hero_title,
-								'decoding' => 'async',
-							);
+							$figure_alt = $slide['caption'] ? $slide['caption'] : $hero_title;
 
-							$image_size = 'large';
 							if ( 0 === $slide_index ) {
-								$image_args['fetchpriority'] = 'high';
-								$image_size                 = 'full';
+								$image_args = array(
+									'class'         => 'home-carousel__image',
+									'alt'           => $figure_alt,
+									'decoding'      => 'async',
+									'fetchpriority' => 'high',
+								);
+								if ( function_exists( 'jsxn_hero_lcp_image_sizes' ) ) {
+									$image_args['sizes'] = jsxn_hero_lcp_image_sizes();
+								}
+								?>
+								<figure class="home-carousel__slide">
+									<?php echo wp_get_attachment_image( $slide_id, 'full', false, $image_args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</figure>
+								<?php
 							} else {
-								$image_args['loading']       = 'lazy';
-								$image_args['fetchpriority'] = 'low';
+								$placeholder  = (string) wp_get_attachment_image_url( $slide_id, 'medium' );
+								$large_url    = (string) wp_get_attachment_image_url( $slide_id, 'large' );
+								$large_meta   = wp_get_attachment_image_src( $slide_id, 'large' );
+								$large_srcset = (string) wp_get_attachment_image_srcset( $slide_id, 'large' );
+								$large_sizes  = (string) wp_get_attachment_image_sizes( $slide_id, 'large' );
+								?>
+								<figure class="home-carousel__slide">
+									<img
+										class="home-carousel__image"
+										src="<?php echo esc_url( $placeholder ); ?>"
+										data-src="<?php echo esc_url( $large_url ); ?>"
+										data-srcset="<?php echo esc_attr( $large_srcset ); ?>"
+										data-sizes="<?php echo esc_attr( $large_sizes ); ?>"
+										<?php if ( is_array( $large_meta ) ) : ?>
+											width="<?php echo esc_attr( (string) $large_meta[1] ); ?>"
+											height="<?php echo esc_attr( (string) $large_meta[2] ); ?>"
+										<?php endif; ?>
+										alt="<?php echo esc_attr( $figure_alt ); ?>"
+										loading="lazy"
+										decoding="async"
+										fetchpriority="low"
+									>
+								</figure>
+								<?php
 							}
 							?>
-							<figure class="home-carousel__slide">
-								<?php echo wp_get_attachment_image( $slide_id, $image_size, false, $image_args ); ?>
-							</figure>
 						<?php endforeach; ?>
 					</div>
 				</div>

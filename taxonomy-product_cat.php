@@ -17,11 +17,9 @@ get_header();
 
 		<header class="page-header">
 			<?php
-			the_archive_title( '<h1 class="page-title">', '</h1>' );
+			single_term_title( '<h1 class="page-title">', '</h1>' );
 			$term = get_queried_object();
-			if ( $term && ! empty( $term->description ) ) {
-				echo '<div class="archive-description">' . wp_kses_post( $term->description ) . '</div>';
-			}
+			$category_description = ( $term && ! empty( $term->description ) ) ? (string) $term->description : '';
 
 			$category_intro = '';
 			$category_faq_title = jsxn_category_faq_title( $term );
@@ -63,6 +61,12 @@ get_header();
 					?>
 				</p>
 			</section>
+
+			<?php if ( '' !== $category_description ) : ?>
+				<div class="category-description">
+					<?php echo wp_kses_post( $category_description ); ?>
+				</div>
+			<?php endif; ?>
 
 			<section class="category-faq">
 				<h2><?php echo esc_html( $category_faq_title ); ?></h2>
