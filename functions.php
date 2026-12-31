@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'JSXN_THEME_VERSION' ) ) {
-	define( 'JSXN_THEME_VERSION', '0.24.69' );
+	define( 'JSXN_THEME_VERSION', '0.24.70' );
 }
 
 if ( ! defined( 'JSXN_HOME_HERO_SLIDES' ) ) {

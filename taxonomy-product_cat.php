@@ -17,7 +17,10 @@ get_header();
 
 		<header class="page-header">
 			<?php
-			single_term_title( '<h1 class="page-title">', '</h1>' );
+			$category_title = single_term_title( '', false );
+			if ( '' !== $category_title ) {
+				echo '<h1 class="page-title">' . esc_html( $category_title ) . '</h1>';
+			}
 			$term = get_queried_object();
 			$category_description = ( $term && ! empty( $term->description ) ) ? (string) $term->description : '';
 
